@@ -33,8 +33,8 @@ metrics:
     value: "USD 8M"
   - label: "New-customer cost cap, 2024 (mine)"
     value: "USD 107"
-  - label: "Loop steps not connected, my test"
-    value: "3 of 6"
+  - label: "Loop connections that break, my test"
+    value: "3 of 5"
 code:
   - "scripts/analysis/despegar-home-app.py"
   - "scripts/charts/despegar-home-app.py"
@@ -68,8 +68,8 @@ notifies quietly, through the same channel as the promotions.
 **My recommendation, in order:** make sure that signing in does not lose a half-built alert; ask for
 notification permission at the moment the alert is created, with the reason on screen; a one-tap alert
 ("tell me if it drops below today's price"); and only after that, today's price on the "Continúa tu
-búsqueda" (continue your search) card. The decision rests on one number: what share of searches without
-a purchase ends in an alert that notifies visibly.
+búsqueda" (continue your search) card. The decision rests on one number set in advance: how many more purchases there are at 30 days, per 100
+people who create an alert, against a control group.
 
 ## What is data and what is an assumption
 
@@ -77,27 +77,27 @@ What I measured is one dated run, on one iPhone and one account. What Despegar a
 say about themselves is attributed, and so is what Airship (a company that sells notification delivery)
 and Hopper (a travel app) say about themselves. My calculations show their formula and live in a script.
 
-| Number                                                                                                                                                                                                                                              | Status                                                                         | Source                                                                                                                                              |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The app made 53.6% of transactions in Q4 2024 (36.1% in Q1 2023)                                                                                                                                                                                    | Published data                                                                 | Despegar, quarterly reports to the SEC (the US stock market regulator), Form 6-K for Q4 2024 (53.6%) and for Q1 2024 (36.1%, compared with Q1 2023) |
-| Mobile (app and web): 80% of visits and 61% of transactions in 2024; people who buy on mobile buy again more often                                                                                                                                  | Published data; the repeat-purchase line is what the company says about itself | Despegar, 2024 annual report on Form 20-F (SEC), p. 40                                                                                              |
-| 4.8 million travel customers in 2024, 51.4% with a past purchase                                                                                                                                                                                    | Published data                                                                 | Despegar, 2024 20-F                                                                                                                                 |
-| Adjusted EBITDA (profit before interest, taxes, depreciation and amortization) went down because of investment in customer acquisition; 9% margin                                                                                                   | What the company says about itself                                             | Prosus, half-year results, November 25, 2026                                                                                                        |
-| 10.421 million orders and USD 804 million in revenue in fiscal year 2026 (USD 77.2 per order); range of USD 74 to 77 per order between the first half of fiscal year 2027 and fiscal year 2026, both without Koin (its financing company in Brazil) | My calculation on company data                                                 | Prosus indicator datasheets                                                                                                                         |
-| 1% of orders: 104,210 orders, about USD 8 million at the fiscal year 2026 average revenue; every 1,000 purchases, USD 74,400 to 77,200                                                                                                              | My calculation                                                                 | `scripts/analysis/despegar-home-app.py`                                                                                                             |
-| Cap of USD 107 per new customer, equal to 1.39 to 1.44 orders of revenue                                                                                                                                                                            | My calculation on company data                                                 | 2024 20-F and Prosus datasheets; `scripts/analysis/despegar-home-app.py`                                                                            |
-| About 2.3 million customers without a past purchase in 2024                                                                                                                                                                                         | My calculation                                                                 | 4.8 million × (1 − 0.514)                                                                                                                           |
-| iOS provisional permission: notifications with no sound, no banner and not on the lock screen, without showing the prompt                                                                                                                           | Platform documentation                                                         | Apple, read on December 6, 2026                                                                                                                     |
-| Notification opt-in on iOS: 74.1%, 49.4% and 27.1% (90th, 50th and 10th percentiles)                                                                                                                                                                | Third-party number                                                             | Airship, 2025 report with 2024 data                                                                                                                 |
-| Open rate of travel notifications on iOS: 12.2%, ≈3.7% and ≈1.2%                                                                                                                                                                                    | Third-party number; the last two are my reading of its chart                   | Airship, 2025 report                                                                                                                                |
-| People who accept notifications buy 13% more                                                                                                                                                                                                        | What the company says about itself (correlation)                               | Airship, 2025 report                                                                                                                                |
-| 33 to 904 opens per round of notifications to 10,000 alerts, 183 in the middle                                                                                                                                                                      | My model's projection on third-party numbers                                   | `scripts/analysis/despegar-home-app.py`                                                                                                             |
-| 90% of sales come from a notification; the day-one goal is to turn on notifications and watch a trip                                                                                                                                                | What the company says about itself                                             | Hopper, presentation at an IATA (airline association) conference, 2019                                                                              |
-| 93,086 pesos per person; accepted cap of 120,000; alert below 90,000 for 2 adults                                                                                                                                                                   | My own product walkthrough                                                     | Despegar app, iPhone, December 2, 2026                                                                                                              |
-| 7 minutes from the first price request to the alert being created                                                                                                                                                                                   | My own product walkthrough (with screenshots in between)                       | Despegar app, December 2, 2026                                                                                                                      |
-| Estimated price of $227,399 in the form; cap of $150,000                                                                                                                                                                                            | My own product walkthrough                                                     | Despegar app, December 6, 2026                                                                                                                      |
-| 4 notifications, all promotions, in the Notification Center                                                                                                                                                                                         | My own product walkthrough                                                     | iPhone, December 2 to 6, 2026                                                                                                                       |
-| 3 of 6 loop steps not connected to the one before                                                                                                                                                                                                   | My own coding of the screenshots                                               | Walkthrough from December 2 to 6, 2026                                                                                                              |
+| Number                                                                                                                                                                                                                                                                                                                                                                                          | Status                                                                         | Source                                                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The app made 53.6% of transactions in Q4 2024 (36.1% in Q1 2023)                                                                                                                                                                                                                                                                                                                                | Published data                                                                 | Despegar, quarterly reports to the SEC (the US stock market regulator), Form 6-K for Q4 2024 (53.6%) and for Q1 2024 (36.1%, compared with Q1 2023) |
+| Mobile (app and web): 80% of visits and 61% of transactions in 2024; people who buy on mobile buy again more often                                                                                                                                                                                                                                                                              | Published data; the repeat-purchase line is what the company says about itself | Despegar, 2024 annual report on Form 20-F (SEC), p. 40                                                                                              |
+| 4.8 million travel customers in 2024, 51.4% with a past purchase                                                                                                                                                                                                                                                                                                                                | Published data                                                                 | Despegar, 2024 20-F                                                                                                                                 |
+| Adjusted EBITDA (profit before interest, taxes, depreciation and amortization) went down because of investment in customer acquisition; 9% margin                                                                                                                                                                                                                                               | What the company says about itself                                             | Prosus, half-year results, November 25, 2026                                                                                                        |
+| 10.421 million orders and USD 804 million in revenue in fiscal year 2026 (USD 77.2 per order; USD 74.6 without the adjustment for Argentina's hyperinflation); range of USD 74 to 77 per order between the first half of fiscal year 2027 and fiscal year 2026, with orders restated without Koin (its financing company in Brazil); the datasheet does not say whether revenue excludes it too | My calculation on company data                                                 | Prosus indicator datasheets                                                                                                                         |
+| 1% of orders: 104,210 orders, about USD 8 million at the fiscal year 2026 average revenue; every 1,000 purchases, USD 74,400 to 77,200                                                                                                                                                                                                                                                          | My calculation                                                                 | `scripts/analysis/despegar-home-app.py`                                                                                                             |
+| Cap of USD 107 per new customer in 2024: USD 250.7 million in sales and marketing over about 2.3 million new customers                                                                                                                                                                                                                                                                          | My calculation on company data                                                 | 2024 20-F and Prosus datasheets; `scripts/analysis/despegar-home-app.py`                                                                            |
+| About 2.3 million customers without a past purchase in 2024                                                                                                                                                                                                                                                                                                                                     | My calculation                                                                 | 4.8 million × (1 − 0.514)                                                                                                                           |
+| iOS provisional permission: notifications with no sound, no banner and not on the lock screen, without showing the prompt                                                                                                                                                                                                                                                                       | Platform documentation                                                         | Apple, read on December 6, 2026                                                                                                                     |
+| Notification opt-in for travel apps on iOS: ≈80%, ≈60% and ≈26% (90th, 50th and 10th percentiles)                                                                                                                                                                                                                                                                                               | Third-party number; my reading of their chart                                  | Airship, 2025 report with 2024 data                                                                                                                 |
+| Open rate of travel notifications on iOS: 12.2%, ≈3.7% and ≈1.2%                                                                                                                                                                                                                                                                                                                                | Third-party number; the last two are my reading of its chart                   | Airship, 2025 report                                                                                                                                |
+| People who accept notifications buy 13% more                                                                                                                                                                                                                                                                                                                                                    | What the company says about itself (correlation)                               | Airship, 2025 report                                                                                                                                |
+| 31 to 976 gross opens per notification to 10,000 people with an alert, 222 in the middle                                                                                                                                                                                                                                                                                                        | My model's projection on third-party numbers                                   | `scripts/analysis/despegar-home-app.py`                                                                                                             |
+| 90% of sales come from a notification; the day-one goal is to turn on notifications and watch a trip                                                                                                                                                                                                                                                                                            | What the company says about itself                                             | Hopper, presentation at an IATA (airline association) conference, 2019                                                                              |
+| 93,086 pesos per person; accepted cap of 120,000; alert below 90,000 for 2 adults                                                                                                                                                                                                                                                                                                               | My own product walkthrough                                                     | Despegar app, iPhone, December 2, 2026                                                                                                              |
+| 7 minutes from the first price request to the alert being created                                                                                                                                                                                                                                                                                                                               | My own product walkthrough (with screenshots in between)                       | Despegar app, December 2, 2026                                                                                                                      |
+| Estimated price of $227,399 in the form; cap of $150,000                                                                                                                                                                                                                                                                                                                                        | My own product walkthrough                                                     | Despegar app, December 6, 2026                                                                                                                      |
+| 4 notifications, all promotions, in the Notification Center                                                                                                                                                                                                                                                                                                                                     | My own product walkthrough                                                     | iPhone, December 2 to 6, 2026                                                                                                                       |
+| 3 of the 5 loop connections break                                                                                                                                                                                                                                                                                                                                                               | My own coding of the screenshots                                               | Walkthrough from December 2 to 6, 2026                                                                                                              |
 
 <TableCaption>
   "My own product walkthrough" is one dated run on an iPhone. "What the company says about itself"
@@ -111,15 +111,19 @@ split into orders times revenue per order. With the Prosus datasheets, fiscal ye
 March 2026) closed with 10.421 million orders and USD 804 million in revenue: in my calculation, USD 77.2
 per order. For returning purchases I use a range of USD 74 to 77 per order: the low end comes from the
 first half of fiscal year 2027 and the high end from fiscal year 2026; both use the orders that Prosus
-restated without Koin. In my calculation, 1% more orders means 104,210
+restated without Koin, its financing company in Brazil (the datasheet does not say whether revenue
+excludes it too). The USD 804 million include the adjustment for Argentina's hyperinflation; without it,
+the year gives USD 74.6 per order, inside the same range. In my calculation, 1% more orders means 104,210
 orders and, at the fiscal year 2026 average revenue, about USD 8 million a year.
 
 Orders, in turn, are customers times purchases per customer. According to the 20-F (the annual report
 Despegar files with the SEC, the US stock market regulator), in 2024 it had 4.8 million travel customers
 and 51.4% had bought before. The rest, about 2.3 million in my calculation, had to be brought in. With
 that year's sales and marketing spending, my calculation gives a cap of USD 107 per new customer. It is
-a cap because that spending also pays for brand and retention. In my calculation, covering that cap takes
-between 1.39 and 1.44 orders of revenue.
+a cap because that spending also pays for brand and retention. That is the cost of a new customer. Someone
+who already searched in the app is not bought back at that price: the comparable figure is what it costs
+to win them back through a paid channel (search ads, ads that follow them around), and that number is
+not public.
 
 And according to Prosus, in the half year that ended in September 2026, Despegar's adjusted EBITDA
 (profit before interest, taxes, depreciation and amortization) went down "due to increased investment in
@@ -140,11 +144,13 @@ artificial intelligence assistant) and with a form in "Mi Cuenta" (my account). 
 that notification arrives.
 
 I drew it as a loop of six steps, from the search that did not end in a purchase to the returning
-purchase. Each step needs the one before.
+purchase. Each step needs the one before. I judge the notification step by the channel, not by a
+notification from the alert: in my test no alert was triggered, and the notifications I saw were
+promotions.
 
 <Figure
   src="/projects/despegar-home-app/g1_circuito.en.png"
-  alt="Diagram of six boxes in a row joined by arrows, showing the loop that brings back people who searched. 1, search without a purchase: built, with continue your search at the top of the home. 2, alert created: built, with friction, because SOFIA asks for a cap, I had to ask again after signing in, and the Mi Cuenta form starts empty. 3, visible permission; 4, notification seen; and 5, return with context, marked in orange as not connected. 6, purchase, with a dotted border: no data, it is what the experiment measures."
+  alt="Circular diagram, like a loop, with six steps that bring back people who searched, joined by arrows going clockwise. Each step is a status circle with an icon and a label. 1, search without a purchase: works, Continúa tu búsqueda at the top of the home, signed in or not; the arrow to step 2 is whole. 2, alert created: works with friction, SOFIA asks for a price cap and I had to ask again after signing in, and the Mi Cuenta form starts empty. The arrows into 3, visible permission, 4, notification seen, and 5, return with context, are cut by a cross: not connected. 6, purchase: no data from outside, with a dotted arrow. A light dotted line goes from the purchase back to the search. In the center, 3 / 5 connections break."
   width={1495}
   height={886}
   caption="My own coding of my iPhone screenshots, December 2 to 6, 2026, with one account. The state of each step is my reading of what I saw, not a measurement of users."
@@ -174,7 +180,10 @@ again. I said I did not know the maximum and that I wanted to pay as little as p
 "below ARS 90,000". With "below 120 thousand" it answered "Very good" and asked me to sign in, without
 saying that the price at that moment was already under that cap.
 
-I signed in with Google and had to ask for the alert again from the start. It was created at 9:53, seven
+I signed in with Google and had to ask for the alert again from the start. The screenshots show it: at
+9:48 SOFIA asked me to sign in, and at 9:53 I typed the request again from scratch ("todo enero, avísame
+si baja de los 90mil", all of January, tell me if it drops below 90k); the moment it is lost is in a
+screen recording. It was created at 9:53, seven
 minutes after the first price request (with screenshots in between): "I will let you know if the price
 goes below ARS 90,000 per person", for all of January, with stays of 2 to 7 nights, "for 2 adults". My
 searches were for one person.
@@ -226,30 +235,30 @@ this date $227,399.00", so it knows today's price. The alert card did not show i
 ## The calculation: how much each returning purchase is worth
 
 **Every 1,000 returning purchases = between USD 74,400 and 77,200 in revenue**, in my calculation with
-the revenue per order from Prosus. For comparison: in my calculation, the cap on what it costs to bring
-in a new customer, USD 107, equals between 1.39 and 1.44 orders of revenue. A notification that brings
-back someone who already searched competes against that cost.
+the revenue per order from Prosus. It is revenue, not margin, and these are gross purchases: some would
+have happened anyway, and separating them is exactly what the control group does.
 
 What I do not know is how many returning purchases the loop would produce. The formula is:
 
 **returning purchases = searches without a purchase × share that creates an alert × share with visible
 notifications × share that opens the notification × share that buys.**
 
-None of these factors is public. The only part that can be estimated with outside sources is the two middle factors (opt-in and opens), if the app asks for permission when the alert is created. Airship publishes how many iOS users
-accept notifications (between 27.1% and 74.1%, from the 10th to the 90th percentile, across all apps)
-and how many travel notifications are opened (12.2% at the 90th percentile; read from its chart, about
+None of these factors is public. The only part that can be estimated with outside sources is the two middle factors (opt-in and opens), if the app asks for permission when the alert is created. Airship publishes, for travel and transportation apps
+on iOS, how many users accept notifications (read from its chart, about 26% at the 10th percentile, 60%
+in the middle and 80% at the 90th) and how many notifications are opened (12.2% at the 90th percentile; read from its chart, about
 3.7% in the middle and 1.2% at the bottom).
 
 <Figure
   src="/projects/despegar-home-app/g3_aperturas.en.png"
-  alt="Three by three heat map. Rows: permission opt-in on iOS, low 27.1%, middle 49.4% and high 74.1%. Columns: open rate of each travel notification on iOS, low 1.2%, middle 3.7% and high 12.2%. The cells give the opens per round of notifications to 10,000 alerts: 33, 100 and 331 in the low row; 59, 183 and 603 in the middle row; 89, 274 and 904 in the high row."
+  alt="Three by three heat map. Rows: permission opt-in for travel apps on iOS, low 26%, middle 60% and high 80%. Columns: open rate of each travel notification on iOS, low 1.2%, middle 3.7% and high 12.2%. The cells give the gross opens per notification to 10,000 people with an alert: 31, 96 and 317 in the low row; 72, 222 and 732 in the middle row; 96, 296 and 976 in the high row."
   width={1495}
   height={886}
-  caption="My model: 10,000 alerts × opt-in × open rate, with Airship's 2025 report (2024 data). The open rate is for notifications of every kind, not price alerts. With today's quiet permission there is no benchmark: I do not estimate it."
+  caption="My model: 10,000 people with an alert × opt-in × open rate, with Airship's 2025 report (2024 data, travel apps on iOS). These are gross opens of notifications of every kind, not price alerts. With today's quiet permission there is no benchmark: I do not estimate it."
 />
 
-With those numbers, my model projects that each round of notifications to 10,000 alerts would bring 33
-to 904 opens, with 183 in the middle. Two warnings. Airship's open rate covers all of an app's
+With those numbers, my model projects that each notification that reaches 10,000 people with an alert
+would bring 31 to 976 opens, with 222 in the middle. These are gross opens: they do not take out people
+who would have come back anyway. Two more warnings. Airship's open rate covers all of an app's
 notifications, not only price alerts; a notification about a trip the person searched for should be
 opened more, but there is no public data that says so. And Airship says that people who accept
 notifications buy 13% more than people who do not. That is a correlation (people who accept were already
@@ -287,7 +296,8 @@ to turn on notifications and watch a trip, and that 90% of its sales come from a
 app that lives on notifications and this does not carry over to Despegar, but it shows how far the loop
 can go when it is connected.
 
-**What I would do, in order**, measuring each step before the next:
+**What I would do, in order.** Step 1 is a fix and goes to everyone; steps 2 and 3 get tested; step 4
+comes after, with what they show:
 
 1. **Make sure that signing in does not lose a half-built alert.** This goes first because it is a fix
    to a flow that already exists, and because while the problem is there, any test of the next steps
@@ -300,25 +310,31 @@ can go when it is connected.
 4. **"Continúa tu búsqueda" with today's price**, the difference against the price at the time of the
    search, and the alert, with a button to turn on notifications if they are off.
 
-**What I would measure.** The main metric: what share of searches without a purchase ends in an active
-alert with a visible notification. I choose it over purchases because it moves first and it measures
-exactly what is broken. At 30 days, what share of those users comes back and searches, and how many buy
-per 100. Everything by segment, with the cutoff set before seeing the result: no account, account without
+**What I would measure.** One metric decides: purchases per 100 people who tap "Crear alerta", at 30
+days and through any channel, against a control group, with the minimum effect set before starting. Next
+to it goes the mechanism metric: what share of those people ends with an active alert and a visible
+notification. That one goes up almost by design if the permission is asked for, so it gives an early
+signal that the change took hold, but it does not decide. To follow the loop over time, the number is
+what share of searches without a purchase ends in an alert with a visible notification. Everything by
+segment, with the cutoff set before seeing the result: no account, account without
 purchases, and past purchases; iOS and Android separately. And three limits: notification opt-outs and
 uninstalls at 30 days, revenue per order, and the card price matching the page price (on November 26, a
 hotel card on the home screen said 46% off and the page said 5%).
 
-**The experiment.** For steps 1 to 3, a test with a control group among people who tap "Crear alerta":
-half of them, at random, see the changes. For step 4, users with a saved search in the last 30 days,
-with the card showing price and alert against today's card. It continues if the main metric goes up and
-opt-outs do not go up more than a threshold set from the baseline data, before starting. If it goes up
+**The experiment.** Step 1 is not tested: it is fixed for everyone and tracked with the share of alerts
+started that end up created. Steps 2 and 3 are tested among people who tap "Crear alerta", in four
+random groups (with and without the permission request, with and without the one-tap alert), to know
+which of the two moved the result. For step 4, users with a saved search in the last 30 days,
+with the card showing price and alert against today's card. It continues if purchases per 100 go up by
+at least the minimum effect and opt-outs stay under a threshold set from the baseline data, both before
+starting. If it goes up
 only when the price dropped, the price is shown only in that case.
 
 **What I would not build.** I would not redesign the home screen. I would not make SOFIA the entry point
 for everyone. And I would not make the price cap required: in my test, it caused the most back-and-forth in the conversation.
 
-**The cutoff and the risk.** If, with the permission asked when the alert is created, the 30-day return
-does not move against the control group, the problem is the notification (what it says and when it
+**The cutoff and the risk.** If, with the permission asked when the alert is created, purchases per 100
+at 30 days do not move against the control group, the problem is the notification (what it says and when it
 arrives), and that gets reviewed before investing in step 4. The risk Despegar takes: the alert and the
 promotions share the visible permission. If the Commercial team uses it for more campaigns, opt-outs can
 go up and take the alerts with them. That is why opt-outs are the limit that decides.
@@ -327,8 +343,8 @@ go up and take the alerts with them. That is why opt-outs are the limit that dec
 
 - It is one run on one iPhone with one account. I do not know what happens on Android, on another day or
   with another user.
-- I do not know if the alert sends an email when there are no notifications on the phone: I did not wait
-  for a notification from the alert.
+- No alert was triggered in my test, so I judge the notification step by the channel. I also do not know
+  if the alert sends an email when there are no notifications on the phone.
 - I do not know if the December 2 welcome flow, which asked me to sign in, is an experiment: on November
   26 it was one screen.
 - I do not have how many alerts are created, how many users have notifications on or how many come back

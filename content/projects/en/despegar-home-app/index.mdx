@@ -128,7 +128,7 @@ missing in my test was that each part leads to the next one.
 
 <Figure
   src="/projects/despegar-home-app/g1_circuito.en.png"
-  alt="Diagram of six boxes in a row joined by arrows, showing the loop that brings back people who searched. 1, search without a purchase: built, with continue your search at the top of the home. 2, alert created: built, with friction, because SOFIA asks for a cap, I had to ask again after signing in, and the Mi Cuenta form starts empty. 3, visible permission; 4, notification seen; and 5, return with context, marked in orange as not connected. 6, purchase, with a dotted border: no data, it is what the experiment measures."
+  alt="Circular diagram, like a loop, with six steps that bring back people who searched, joined by arrows going clockwise. Each step is a status circle with an icon and a label. 1, search without a purchase: works, Continúa tu búsqueda at the top of the home, signed in or not; the arrow to step 2 is whole. 2, alert created: works with friction, SOFIA asks for a price cap and I had to ask again after signing in, and the Mi Cuenta form starts empty. The arrows into 3, visible permission, 4, notification seen, and 5, return with context, are cut by a cross: not connected. 6, purchase: no data from outside, with a dotted arrow. A light dotted line goes from the purchase back to the search. In the center, 3 / 5 connections break."
   width={1495}
   height={886}
   caption="My own coding of my iPhone screenshots, December 2 to 6, 2026, with one account. The state of each step is my reading of what I saw, not a measurement of users."
@@ -163,22 +163,23 @@ notification. It is an app that lives on notifications, but it shows the order: 
 3. A one-tap alert: "tell me if it drops below today's price", with a manual cap as an option.
 4. Only after that, today's price and the alert inside "Continúa tu búsqueda".
 
-I would measure one number: what share of searches without a purchase ends in an alert with a
-visible notification (one that shows on the lock screen or as a banner, not only in the Notification
-Center). After that, how many of those users come back and buy within 30 days, against a random control
-group, split by purchase history: no account, account without purchases, and past purchases. The limit
+I would decide with one number: how many more purchases there are within 30 days, per 100 people who
+tap "Crear alerta", against a random control group, split by purchase history (no account, account
+without purchases, and past purchases). The early signal comes first: what share of those people ends
+with an alert whose notification shows on the lock screen or as a banner. The limit
 that decides is notification opt-outs. The alert and the promotions share the visible permission, and if
 the Commercial team overloads it, both are lost.
 
-With benchmarks from Airship (a company that sells notification delivery), my model projects 33 to 904
-opens for each round of notifications to 10,000 alerts if the permission is requested when the alert is
-created, assuming the same share accepts as the share of iOS users who had notifications on in 2024. How many
+With benchmarks from Airship (a company that sells notification delivery), my model projects 31 to 976
+opens for each notification that reaches 10,000 people with an alert, if the permission is requested when
+the alert is created and the same share accepts as the share of travel app users on iOS who had
+notifications on in 2024. These are gross opens. How many
 of those end in a purchase is data that Despegar has and I do not: it would be the first thing I would
 ask for.
 
 I would not redesign the home screen, make SOFIA the entry point for everyone, or make the
-price cap required. And if, with the permission asked at the right moment, the 30-day
-return did not move against the control group, I would review what the notification says and when it
+price cap required. And if, with the permission asked at the right moment, purchases at
+30 days did not move against the control group, I would review what the notification says and when it
 arrives before changing the home screen card.
 
 This is one run on one iPhone with one account, with data as of December 6, 2026. If another run,

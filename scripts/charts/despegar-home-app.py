@@ -20,12 +20,13 @@ Correr desde la raíz del repo:  python3 scripts/charts/despegar-home-app.py
 """
 
 import csv
+import math
 import importlib.util
 import textwrap
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 from PIL import Image
 
 FG = "#111111"
@@ -71,17 +72,21 @@ def miles(n: float) -> str:
 # ---------------------------------------------------------------------------------------------
 # g1 · El circuito de regreso, paso por paso
 # ---------------------------------------------------------------------------------------------
-ESTILO = {  # estado -> (color del borde y de la etiqueta, relleno)
-    "hecho": (DARK, "#e6effc"),
-    "con fricción": (GRAY, "#eeeff1"),
-    "desconectado": (AMBER, "#fbece4"),
-    "sin dato": (GRAY, BG),
+# Estado de cada pieza y de cada conexión. Colores de estado de la paleta de dataviz (fijos, nunca
+# reusados para series): siempre con ícono y rótulo, nunca el color solo. El texto va en tinta.
+GOOD, WARN, CRIT = "#0ca30c", "#fab219", "#d03b3b"
+SURF, INK2, LINE = "#fcfcfb", "#52514e", "#c9c8c2"
+ESTADO = {  # estado -> (color del distintivo, ícono, color del ícono)
+    "hecho": (GOOD, "✓", "white"),
+    "con fricción": (WARN, "!", FG),
+    "desconectado": (CRIT, "✕", "white"),
+    "sin dato": ("#a3a29c", "?", "white"),
 }
 ETIQUETA = {
-    "es": {"hecho": "está hecho", "con fricción": "está, con fricción", "desconectado": "no se conecta",
-           "sin dato": "sin dato"},
-    "en": {"hecho": "built", "con fricción": "with friction", "desconectado": "not connected",
-           "sin dato": "no data"},
+    "es": {"hecho": "Funciona", "con fricción": "Funciona, con fricción", "desconectado": "No se conecta",
+           "sin dato": "Sin dato desde afuera"},
+    "en": {"hecho": "Works", "con fricción": "Works, with friction", "desconectado": "Not connected",
+           "sin dato": "No data from outside"},
 }
 # Traducción de las columnas de texto de circuito.csv, por número de paso. El estado sale del CSV.
 PASOS_EN = {
@@ -95,65 +100,109 @@ PASOS_EN = {
 
 with (CASO / "circuito.csv").open(encoding="utf-8") as f:
     pasos = list(csv.DictReader(f))
-desconocidos = {p["estado"] for p in pasos} - set(ESTILO)
+desconocidos = {p["estado"] for p in pasos} - set(ESTADO)
 assert not desconocidos, f"estados sin estilo: {desconocidos}"
 assert set(PASOS_EN) == {p["paso"] for p in pasos}, "falta traducir un paso de circuito.csv"
-cuenta = {e: sum(p["estado"] == e for p in pasos) for e in ESTILO}
+# Una conexión es la flecha entre un paso y el siguiente; toma el estado del paso al que llega.
+conexiones = [pasos[i + 1]["estado"] for i in range(len(pasos) - 1)]
+cortadas = sum(c == "desconectado" for c in conexiones)
 
 G1 = {
     "es": {
-        "titulo": f"En mi prueba, el circuito para traer de vuelta a quien buscó tiene sus piezas,\n"
-                  f"pero se corta en {cuenta['desconectado']} de sus {len(pasos)} pasos",
-        "sub": f"{cuenta['hecho']} paso hecho, {cuenta['con fricción']} con fricción, "
-               f"{cuenta['desconectado']} sin conexión con el anterior y {cuenta['sin dato']} que no se ve desde afuera",
+        "titulo": "Las piezas para traer de vuelta a quien buscó ya están.\n"
+                  f"En mi prueba, {cortadas} de las {len(conexiones)} conexiones entre ellas se cortan",
+        "conexion": {"ok": "", "cortada": "se corta", "sin dato": "?"},
         "pie": "Relevamiento propio en un iPhone: app recién reinstalada el 2 de diciembre de 2026 (rechacé las "
                "notificaciones y el inicio de sesión en la bienvenida) y segunda prueba con sesión el 5 y 6 de "
-               "diciembre. Una sola cuenta: no describe a todos los usuarios ni a Android. La codificación de cada "
-               "paso sale de las capturas.",
+               "diciembre. Una sola cuenta: no describe a todos los usuarios ni a Android. El estado de cada paso es "
+               "mi lectura de las capturas, no una medición sobre usuarios.",
     },
     "en": {
-        "titulo": f"In my test, the loop that brings back people who searched has its parts,\n"
-                  f"but it breaks in {cuenta['desconectado']} of its {len(pasos)} steps",
-        "sub": f"{cuenta['hecho']} step built, {cuenta['con fricción']} with friction, "
-               f"{cuenta['desconectado']} not connected to the one before, and {cuenta['sin dato']} that cannot be seen from outside",
+        "titulo": "The parts that bring back people who searched are already built.\n"
+                  f"In my test, {cortadas} of the {len(conexiones)} connections between them break",
+        "conexion": {"ok": "", "cortada": "breaks", "sin dato": "?"},
         "pie": "My own test on an iPhone: app reinstalled on December 2, 2026 (I declined notifications and "
                "sign-in on the welcome screens) and a second test, signed in, on December 5 and 6. One account "
-               "only: it does not describe all users or Android. Each step is coded from my screenshots.",
+               "only: it does not describe all users or Android. Each step's status is my reading of the "
+               "screenshots, not a measurement on users.",
     },
 }
 
-for lang, sufijo in (("es", ".png"), ("en", ".en.png")):
-    fig = plt.figure(figsize=FIGSIZE, dpi=DPI)
-    ax = fig.add_axes([0.02, 0.2, 0.96, 0.6])
-    ax.set_xlim(0, len(pasos))
-    ax.set_ylim(0, 1)
-    ax.axis("off")
-    ANCHO = 0.84
-    for i, p in enumerate(pasos):
-        borde, relleno = ESTILO[p["estado"]]
-        etiqueta = ETIQUETA[lang][p["estado"]]
-        pieza, que_se_vio = (p["pieza"], p["que_se_vio"]) if lang == "es" else PASOS_EN[p["paso"]]
-        x0 = i + (1 - ANCHO) / 2
-        ax.add_patch(FancyBboxPatch((x0, 0.02), ANCHO, 0.94, boxstyle="round,pad=0,rounding_size=0.06",
-                                    linewidth=2.2, edgecolor=borde, facecolor=relleno,
-                                    linestyle="--" if p["estado"] == "sin dato" else "-"))
-        ax.text(x0 + 0.06, 0.9, p["paso"], fontsize=15, color=GRAY, fontweight="bold", va="top")
-        ax.text(x0 + 0.06, 0.8, "\n".join(textwrap.wrap(pieza, 13)), fontsize=15.5,
-                fontweight="bold", va="top", color=FG)
-        ax.text(x0 + 0.06, 0.6, etiqueta, fontsize=13, fontweight="bold", va="top", color=borde)
-        ax.text(x0 + 0.06, 0.5, "\n".join(textwrap.wrap(que_se_vio, 19)), fontsize=11.5,
-                va="top", color=FG, linespacing=1.3)
-        if i < len(pasos) - 1:
-            siguiente = pasos[i + 1]["estado"]
-            roto = siguiente in ("desconectado", "sin dato")
-            ax.add_patch(FancyArrowPatch((x0 + ANCHO, 0.5), (i + 1 + (1 - ANCHO) / 2, 0.5),
-                                         arrowstyle="-|>", mutation_scale=16, linewidth=2,
-                                         color=AMBER if roto else GRAY))
 
-    titulo(fig, G1[lang]["titulo"], size=23)
-    fig.text(0.02, 0.855, G1[lang]["sub"], fontsize=15, color=GRAY, ha="left", va="top")
-    footer(fig, G1[lang]["pie"])
-    fig.savefig(OUT / f"g1_circuito{sufijo}", facecolor=BG)
+# Forma: un anillo, como los "growth loops" de Reforge (nodos numerados alrededor, rótulos afuera). Los
+# nodos son los pasos (círculo de estado con ícono); los arcos, las conexiones: llenos donde un paso lleva
+# al siguiente, cortados con una cruz donde se rompen, punteados donde no se ve desde afuera. Un arco claro
+# cierra el circuito: quien compra vuelve a buscar.
+CIERRE = {"es": "La línea punteada clara cierra el circuito: quien compra vuelve a buscar.",
+          "en": "The light dotted line closes the loop: people who buy search again."}
+CENTRO = {"es": "conexiones\nse cortan", "en": "connections\nbreak"}
+ANGULOS = [120, 60, 0, -60, -120, -180]  # sentido horario, desde arriba a la izquierda
+RADIO, HUECO = 1.12, 12  # radio del anillo y grados libres alrededor de cada nodo
+
+
+def _pt(a, r=RADIO):
+    return r * math.cos(math.radians(a)), r * math.sin(math.radians(a))
+
+
+def _arco(ax, a0, a1, **kw):
+    pts = [_pt(a0 + (a1 - a0) * t / 50) for t in range(51)]
+    ax.plot(*zip(*pts), **kw)
+    return pts
+
+
+def _punta(ax, pts, color, escala=26, z=3):
+    ax.add_patch(FancyArrowPatch(pts[-3], pts[-1], arrowstyle="-|>", mutation_scale=escala, color=color,
+                                 linewidth=0, zorder=z))
+
+
+assert len(pasos) == len(ANGULOS), "el anillo está pensado para seis pasos"
+for lang, sufijo in (("es", ".png"), ("en", ".en.png")):
+    fig = plt.figure(figsize=FIGSIZE, dpi=DPI, facecolor=SURF)
+    ax = fig.add_axes([0.0, 0.11, 1.0, 0.76])
+    ax.set_xlim(-3.7, 3.7)
+    ax.set_ylim(-1.62, 1.62)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.add_patch(Circle((0, 0), RADIO * 0.72, facecolor="#f3f2ee", edgecolor="none", zorder=0))
+    n = len(pasos)
+    for i in range(n):
+        a0 = ANGULOS[i] - HUECO
+        a1 = (ANGULOS[i + 1] if i < n - 1 else ANGULOS[0] - 360) + HUECO
+        estado = conexiones[i] if i < n - 1 else "cierre"
+        if estado in ("hecho", "con fricción"):
+            _punta(ax, _arco(ax, a0, a1, color=INK2, lw=5, solid_capstyle="round", zorder=2), INK2)
+        elif estado == "desconectado":
+            am = (a0 + a1) / 2
+            _arco(ax, a0, am + 8, color=CRIT, lw=5, solid_capstyle="round", zorder=2)
+            _punta(ax, _arco(ax, am - 8, a1, color=CRIT, lw=5, solid_capstyle="round", zorder=2), CRIT)
+            x, y = _pt(am)
+            ax.add_patch(Circle((x, y), 0.09, facecolor=SURF, edgecolor=CRIT, linewidth=2.5, zorder=4))
+            ax.text(x, y - 0.005, "✕", ha="center", va="center", color=CRIT, fontsize=15, fontweight="bold", zorder=5)
+        elif estado == "sin dato":
+            _punta(ax, _arco(ax, a0, a1, color="#a3a29c", lw=3.5, linestyle=(0, (2, 2.5)), zorder=2), "#a3a29c", 22)
+        else:
+            _punta(ax, _arco(ax, a0, a1, color="#d9d8d2", lw=3, linestyle=(0, (2, 2.5)), zorder=1), "#d9d8d2", 20, 1)
+    for i, p in enumerate(pasos):
+        color, icono, tinta = ESTADO[p["estado"]]
+        pieza, que_se_vio = (p["pieza"], p["que_se_vio"]) if lang == "es" else PASOS_EN[p["paso"]]
+        x, y = _pt(ANGULOS[i])
+        ax.add_patch(Circle((x, y), 0.16, facecolor=color, edgecolor=SURF, linewidth=4, zorder=6))
+        ax.text(x, y - 0.01, icono, ha="center", va="center", color=tinta, fontsize=21, fontweight="bold", zorder=7)
+        cos = math.cos(math.radians(ANGULOS[i]))
+        ha = "left" if cos > 0.1 else "right" if cos < -0.1 else "center"
+        lx, ly = _pt(ANGULOS[i], RADIO + 0.34)
+        if ANGULOS[i] in (0, -180):
+            ly = y
+        ax.text(lx, ly + 0.17, f"{p['paso']} · {pieza}", ha=ha, va="bottom", fontsize=16.5, fontweight="bold", color=FG)
+        ax.text(lx, ly + 0.12, ETIQUETA[lang][p["estado"]], ha=ha, va="top", fontsize=12.5, fontweight="bold", color=INK2)
+        ax.text(lx, ly - 0.03, "\n".join(textwrap.wrap(que_se_vio, 34)), ha=ha, va="top", fontsize=11.5,
+                color=INK2, linespacing=1.3)
+    ax.text(0, 0.14, f"{cortadas} / {len(conexiones)}", ha="center", va="center", fontsize=50, fontweight="bold",
+            color=CRIT, zorder=3)
+    ax.text(0, -0.24, CENTRO[lang], ha="center", va="center", fontsize=15.5, color=FG, linespacing=1.2, zorder=3)
+    titulo(fig, G1[lang]["titulo"], size=22.5)
+    footer(fig, G1[lang]["pie"] + " " + CIERRE[lang])
+    fig.savefig(OUT / f"g1_circuito{sufijo}", facecolor=SURF)
     plt.close(fig)
 
 # ---------------------------------------------------------------------------------------------
@@ -221,7 +270,7 @@ for lang, sufijo in (("es", ".png"), ("en", ".en.png")):
     plt.close(fig)
 
 # ---------------------------------------------------------------------------------------------
-# g3 · Aperturas por cada tanda de avisos a 10.000 alertas (mi cuenta, benchmarks de Airship)
+# g3 · Aperturas brutas por cada aviso a 10.000 personas con alerta (mi cuenta, benchmarks de Airship)
 # ---------------------------------------------------------------------------------------------
 spec = importlib.util.spec_from_file_location("cuentas", RAIZ / "scripts" / "analysis" / "despegar-home-app.py")
 cuentas = importlib.util.module_from_spec(spec)
@@ -247,23 +296,23 @@ NIVEL_EN = {"bajo": "low", "medio": "middle", "alto": "high", "baja": "low", "me
 G3 = {
     "es": {
         "xlabel": "Apertura de cada aviso (viajes, iOS)",
-        "ylabel": "Aceptación del permiso (iOS)",
-        "titulo": f"Mi modelo proyecta: si la app pide el permiso al crear la alerta, cada tanda de\n"
-                  f"avisos a {miles(N)} alertas traería de {miles(lo)} a {miles(hi)} aperturas, con {miles(mid)} en el centro",
-        "pie": "Elaboración propia: alertas × aceptación × apertura. Aceptación: opt-in de push en iOS, todas las "
-               "apps, percentiles 10, 50 y 90 (Airship, informe 2025 con datos de 2024). Apertura: avisos de viajes "
-               "y transporte en iOS; el 12,2% es rótulo del gráfico de Airship y el 3,7% y el 1,2% son mi lectura "
-               "de ese gráfico. Son avisos de todo tipo, no de precio. Falta la conversión a compra: no es pública.",
+        "ylabel": "Aceptación del permiso (viajes, iOS)",
+        "titulo": f"Mi modelo proyecta: si la app pide el permiso al crear la alerta, cada aviso a\n"
+                  f"{miles(N)} personas con alerta traería de {miles(lo)} a {miles(hi)} aperturas, con {miles(mid)} en el centro",
+        "pie": "Elaboración propia: alertas × aceptación × apertura. Las dos tasas son de apps de viajes y transporte "
+               "en iOS, percentiles 10, 50 y 90 (Airship, informe 2025 con datos de 2024); la aceptación es mi lectura de "
+               "su gráfico, y de la apertura el 12,2% es rótulo y el 3,7% y el 1,2% son lectura. Son aperturas brutas, "
+               "no incrementales, de avisos de todo tipo. Falta la conversión a compra: no es pública.",
     },
     "en": {
         "xlabel": "Open rate of each notification (travel, iOS)",
-        "ylabel": "Permission opt-in (iOS)",
-        "titulo": f"My model projects: if the app asks for permission with the alert, each round of\n"
-                  f"notifications to {N:,} alerts would bring {lo:,.0f} to {hi:,.0f} opens ({mid:,.0f} in the middle)",
-        "pie": "Author's calculation: alerts × opt-in × open rate. Opt-in: iOS push opt-in, all apps, 10th, 50th "
-               "and 90th percentiles (Airship, 2025 report with 2024 data). Open rate: travel and transportation "
-               "notifications on iOS; 12.2% is a label on Airship's chart, and 3.7% and 1.2% are my reading of that "
-               "chart. These are notifications of every kind, not price alerts. The conversion to a purchase is "
+        "ylabel": "Permission opt-in (travel, iOS)",
+        "titulo": f"My model projects: if the app asks for permission with the alert, each notification to\n"
+                  f"{N:,} people with an alert would bring {lo:,.0f} to {hi:,.0f} opens ({mid:,.0f} in the middle)",
+        "pie": "Author's calculation: alerts × opt-in × open rate. Both rates are for travel and transportation apps "
+               "on iOS, 10th, 50th and 90th percentiles (Airship, 2025 report with 2024 data); opt-in is my reading of "
+               "their chart, and for the open rate 12.2% is a label while 3.7% and 1.2% are my reading. These are gross "
+               "opens, not incremental ones, from notifications of every kind. The conversion to a purchase is "
                "missing: it is not public.",
     },
 }
@@ -282,7 +331,7 @@ for lang, sufijo in (("es", ".png"), ("en", ".en.png")):
     ax.set_xticks(range(len(cols)))
     ax.set_xticklabels([f"{rotulo(k)}\n{pct(v, lang)}" for k, v in cols], fontsize=14)
     ax.set_yticks(range(len(filas)))
-    ax.set_yticklabels([f"{rotulo(k)}: {pct(v, lang)}" for k, v in filas], fontsize=14)
+    ax.set_yticklabels([f"{rotulo(k)}: ≈{v * 100:.0f}%" for k, v in filas], fontsize=14)  # lectura de gráfico
     ax.set_xlabel(G3[lang]["xlabel"], fontsize=14, color=GRAY, labelpad=12)
     ax.set_ylabel(G3[lang]["ylabel"], fontsize=14, color=GRAY, labelpad=12)
     ax.xaxis.set_label_position("top")
