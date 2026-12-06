@@ -25,7 +25,7 @@ import textwrap
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import Ellipse, FancyArrowPatch, FancyBboxPatch
 from PIL import Image
 
 FG = "#111111"
@@ -71,17 +71,21 @@ def miles(n: float) -> str:
 # ---------------------------------------------------------------------------------------------
 # g1 · El circuito de regreso, paso por paso
 # ---------------------------------------------------------------------------------------------
-ESTILO = {  # estado -> (color del borde y de la etiqueta, relleno)
-    "hecho": (DARK, "#e6effc"),
-    "con fricción": (GRAY, "#eeeff1"),
-    "desconectado": (AMBER, "#fbece4"),
-    "sin dato": (GRAY, BG),
+# Estado de cada pieza y de cada conexión. Colores de estado de la paleta de dataviz (fijos, nunca
+# reusados para series): siempre con ícono y rótulo, nunca el color solo. El texto va en tinta.
+GOOD, WARN, CRIT = "#0ca30c", "#fab219", "#d03b3b"
+SURF, INK2, LINE = "#fcfcfb", "#52514e", "#c9c8c2"
+ESTADO = {  # estado -> (color del distintivo, ícono, color del ícono)
+    "hecho": (GOOD, "✓", "white"),
+    "con fricción": (WARN, "!", FG),
+    "desconectado": (CRIT, "✕", "white"),
+    "sin dato": ("#a3a29c", "?", "white"),
 }
 ETIQUETA = {
-    "es": {"hecho": "está hecho", "con fricción": "está, con fricción", "desconectado": "no se conecta",
-           "sin dato": "sin dato"},
-    "en": {"hecho": "built", "con fricción": "with friction", "desconectado": "not connected",
-           "sin dato": "no data"},
+    "es": {"hecho": "Funciona", "con fricción": "Funciona, con fricción", "desconectado": "No se conecta",
+           "sin dato": "Sin dato desde afuera"},
+    "en": {"hecho": "Works", "con fricción": "Works, with friction", "desconectado": "Not connected",
+           "sin dato": "No data from outside"},
 }
 # Traducción de las columnas de texto de circuito.csv, por número de paso. El estado sale del CSV.
 PASOS_EN = {
@@ -95,65 +99,107 @@ PASOS_EN = {
 
 with (CASO / "circuito.csv").open(encoding="utf-8") as f:
     pasos = list(csv.DictReader(f))
-desconocidos = {p["estado"] for p in pasos} - set(ESTILO)
+desconocidos = {p["estado"] for p in pasos} - set(ESTADO)
 assert not desconocidos, f"estados sin estilo: {desconocidos}"
 assert set(PASOS_EN) == {p["paso"] for p in pasos}, "falta traducir un paso de circuito.csv"
-cuenta = {e: sum(p["estado"] == e for p in pasos) for e in ESTILO}
+# Una conexión es la flecha entre un paso y el siguiente; toma el estado del paso al que llega.
+conexiones = [pasos[i + 1]["estado"] for i in range(len(pasos) - 1)]
+cortadas = sum(c == "desconectado" for c in conexiones)
 
 G1 = {
     "es": {
-        "titulo": f"En mi prueba, el circuito para traer de vuelta a quien buscó tiene sus piezas,\n"
-                  f"pero se corta en {cuenta['desconectado']} de sus {len(pasos)} pasos",
-        "sub": f"{cuenta['hecho']} paso hecho, {cuenta['con fricción']} con fricción, "
-               f"{cuenta['desconectado']} sin conexión con el anterior y {cuenta['sin dato']} que no se ve desde afuera",
+        "titulo": "Las piezas para traer de vuelta a quien buscó ya están.\n"
+                  f"En mi prueba, {cortadas} de las {len(conexiones)} conexiones entre ellas se cortan",
+        "conexion": {"ok": "", "cortada": "se corta", "sin dato": "?"},
         "pie": "Relevamiento propio en un iPhone: app recién reinstalada el 2 de diciembre de 2026 (rechacé las "
                "notificaciones y el inicio de sesión en la bienvenida) y segunda prueba con sesión el 5 y 6 de "
-               "diciembre. Una sola cuenta: no describe a todos los usuarios ni a Android. La codificación de cada "
-               "paso sale de las capturas.",
+               "diciembre. Una sola cuenta: no describe a todos los usuarios ni a Android. El estado de cada paso es "
+               "mi lectura de las capturas, no una medición sobre usuarios.",
     },
     "en": {
-        "titulo": f"In my test, the loop that brings back people who searched has its parts,\n"
-                  f"but it breaks in {cuenta['desconectado']} of its {len(pasos)} steps",
-        "sub": f"{cuenta['hecho']} step built, {cuenta['con fricción']} with friction, "
-               f"{cuenta['desconectado']} not connected to the one before, and {cuenta['sin dato']} that cannot be seen from outside",
+        "titulo": "The parts that bring back people who searched are already built.\n"
+                  f"In my test, {cortadas} of the {len(conexiones)} connections between them break",
+        "conexion": {"ok": "", "cortada": "breaks", "sin dato": "?"},
         "pie": "My own test on an iPhone: app reinstalled on December 2, 2026 (I declined notifications and "
                "sign-in on the welcome screens) and a second test, signed in, on December 5 and 6. One account "
-               "only: it does not describe all users or Android. Each step is coded from my screenshots.",
+               "only: it does not describe all users or Android. Each step's status is my reading of the "
+               "screenshots, not a measurement on users.",
     },
 }
 
+
+def distintivo(ax, x, y, estado, r=0.105):
+    """Círculo de estado con su ícono. Corrige la escala distinta de los ejes para que salga redondo."""
+    color, icono, tinta = ESTADO[estado]
+    (x0, y0), (x1, y1) = ax.transData.transform([(0, 0), (1, 1)])
+    ax.add_patch(Ellipse((x, y), 2 * r, 2 * r * (x1 - x0) / (y1 - y0), facecolor=color, edgecolor=SURF,
+                         linewidth=2, zorder=5))
+    ax.text(x, y - 0.004, icono, ha="center", va="center", fontsize=15, fontweight="bold", color=tinta,
+            zorder=6)
+
+
 for lang, sufijo in (("es", ".png"), ("en", ".en.png")):
-    fig = plt.figure(figsize=FIGSIZE, dpi=DPI)
-    ax = fig.add_axes([0.02, 0.2, 0.96, 0.6])
-    ax.set_xlim(0, len(pasos))
-    ax.set_ylim(0, 1)
+    fig = plt.figure(figsize=FIGSIZE, dpi=DPI, facecolor=SURF)
+    ax = fig.add_axes([0.02, 0.17, 0.96, 0.62])
+    n = len(pasos)
+    ax.set_xlim(0, n)
+    ax.set_ylim(0.1, 1.04)
+    ax.set_aspect("auto")
     ax.axis("off")
-    ANCHO = 0.84
+    ANCHO, Y0, ALTO = 0.80, 0.0, 1.02
     for i, p in enumerate(pasos):
-        borde, relleno = ESTILO[p["estado"]]
-        etiqueta = ETIQUETA[lang][p["estado"]]
+        estado = p["estado"]
         pieza, que_se_vio = (p["pieza"], p["que_se_vio"]) if lang == "es" else PASOS_EN[p["paso"]]
         x0 = i + (1 - ANCHO) / 2
-        ax.add_patch(FancyBboxPatch((x0, 0.02), ANCHO, 0.94, boxstyle="round,pad=0,rounding_size=0.06",
-                                    linewidth=2.2, edgecolor=borde, facecolor=relleno,
-                                    linestyle="--" if p["estado"] == "sin dato" else "-"))
-        ax.text(x0 + 0.06, 0.9, p["paso"], fontsize=15, color=GRAY, fontweight="bold", va="top")
-        ax.text(x0 + 0.06, 0.8, "\n".join(textwrap.wrap(pieza, 13)), fontsize=15.5,
-                fontweight="bold", va="top", color=FG)
-        ax.text(x0 + 0.06, 0.6, etiqueta, fontsize=13, fontweight="bold", va="top", color=borde)
-        ax.text(x0 + 0.06, 0.5, "\n".join(textwrap.wrap(que_se_vio, 19)), fontsize=11.5,
-                va="top", color=FG, linespacing=1.3)
-        if i < len(pasos) - 1:
-            siguiente = pasos[i + 1]["estado"]
-            roto = siguiente in ("desconectado", "sin dato")
-            ax.add_patch(FancyArrowPatch((x0 + ANCHO, 0.5), (i + 1 + (1 - ANCHO) / 2, 0.5),
-                                         arrowstyle="-|>", mutation_scale=16, linewidth=2,
-                                         color=AMBER if roto else GRAY))
-
-    titulo(fig, G1[lang]["titulo"], size=23)
-    fig.text(0.02, 0.855, G1[lang]["sub"], fontsize=15, color=GRAY, ha="left", va="top")
+        sin_dato = estado == "sin dato"
+        ax.add_patch(FancyBboxPatch((x0, Y0 + 0.12), ANCHO, ALTO - 0.12, boxstyle="round,pad=0,rounding_size=0.05",
+                                    linewidth=1.4, edgecolor=LINE, facecolor="white" if not sin_dato else SURF,
+                                    linestyle=(0, (5, 4)) if sin_dato else "-", zorder=2))
+        # franja de estado arriba de la tarjeta
+        ax.add_patch(FancyBboxPatch((x0, Y0 + ALTO - 0.035), ANCHO, 0.035, boxstyle="round,pad=0,rounding_size=0.02",
+                                    linewidth=0, facecolor=ESTADO[estado][0], zorder=3, alpha=0 if sin_dato else 1))
+        # número y título
+        ax.text(x0 + 0.07, Y0 + ALTO - 0.11, f"{lang == 'es' and 'Paso' or 'Step'} {p['paso']}", fontsize=12,
+                color=INK2, va="top", zorder=4)
+        ax.text(x0 + 0.07, Y0 + ALTO - 0.19, "\n".join(textwrap.wrap(pieza, 12)), fontsize=16,
+                fontweight="bold", va="top", color=FG, zorder=4, linespacing=1.15)
+        # distintivo + rótulo del estado
+        distintivo(ax, x0 + 0.14, Y0 + 0.56, estado, r=0.058)
+        ax.text(x0 + 0.25, Y0 + 0.56, "\n".join(textwrap.wrap(ETIQUETA[lang][estado], 11)), fontsize=12.5,
+                fontweight="bold", va="center", color=FG, zorder=4, linespacing=1.1)
+        ax.text(x0 + 0.07, Y0 + 0.44, "\n".join(textwrap.wrap(que_se_vio, 20)), fontsize=11,
+                va="top", color=INK2, zorder=4, linespacing=1.3)
+    # conexiones entre tarjetas
+    yc = Y0 + ALTO / 2 + 0.05
+    for i, estado in enumerate(conexiones):
+        xa, xb = i + (1 + ANCHO) / 2, i + 1 + (1 - ANCHO) / 2
+        xm = (xa + xb) / 2
+        if estado in ("hecho", "con fricción"):
+            ax.add_patch(FancyArrowPatch((xa, yc), (xb, yc), arrowstyle="-|>", mutation_scale=18,
+                                         linewidth=2.4, color=INK2, zorder=4))
+        elif estado == "desconectado":
+            ax.plot([xa, xm - 0.05], [yc, yc], color=CRIT, linewidth=2.4, zorder=4, solid_capstyle="round")
+            ax.add_patch(FancyArrowPatch((xm + 0.05, yc), (xb, yc), arrowstyle="-|>", mutation_scale=18,
+                                         linewidth=2.4, color=CRIT, zorder=4))
+            distintivo(ax, xm, yc, "desconectado", r=0.045)
+            ax.text(xm, yc + 0.075, G1[lang]["conexion"]["cortada"], ha="center", va="bottom", fontsize=10.5,
+                    fontweight="bold", color=FG, zorder=6)
+        else:
+            ax.add_patch(FancyArrowPatch((xa, yc), (xb, yc), arrowstyle="-|>", mutation_scale=18,
+                                         linewidth=2, color="#a3a29c", linestyle=(0, (3, 3)), zorder=4))
+    titulo(fig, G1[lang]["titulo"], size=22.5)
+    # leyenda en una fila, con ícono y rótulo
+    lx = 0.02
+    for estado in ("hecho", "con fricción", "desconectado", "sin dato"):
+        color, icono, tinta = ESTADO[estado]
+        fig.patches.append(Ellipse((lx + 0.009, 0.845), 0.017, 0.017 * FIGSIZE[0] / FIGSIZE[1],
+                                   transform=fig.transFigure, facecolor=color, edgecolor="none", figure=fig))
+        fig.text(lx + 0.009, 0.8435, icono, ha="center", va="center", fontsize=10, fontweight="bold", color=tinta)
+        etiqueta = ETIQUETA[lang][estado]
+        fig.text(lx + 0.024, 0.845, etiqueta, ha="left", va="center", fontsize=12.5, color=INK2)
+        lx += 0.024 + 0.0066 * len(etiqueta) + 0.025
     footer(fig, G1[lang]["pie"])
-    fig.savefig(OUT / f"g1_circuito{sufijo}", facecolor=BG)
+    fig.savefig(OUT / f"g1_circuito{sufijo}", facecolor=SURF)
     plt.close(fig)
 
 # ---------------------------------------------------------------------------------------------
