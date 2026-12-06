@@ -20,12 +20,13 @@ Correr desde la raíz del repo:  python3 scripts/charts/despegar-home-app.py
 """
 
 import csv
+import math
 import importlib.util
 import textwrap
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import Ellipse, FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 from PIL import Image
 
 FG = "#111111"
@@ -128,77 +129,79 @@ G1 = {
 }
 
 
-def distintivo(ax, x, y, estado, r=0.105):
-    """Círculo de estado con su ícono. Corrige la escala distinta de los ejes para que salga redondo."""
-    color, icono, tinta = ESTADO[estado]
-    (x0, y0), (x1, y1) = ax.transData.transform([(0, 0), (1, 1)])
-    ax.add_patch(Ellipse((x, y), 2 * r, 2 * r * (x1 - x0) / (y1 - y0), facecolor=color, edgecolor=SURF,
-                         linewidth=2, zorder=5))
-    ax.text(x, y - 0.004, icono, ha="center", va="center", fontsize=15, fontweight="bold", color=tinta,
-            zorder=6)
+# Forma: un anillo, como los "growth loops" de Reforge (nodos numerados alrededor, rótulos afuera). Los
+# nodos son los pasos (círculo de estado con ícono); los arcos, las conexiones: llenos donde un paso lleva
+# al siguiente, cortados con una cruz donde se rompen, punteados donde no se ve desde afuera. Un arco claro
+# cierra el circuito: quien compra vuelve a buscar.
+CIERRE = {"es": "La línea punteada clara cierra el circuito: quien compra vuelve a buscar.",
+          "en": "The light dotted line closes the loop: people who buy search again."}
+CENTRO = {"es": "conexiones\nse cortan", "en": "connections\nbreak"}
+ANGULOS = [120, 60, 0, -60, -120, -180]  # sentido horario, desde arriba a la izquierda
+RADIO, HUECO = 1.12, 12  # radio del anillo y grados libres alrededor de cada nodo
 
 
+def _pt(a, r=RADIO):
+    return r * math.cos(math.radians(a)), r * math.sin(math.radians(a))
+
+
+def _arco(ax, a0, a1, **kw):
+    pts = [_pt(a0 + (a1 - a0) * t / 50) for t in range(51)]
+    ax.plot(*zip(*pts), **kw)
+    return pts
+
+
+def _punta(ax, pts, color, escala=26, z=3):
+    ax.add_patch(FancyArrowPatch(pts[-3], pts[-1], arrowstyle="-|>", mutation_scale=escala, color=color,
+                                 linewidth=0, zorder=z))
+
+
+assert len(pasos) == len(ANGULOS), "el anillo está pensado para seis pasos"
 for lang, sufijo in (("es", ".png"), ("en", ".en.png")):
     fig = plt.figure(figsize=FIGSIZE, dpi=DPI, facecolor=SURF)
-    ax = fig.add_axes([0.02, 0.17, 0.96, 0.62])
-    n = len(pasos)
-    ax.set_xlim(0, n)
-    ax.set_ylim(0.1, 1.04)
-    ax.set_aspect("auto")
+    ax = fig.add_axes([0.0, 0.11, 1.0, 0.76])
+    ax.set_xlim(-3.7, 3.7)
+    ax.set_ylim(-1.62, 1.62)
+    ax.set_aspect("equal")
     ax.axis("off")
-    ANCHO, Y0, ALTO = 0.80, 0.0, 1.02
-    for i, p in enumerate(pasos):
-        estado = p["estado"]
-        pieza, que_se_vio = (p["pieza"], p["que_se_vio"]) if lang == "es" else PASOS_EN[p["paso"]]
-        x0 = i + (1 - ANCHO) / 2
-        sin_dato = estado == "sin dato"
-        ax.add_patch(FancyBboxPatch((x0, Y0 + 0.12), ANCHO, ALTO - 0.12, boxstyle="round,pad=0,rounding_size=0.05",
-                                    linewidth=1.4, edgecolor=LINE, facecolor="white" if not sin_dato else SURF,
-                                    linestyle=(0, (5, 4)) if sin_dato else "-", zorder=2))
-        # franja de estado arriba de la tarjeta
-        ax.add_patch(FancyBboxPatch((x0, Y0 + ALTO - 0.035), ANCHO, 0.035, boxstyle="round,pad=0,rounding_size=0.02",
-                                    linewidth=0, facecolor=ESTADO[estado][0], zorder=3, alpha=0 if sin_dato else 1))
-        # número y título
-        ax.text(x0 + 0.07, Y0 + ALTO - 0.11, f"{lang == 'es' and 'Paso' or 'Step'} {p['paso']}", fontsize=12,
-                color=INK2, va="top", zorder=4)
-        ax.text(x0 + 0.07, Y0 + ALTO - 0.19, "\n".join(textwrap.wrap(pieza, 12)), fontsize=16,
-                fontweight="bold", va="top", color=FG, zorder=4, linespacing=1.15)
-        # distintivo + rótulo del estado
-        distintivo(ax, x0 + 0.14, Y0 + 0.56, estado, r=0.058)
-        ax.text(x0 + 0.25, Y0 + 0.56, "\n".join(textwrap.wrap(ETIQUETA[lang][estado], 11)), fontsize=12.5,
-                fontweight="bold", va="center", color=FG, zorder=4, linespacing=1.1)
-        ax.text(x0 + 0.07, Y0 + 0.44, "\n".join(textwrap.wrap(que_se_vio, 20)), fontsize=11,
-                va="top", color=INK2, zorder=4, linespacing=1.3)
-    # conexiones entre tarjetas
-    yc = Y0 + ALTO / 2 + 0.05
-    for i, estado in enumerate(conexiones):
-        xa, xb = i + (1 + ANCHO) / 2, i + 1 + (1 - ANCHO) / 2
-        xm = (xa + xb) / 2
+    ax.add_patch(Circle((0, 0), RADIO * 0.72, facecolor="#f3f2ee", edgecolor="none", zorder=0))
+    n = len(pasos)
+    for i in range(n):
+        a0 = ANGULOS[i] - HUECO
+        a1 = (ANGULOS[i + 1] if i < n - 1 else ANGULOS[0] - 360) + HUECO
+        estado = conexiones[i] if i < n - 1 else "cierre"
         if estado in ("hecho", "con fricción"):
-            ax.add_patch(FancyArrowPatch((xa, yc), (xb, yc), arrowstyle="-|>", mutation_scale=18,
-                                         linewidth=2.4, color=INK2, zorder=4))
+            _punta(ax, _arco(ax, a0, a1, color=INK2, lw=5, solid_capstyle="round", zorder=2), INK2)
         elif estado == "desconectado":
-            ax.plot([xa, xm - 0.05], [yc, yc], color=CRIT, linewidth=2.4, zorder=4, solid_capstyle="round")
-            ax.add_patch(FancyArrowPatch((xm + 0.05, yc), (xb, yc), arrowstyle="-|>", mutation_scale=18,
-                                         linewidth=2.4, color=CRIT, zorder=4))
-            distintivo(ax, xm, yc, "desconectado", r=0.045)
-            ax.text(xm, yc + 0.075, G1[lang]["conexion"]["cortada"], ha="center", va="bottom", fontsize=10.5,
-                    fontweight="bold", color=FG, zorder=6)
+            am = (a0 + a1) / 2
+            _arco(ax, a0, am + 8, color=CRIT, lw=5, solid_capstyle="round", zorder=2)
+            _punta(ax, _arco(ax, am - 8, a1, color=CRIT, lw=5, solid_capstyle="round", zorder=2), CRIT)
+            x, y = _pt(am)
+            ax.add_patch(Circle((x, y), 0.09, facecolor=SURF, edgecolor=CRIT, linewidth=2.5, zorder=4))
+            ax.text(x, y - 0.005, "✕", ha="center", va="center", color=CRIT, fontsize=15, fontweight="bold", zorder=5)
+        elif estado == "sin dato":
+            _punta(ax, _arco(ax, a0, a1, color="#a3a29c", lw=3.5, linestyle=(0, (2, 2.5)), zorder=2), "#a3a29c", 22)
         else:
-            ax.add_patch(FancyArrowPatch((xa, yc), (xb, yc), arrowstyle="-|>", mutation_scale=18,
-                                         linewidth=2, color="#a3a29c", linestyle=(0, (3, 3)), zorder=4))
+            _punta(ax, _arco(ax, a0, a1, color="#d9d8d2", lw=3, linestyle=(0, (2, 2.5)), zorder=1), "#d9d8d2", 20, 1)
+    for i, p in enumerate(pasos):
+        color, icono, tinta = ESTADO[p["estado"]]
+        pieza, que_se_vio = (p["pieza"], p["que_se_vio"]) if lang == "es" else PASOS_EN[p["paso"]]
+        x, y = _pt(ANGULOS[i])
+        ax.add_patch(Circle((x, y), 0.16, facecolor=color, edgecolor=SURF, linewidth=4, zorder=6))
+        ax.text(x, y - 0.01, icono, ha="center", va="center", color=tinta, fontsize=21, fontweight="bold", zorder=7)
+        cos = math.cos(math.radians(ANGULOS[i]))
+        ha = "left" if cos > 0.1 else "right" if cos < -0.1 else "center"
+        lx, ly = _pt(ANGULOS[i], RADIO + 0.34)
+        if ANGULOS[i] in (0, -180):
+            ly = y
+        ax.text(lx, ly + 0.17, f"{p['paso']} · {pieza}", ha=ha, va="bottom", fontsize=16.5, fontweight="bold", color=FG)
+        ax.text(lx, ly + 0.12, ETIQUETA[lang][p["estado"]], ha=ha, va="top", fontsize=12.5, fontweight="bold", color=INK2)
+        ax.text(lx, ly - 0.03, "\n".join(textwrap.wrap(que_se_vio, 34)), ha=ha, va="top", fontsize=11.5,
+                color=INK2, linespacing=1.3)
+    ax.text(0, 0.14, f"{cortadas} / {len(conexiones)}", ha="center", va="center", fontsize=50, fontweight="bold",
+            color=CRIT, zorder=3)
+    ax.text(0, -0.24, CENTRO[lang], ha="center", va="center", fontsize=15.5, color=FG, linespacing=1.2, zorder=3)
     titulo(fig, G1[lang]["titulo"], size=22.5)
-    # leyenda en una fila, con ícono y rótulo
-    lx = 0.02
-    for estado in ("hecho", "con fricción", "desconectado", "sin dato"):
-        color, icono, tinta = ESTADO[estado]
-        fig.patches.append(Ellipse((lx + 0.009, 0.845), 0.017, 0.017 * FIGSIZE[0] / FIGSIZE[1],
-                                   transform=fig.transFigure, facecolor=color, edgecolor="none", figure=fig))
-        fig.text(lx + 0.009, 0.8435, icono, ha="center", va="center", fontsize=10, fontweight="bold", color=tinta)
-        etiqueta = ETIQUETA[lang][estado]
-        fig.text(lx + 0.024, 0.845, etiqueta, ha="left", va="center", fontsize=12.5, color=INK2)
-        lx += 0.024 + 0.0066 * len(etiqueta) + 0.025
-    footer(fig, G1[lang]["pie"])
+    footer(fig, G1[lang]["pie"] + " " + CIERRE[lang])
     fig.savefig(OUT / f"g1_circuito{sufijo}", facecolor=SURF)
     plt.close(fig)
 
