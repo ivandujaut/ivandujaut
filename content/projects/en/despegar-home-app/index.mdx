@@ -1,6 +1,6 @@
 ---
 title: "Despegar price alerts: does the app tell you when flights get cheaper?"
-tagline: "In my test, the alert was created without asking for permission, and the notification channel stayed quiet: four promotions came through it."
+tagline: "In my test, the alert was created without asking for permission to notify, and the notifications that came were promotions, with no sound."
 description: "I tested the flight price alert in the Despegar app on an iPhone: how you create it, why in my test the notifications arrived quietly, how much a returning purchase is worth, and what I would do first in the Growth team's place."
 year: 2026
 date: "2026-12-06"
@@ -38,56 +38,59 @@ metrics:
 code:
   - "scripts/analysis/despegar-home-app.py"
   - "scripts/charts/despegar-home-app.py"
-question: "In my test, the app knew which trip I searched for and its price that day, but its notification would come through the same channel as the promotions. How many notifications a week will someone who asked for an alert accept before they turn them all off?"
+question: "In my test, the app knew which trip I searched for and its price that day, but its notification would come in the same place as the promotions. How many notifications a week will someone who asked for an alert accept before they turn them all off?"
 translationKey: "despegar-home-app"
 draft: false
 ---
 
 {/* Short version (template: .claude/docs/narrativa-version-corta.md). Numbers: data/despegar-home-app/facts.md. */}
 
-On December 2, 2026, I reinstalled the Despegar app on my iPhone. The second screen asked me: "Do you
-want us to tell you if what you search for drops in price?" I said no. I searched for a flight from
-Posadas to Buenos Aires for January and asked SOFIA, the app's assistant, for a price alert. Four days
-later, my phone had four Despegar notifications that I had not seen. All four were promotions; none of
-them named my route.
+On December 2, 2026, I reinstalled the Despegar app on my iPhone. The first thing it asked me was: "¿Querés
+que te avisemos si lo que buscás baja de precio?" (do you want us to tell you if what you search for gets
+cheaper?). I said no. Then I searched for a flight from Posadas to Buenos Aires for January and asked
+SOFIA, the app's assistant, for a price alert.
 
-This matters because of money. In my calculation on the revenue and orders [published by Prosus](https://web.archive.org/web/20261126072818/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-kpi-datasheet.xlsx),
-Despegar's owner, every 1,000 purchases from a returning customer are worth between USD 74,400
-and 77,200 in revenue. And bringing in a new customer cost up to USD 107, in my calculation on the [2024
-20-F](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm) (the annual report Despegar files with the US stock market regulator).
+Four days later, my phone had four Despegar notifications that I had not seen. None of them was from my
+alert: they were promotions.
 
-So why, in my test, did an app that already knew which trip I searched for put the alert in a channel
-that is not visible, the same one the promotions use?
+**In short:** the app lets you create a price alert, but in my test it never asked me for permission to
+notify me in a way I would see. I propose asking for that permission right when the person creates the
+alert, and measuring whether more people come back and buy.
 
-## The full picture
+## Why it matters
 
-Despegar sells flights, hotels and packages in Latin America. According to its filings with the
-regulator, the app went from 36.1% of its transactions [in early 2023](https://www.sec.gov/Archives/edgar/data/1703141/000110465924062523/tm2414724d1_6k.htm) to 53.6% [at the end of 2024](https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm). In
-2024 it had [4.8 million travel customers](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm), and 51.4% had bought before.
+There are two ways to sell more: bring in new customers, or bring back people who already searched. New
+customers are expensive. In my calculation on the [2024 20-F](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm), Despegar's annual report to the US
+stock market regulator, a new customer cost up to USD 107. And [according to
+Prosus](https://web.archive.org/web/20261125234822/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-media-release.pdf), Despegar's owner, its operating profit went down in the half year that ended in September
+2026 because of spending to bring in customers. It ended at 9% of revenue.
 
-[According to Prosus](https://web.archive.org/web/20261125234822/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-media-release.pdf), in the half year that ended in September 2026, Despegar's adjusted EBITDA
-(operating profit before interest, taxes, depreciation and amortization) went down because it invested in bringing
-in new customers, with a 9% margin. The other half of the business is bringing back the people who
-already came in. Someone who comes back because of a notification goes straight to the app, and
-Despegar does not pay Google again.
+Bringing people back is not paid per visit: someone who returns through a notification goes straight to
+the app, and Despegar does not pay Google again. In my calculation on the
+orders and revenue [published by Prosus](https://web.archive.org/web/20261126072818/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-kpi-datasheet.xlsx), every 1,000 purchases from returning people bring in
+between USD 74,400 and 77,200 in revenue.
+
+This happens mostly in the app: according to Despegar's filings with the regulator, it went from
+36.1% of its transactions [in early 2023](https://www.sec.gov/Archives/edgar/data/1703141/000110465924062523/tm2414724d1_6k.htm) to 53.6% [at the end of 2024](https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm). In 2024 it had
+[4.8 million travel customers](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm), and a bit more than half, 51.4%, had bought before.
 
 ## What happened in my test
 
-SOFIA showed me the price by month and a "Crear alerta de precio" (create price alert) button. It asked
-for a maximum price. I said I only wanted to know if the price went down, and it asked again. I accepted
-a cap, it asked me to sign in, and after I signed in with Google I had to set up the alert again. Then it was created: "I will let you know if the price goes below ARS 90,000 per
-person" (Argentine pesos).
+**Creating the alert took effort.** SOFIA asked me for a maximum price. I said I only wanted to know if
+it dropped; it asked again. I accepted a cap, it asked me to sign in, and after signing in I
+had to build the alert again. It was created: it would tell me if the price dropped below ARS 90,000 (Argentine
+pesos) per person.
 
-It never asked me to turn on notifications. On December 6 I created another alert from a form in "Mi
-Cuenta" (my account), and it did not ask either. It ended with "Done! We will let you know when prices
-go down."
+**It never asked for permission to notify me.** Not SOFIA, and not the alert form in "Mi Cuenta", which I
+tried on December 6. The form ended with "we will tell you when prices drop", without saying how.
 
-In the iPhone settings, Despegar was set to "Deliver Quietly": it can send notifications, but only to
-the Notification Center, with no sound, no banner and not on the lock screen. I never
-touched those settings. This matches what Apple calls [provisional authorization](https://web.archive.org/web/20261206192647/https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications.md), which lets an app send
-notifications this way without showing the permission prompt. The four promotions came through that
-channel: Salvador with ICBC bank, Mar del Plata with "last day of Black Despegar", "You have up to
-$60,000 to travel" and Bariloche in installments with Galicia bank.
+**The notifications came quietly.** In the iPhone settings, Despegar was set to "Deliver Quietly": its
+notifications make no sound, do not show on the lock screen, and only stay in the list you open by
+swiping down from the top. I never touched those settings. Apple calls this [provisional
+authorization](https://web.archive.org/web/20261206192647/https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications.md): it lets an app send notifications this way without asking.
+
+**And promotions came through there.** The four were deals for Salvador, Mar del Plata and Bariloche, and
+a "Tenés hasta $60.000 para viajar" (up to $60,000 to travel) offer.
 
 <Figure
   src="/projects/despegar-home-app/g2_capturas.en.png"
@@ -97,34 +100,31 @@ $60,000 to travel" and Bariloche in installments with Galicia bank.
   caption="My own iPhone screenshots, December 2, 5 and 6, 2026, cropped. One account only."
 />
 
-This does not show whether my alert had anything to report: the price was 93,086 pesos and the cap
-was 90,000.
+One note: I do not know if my alert had anything to tell me. The price was 93,086 pesos and I had asked
+for a notification below 90,000.
 
 ## How to create a price alert in Despegar so that it reaches you
 
-Nobody knows in advance when fares will drop; a price alert helps you find out, and the Despegar app
-has one. This is what I found in the iPhone app on December 6, 2026 (I did not test it on
-Android):
+This part is practical. Nobody knows in advance when fares will drop; a price alert helps you find out,
+and Despegar has one. This is how it worked on iPhone on December 6, 2026:
 
-1. **From SOFIA.** Search for the flight with the search bar at the top of the home screen; the
-   conversation shows a "Crear alerta de precio" button. It asks for a maximum price per person and, if
-   you are not signed in, it asks you to sign in at the end.
-2. **From your account.** Tap "Cuenta" at the bottom right, then "Alerta de precios" → "Crear alerta".
-   It is a form: flights or packages, origin, destination, dates and maximum price. It starts empty,
-   even if you searched for that trip a few minutes before.
+1. **From SOFIA.** Search for the flight with the search bar on the home screen and tap "Crear alerta de
+   precio". It asks for a maximum price and, if you are not signed in, asks you to sign in.
+2. **From your account.** "Cuenta" → "Alerta de precios" → "Crear alerta": a form with origin,
+   destination, dates and maximum price.
 3. **So that you see the notification.** Check Settings → Notifications → Despegar. If only
    "Notification Center" is on, as in my test, also turn on "Lock Screen" and "Banners".
 
 Your alerts stay in "Cuenta" → "Alerta de precios", where you can also delete them.
 
-## One link is missing
+## What fails: the parts do not connect
 
-The obvious reading would be that Despegar is missing a feature. But the parts are there, and some are
-better than at the competition. In my review on November 30, Despegar was the only app that asked for
-notifications with a reason (Booking asked for them for marketing; Turismocity and Aerolíneas Argentinas
-showed the system prompt with no context). And in my test on December 2, "Continúa tu búsqueda"
-(continue your search) was still at the top of the home screen, even without signing in. What was
-missing in my test was that each part leads to the next one.
+Despegar is not missing a feature: it already has the parts, and some are better than the competition's.
+What fails is that one does not lead to the next.
+
+There are three parts: the "Continúa tu búsqueda" (continue your search) card at the top of the home
+screen; the price alert; and the permission request with a reason in the welcome screens, which, in my
+review of four travel apps on November 30, only Despegar did.
 
 <Figure
   src="/projects/despegar-home-app/g1_circuito.en.png"
@@ -134,57 +134,68 @@ missing in my test was that each part leads to the next one.
   caption="My own coding of my iPhone screenshots, December 2 to 6, 2026, with one account. The state of each step is my reading of what I saw, not a measurement of users."
 />
 
-Back in the app, the card for my search had no price and the alert was not on the home
-screen. The price for that route was on the home screen: $93,086 for January 26 to 31, two screens
-further down, in a carousel ("Pasajes baratos", cheap flights) that did not say it was my search.
+The chart shows where it breaks. The alert does not ask for permission, so the notification comes
+quietly. And when I came back to the app, the card for my search
+showed no price and no alert. The price for that route was there, two screens down, in a deals carousel
+("Pasajes baratos") that did not say it was my search: $93,086, from January 26 to 31.
 
 <Thesis>
 
-Despegar already has the three parts it needs to bring back people who searched and did not buy: the
-saved search at the top of the home screen, the price alert, and a notification request with a reason.
-In my test they do not connect to each other, and what the welcome screen promises ends in an alert that
-notifies quietly, through the same channel as the promotions.
+Despegar already has everything it needs to bring back people who searched and did not buy: it saves the
+search, offers a price alert and knows how to ask for permission to notify with a reason. In my test,
+those three things did not connect. The welcome screens promised to tell me if the price dropped, but the
+alert was created without asking for that permission, and its notification, if it comes, comes quietly,
+in the same place as the promotions.
 
 </Thesis>
 
-## Who did it the other way around
+## Who does it the other way around
 
-Hopper, a travel app, asks for notification permission when you tap to be told if the price drops,
-according to [Growth.Design](https://web.archive.org/web/20260622041106/https://growth.design/case-studies/hopper-permission-requests-ux), a site of product case studies. And LinkedIn's team, [quoted there](https://web.archive.org/web/20260628020930/https://growth.design/case-studies/linkedin-retention-triggers), says a
-request in context converts 5 to 10 out of 100, against 1 or 2 for a generic one. First the request, tied
-to what the person wants.
+Hopper, a travel app, asks for permission when you tap to be told if the price drops.
+[Growth.Design](https://web.archive.org/web/20260622041106/https://growth.design/case-studies/hopper-permission-requests-ux), a site that reviews products, calls it the best moment of its flow. And according
+to LinkedIn's team, [quoted there](https://web.archive.org/web/20260628020930/https://growth.design/case-studies/linkedin-retention-triggers), 5 to 10 out of 100 people accept a request like that, against
+1 or 2 when it comes without context. That is what they say about themselves, but the order is clear:
+ask when the person wants something.
 
 ## What I would do in the Growth team's place
 
-1. Signing in should not lose a half-built alert. This goes first because it is a fix to
-   something that already exists, and while it is there, that loss distorts every test of the next
-   steps.
-2. Ask for notification permission when the alert is created, with the reason on screen, to people
-   who have not given it, right when they asked to be notified.
-3. A one-tap alert: "tell me if it drops below today's price", with a manual cap as an option.
-4. Only after that, today's price and the alert inside "Continúa tu búsqueda".
+Four steps, in this order:
 
-I would decide with one number: how many more purchases there are within 30 days, per 100 people who
-tap "Crear alerta", against a random control group, split by purchase history (no account, account
-without purchases, and past purchases). The early signal comes first: what share of those people ends
-with an alert whose notification shows on the lock screen or as a banner. The limit
-that decides is notification opt-outs. The alert and the promotions share the visible permission, and if
-the Commercial team overloads it, both are lost.
+1. **Make sure that signing in does not delete a half-built alert.** It is a bug, and while it is there,
+   it affects any test of the other steps.
+2. **Ask for notification permission when the alert is created**, with the reason on screen, to people
+   who have not given it. It is the moment the person just asked to be told.
+3. **A one-tap alert:** "tell me if it drops below today's price", with the maximum price as an option,
+   because in my test that was what caused the most back-and-forth.
+4. **Only after that, today's price and the alert on the "Continúa tu búsqueda" card.**
 
-With benchmarks from [Airship](https://web.archive.org/web/20260521174046/https://growth.airship.com/rs/313-QPJ-195/images/Airship-2025-Push-Notification-Benchmarks-EN.pdf) (a company that sells notification delivery), my model projects 31 to 976
-opens for each notification that reaches 10,000 people with an alert, if the permission is requested when
-the alert is created and the same share accepts as the share of travel app users on iOS who had
-notifications on in 2024. These are gross opens. How many
-of those end in a purchase is data that Despegar has and I do not: it would be the first thing I would
-ask for.
+**How I would know if it works:**
 
-I would not redesign the home screen, make SOFIA the entry point for everyone, or make the
-price cap required. And if, with the permission asked at the right moment, purchases at
-30 days did not move against the control group, I would review what the notification says and when it
-arrives before changing the home screen card.
+- **The number that decides:** how many more purchases there are within 30 days, per 100 people who tap
+  "Crear alerta", against a random group that keeps seeing today's app, split by whether they bought
+  before.
+- **The early signal:** how many of those people end up with an alert that really notifies them, with
+  sound or on the lock screen.
+- **What cannot get worse:** how many people turn notifications off. If notifications fill up with
+  promotions, people turn them all off and the alert is lost too.
 
-This is one run on one iPhone with one account, with data as of December 6, 2026. If another run,
-on Android or on another day, showed that the app asks for permission when the alert is created and does
-not lose the alert when you sign in, the core of the thesis would be refuted. The field work, the calculations and the source of each number are in the full analysis.
+**The size, from the outside.** With numbers from [Airship](https://web.archive.org/web/20260521174046/https://growth.airship.com/rs/313-QPJ-195/images/Airship-2025-Push-Notification-Benchmarks-EN.pdf), a company that sells notification
+delivery, my model says that out of 10,000 people with an alert, between 31 and 976 would open the app for
+each notification. These are outside assumptions, explained in the full analysis. How many of them buy is
+data that Despegar has and I do not: it would be the first thing I would ask for.
 
-<small>Independent analysis, not affiliated with any of the companies mentioned.</small>
+**What I would not do.** Redesign the home screen or make SOFIA the entry point for everyone. And if
+purchases did not go up against the comparison group, I would review what the notification says
+and when it arrives before changing the home screen card.
+
+## In short
+
+In my test, the app already knew which trip I searched for and how much it cost. What was missing was
+asking me, when I created the alert, for permission to notify me in a way I would see. The parts already
+exist, and the change is measured in purchases.
+
+The limits: one test, one iPhone, one account, as of December 6, 2026. If another test showed the app
+asking for permission when the alert is created and not losing it at sign-in, this thesis would not hold. Details and sources are in
+the full analysis.
+
+<small>Independent analysis, not affiliated with the companies mentioned.</small>
