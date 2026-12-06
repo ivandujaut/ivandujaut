@@ -267,7 +267,7 @@ for lang, sufijo in (("es", ".png"), ("en", ".en.png")):
     plt.close(fig)
 
 # ---------------------------------------------------------------------------------------------
-# g3 · Aperturas por cada tanda de avisos a 10.000 alertas (mi cuenta, benchmarks de Airship)
+# g3 · Aperturas brutas por cada aviso a 10.000 personas con alerta (mi cuenta, benchmarks de Airship)
 # ---------------------------------------------------------------------------------------------
 spec = importlib.util.spec_from_file_location("cuentas", RAIZ / "scripts" / "analysis" / "despegar-home-app.py")
 cuentas = importlib.util.module_from_spec(spec)
@@ -293,23 +293,23 @@ NIVEL_EN = {"bajo": "low", "medio": "middle", "alto": "high", "baja": "low", "me
 G3 = {
     "es": {
         "xlabel": "Apertura de cada aviso (viajes, iOS)",
-        "ylabel": "Aceptación del permiso (iOS)",
-        "titulo": f"Mi modelo proyecta: si la app pide el permiso al crear la alerta, cada tanda de\n"
-                  f"avisos a {miles(N)} alertas traería de {miles(lo)} a {miles(hi)} aperturas, con {miles(mid)} en el centro",
-        "pie": "Elaboración propia: alertas × aceptación × apertura. Aceptación: opt-in de push en iOS, todas las "
-               "apps, percentiles 10, 50 y 90 (Airship, informe 2025 con datos de 2024). Apertura: avisos de viajes "
-               "y transporte en iOS; el 12,2% es rótulo del gráfico de Airship y el 3,7% y el 1,2% son mi lectura "
-               "de ese gráfico. Son avisos de todo tipo, no de precio. Falta la conversión a compra: no es pública.",
+        "ylabel": "Aceptación del permiso (viajes, iOS)",
+        "titulo": f"Mi modelo proyecta: si la app pide el permiso al crear la alerta, cada aviso a\n"
+                  f"{miles(N)} personas con alerta traería de {miles(lo)} a {miles(hi)} aperturas, con {miles(mid)} en el centro",
+        "pie": "Elaboración propia: alertas × aceptación × apertura. Las dos tasas son de apps de viajes y transporte "
+               "en iOS, percentiles 10, 50 y 90 (Airship, informe 2025 con datos de 2024); la aceptación es mi lectura de "
+               "su gráfico, y de la apertura el 12,2% es rótulo y el 3,7% y el 1,2% son lectura. Son aperturas brutas, "
+               "no incrementales, de avisos de todo tipo. Falta la conversión a compra: no es pública.",
     },
     "en": {
         "xlabel": "Open rate of each notification (travel, iOS)",
-        "ylabel": "Permission opt-in (iOS)",
-        "titulo": f"My model projects: if the app asks for permission with the alert, each round of\n"
-                  f"notifications to {N:,} alerts would bring {lo:,.0f} to {hi:,.0f} opens ({mid:,.0f} in the middle)",
-        "pie": "Author's calculation: alerts × opt-in × open rate. Opt-in: iOS push opt-in, all apps, 10th, 50th "
-               "and 90th percentiles (Airship, 2025 report with 2024 data). Open rate: travel and transportation "
-               "notifications on iOS; 12.2% is a label on Airship's chart, and 3.7% and 1.2% are my reading of that "
-               "chart. These are notifications of every kind, not price alerts. The conversion to a purchase is "
+        "ylabel": "Permission opt-in (travel, iOS)",
+        "titulo": f"My model projects: if the app asks for permission with the alert, each notification to\n"
+                  f"{N:,} people with an alert would bring {lo:,.0f} to {hi:,.0f} opens ({mid:,.0f} in the middle)",
+        "pie": "Author's calculation: alerts × opt-in × open rate. Both rates are for travel and transportation apps "
+               "on iOS, 10th, 50th and 90th percentiles (Airship, 2025 report with 2024 data); opt-in is my reading of "
+               "their chart, and for the open rate 12.2% is a label while 3.7% and 1.2% are my reading. These are gross "
+               "opens, not incremental ones, from notifications of every kind. The conversion to a purchase is "
                "missing: it is not public.",
     },
 }
@@ -328,7 +328,7 @@ for lang, sufijo in (("es", ".png"), ("en", ".en.png")):
     ax.set_xticks(range(len(cols)))
     ax.set_xticklabels([f"{rotulo(k)}\n{pct(v, lang)}" for k, v in cols], fontsize=14)
     ax.set_yticks(range(len(filas)))
-    ax.set_yticklabels([f"{rotulo(k)}: {pct(v, lang)}" for k, v in filas], fontsize=14)
+    ax.set_yticklabels([f"{rotulo(k)}: ≈{v * 100:.0f}%" for k, v in filas], fontsize=14)  # lectura de gráfico
     ax.set_xlabel(G3[lang]["xlabel"], fontsize=14, color=GRAY, labelpad=12)
     ax.set_ylabel(G3[lang]["ylabel"], fontsize=14, color=GRAY, labelpad=12)
     ax.xaxis.set_label_position("top")
