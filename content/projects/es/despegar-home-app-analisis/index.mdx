@@ -48,35 +48,41 @@ draft: false
 
 <Abstract label="En resumen">
 
-Despegar ya tiene armado el camino para que vuelva quien buscó y no compró. En mi cuenta, cada 1.000
-compras que recupere valen entre USD 74.400 y 77.200 de ingreso, y traer a un cliente nuevo le costó
-hasta USD 107 en 2024. En mi prueba en un iPhone, del 2 al 6 de diciembre de 2026, la alerta se creó sin pedir el
-permiso de avisos, y los que llegaron fueron cuatro promociones, sin sonido y sin aparecer en la
-pantalla bloqueada.
+La app de Despegar te deja crear una alerta de precio, pero en mi prueba en un iPhone, del 2 al 6 de
+diciembre de 2026, nunca me pidió permiso para avisarme de una forma que yo viera. Los únicos avisos que
+llegaron fueron cuatro promociones, sin sonido y fuera de la pantalla bloqueada. Importa por plata: en mi
+cuenta, cada 1.000 compras de gente que vuelve valen entre USD 74.400 y 77.200 de ingreso, y traer a un
+cliente nuevo le costó hasta USD 107 en 2024. Propongo pedir ese permiso justo cuando la persona crea la
+alerta, y decidir con un número: cuántas compras más hay a 30 días.
 
 </Abstract>
 
 <Thesis>
 
-Despegar ya tiene las tres piezas para que vuelva quien buscó y no compró: la búsqueda guardada arriba de
-la home, la alerta de precio y un pedido de notificaciones con motivo. En mi prueba no se tocan entre sí,
-y lo que la bienvenida promete termina en una alerta que avisa en silencio, por el mismo canal por el que
-llegan las promociones.
+Despegar ya tiene todo para que vuelva quien buscó y no compró: guarda la búsqueda, ofrece una alerta de
+precio y sabe pedir permiso para avisar con un motivo. En mi prueba, esas tres cosas no se conectaron. La
+bienvenida prometía avisarme si bajaba el precio, pero la alerta se creó sin pedir ese permiso, y su aviso,
+si llega, llega en silencio, por el mismo lugar que las promociones.
 
 </Thesis>
 
-**Mi recomendación, en orden:** que iniciar sesión no pierda la alerta a medio armar; pedir el permiso de
-avisos en el momento de crear la alerta, con el motivo a la vista; una alerta de un toque ("avisame si
-baja del precio de hoy"); y recién después, el precio de hoy en la tarjeta "Continúa tu búsqueda". Se
-decide con un número fijado antes: cuántas compras más hay a 30 días, cada 100 personas que crean una
-alerta, contra un grupo de control.
+**Cómo está armado este análisis.** Primero, qué es dato y qué es supuesto. Después, por qué importa en
+plata. Después, la respuesta corta a si Despegar avisa cuando baja el precio y el recorrido de mi prueba,
+paso a paso. Al final, la cuenta, qué gana cada equipo, qué haría yo y lo que este trabajo no puede
+sostener.
+
+**Mi recomendación, en una línea:** arreglar que iniciar sesión borre la alerta, pedir el permiso de
+avisos al crearla, ofrecer una alerta de un toque y, recién después, mostrar el precio de hoy en la
+tarjeta "Continúa tu búsqueda". Se decide con un número fijado antes: cuántas compras más hay a 30 días,
+cada 100 personas que crean una alerta, contra un grupo elegido al azar que no ve los cambios (el grupo de
+control).
 
 ## Qué es dato y qué es supuesto
 
-Lo que medí es una corrida con fecha, en un solo iPhone y una sola cuenta. Lo que Despegar y Prosus (su
-dueña) dicen de sí mismas va atribuido, igual que lo que dicen de sí mismas Airship (una empresa que
-vende el servicio de mandar avisos) y Hopper (una app de viajes). Mis cuentas llevan su fórmula y están
-en un script.
+Hay tres tipos de información en este caso, y cada uno se lee distinto. Lo que medí yo es una sola prueba,
+con fecha, en un iPhone y con una cuenta. Lo que Despegar, Prosus (su dueña), Airship (una empresa que
+vende el envío de avisos) y Hopper (una app de viajes) dicen de sí mismas va atribuido. Y mis cuentas
+llevan su fórmula y están en un script.
 
 | Cifra                                                                                                                                                                                                                                                                                                                                  | Estatus                                                                    | Fuente                                                                                                                                                                                                                                                                                                                                                                                                |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -107,49 +113,51 @@ en un script.
   es su afirmación, no un dato sobre el mercado. Los valores con ≈ salen de leer un gráfico.
 </TableCaption>
 
-## Por qué importa ahora: la plata está en el que vuelve
+## Por qué importa: la plata está en el que vuelve
 
-Despegar vende pasajes, hoteles y paquetes en América Latina y es de Prosus. Su facturación se puede
-abrir como pedidos por ingreso por pedido. Con las [planillas de Prosus](https://web.archive.org/web/20261126072818/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-kpi-datasheet.xlsx), el año fiscal 2026 (de abril de
-2025 a marzo de 2026) cerró con 10.421 mil pedidos y USD 804 millones de ingreso: en mi cuenta, USD 77,2
-por pedido. Para las compras de vuelta uso un rango de USD 74 a 77 por pedido: la punta baja sale del
-primer semestre del año fiscal 2027 y la alta, del año fiscal 2026; las dos, con los pedidos que Prosus reexpresó sin
-Koin, su financiera de Brasil (la planilla no aclara si el ingreso también la excluye). Los USD 804 millones
-incluyen el ajuste por la hiperinflación de Argentina; sin él, el año da USD 74,6 por pedido, dentro del
-mismo rango. Traducido, en mi
-cuenta, 1% más de pedidos son 104.210 pedidos y, al ingreso promedio del año fiscal 2026, unos USD 8
-millones por año.
+La idea de esta sección es simple: hacer volver a quien ya buscó vale plata, y hoy Despegar gasta mucho
+en traer gente nueva.
 
-Los pedidos, a su vez, son clientes por compras de cada cliente. Según el [20-F](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm) (el informe anual que
-Despegar presenta ante la SEC, el regulador de la bolsa de Estados Unidos), en 2024 tuvo 4,8 millones de
-clientes de viaje y el 51,4% ya había comprado antes. El resto, unos 2,3 millones en mi cuenta, hubo que traerlo. Con
-el gasto comercial de ese año, mi cuenta da un techo de USD 107 por cliente nuevo; es techo porque ese
-gasto también paga marca y retención. Ese es el costo de un cliente nuevo. Quien ya buscó en
-la app no se recompra a ese precio: lo comparable sería lo que cuesta recuperarlo por un canal pago
-(buscadores, publicidad que lo sigue), y ese número no es público.
+**Cuánto vale una compra.** Despegar vende pasajes, hoteles y paquetes en América Latina. Su facturación
+es la cantidad de pedidos por lo que deja cada pedido. Con las [planillas de Prosus](https://web.archive.org/web/20261126072818/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-kpi-datasheet.xlsx), el año fiscal
+2026 (de abril de 2025 a marzo de 2026) cerró con 10.421 mil pedidos y USD 804 millones de ingreso: en mi
+cuenta, USD 77,2 por pedido. Para las compras de vuelta uso un rango de USD 74 a 77 por pedido. La punta
+baja es del primer semestre del año fiscal 2027 y la alta, del año fiscal 2026. Las dos usan los pedidos
+que Prosus recalculó sin Koin, su financiera de Brasil (la planilla no aclara si el ingreso también la
+excluye). Los USD 804 millones incluyen un ajuste por la hiperinflación de Argentina; sin él, el año da USD 74,6
+por pedido, dentro del mismo rango. Traducido: en mi cuenta, 1% más de pedidos son 104.210 pedidos y unos
+USD 8 millones de ingreso por año.
 
-Y [según Prosus](https://web.archive.org/web/20261125234822/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-media-release.pdf), en el semestre que cerró en septiembre de 2026 el EBITDA ajustado de Despegar (la
-ganancia operativa antes de intereses, impuestos y amortizaciones) bajó "due to increased investment in
-customer acquisition", la inversión en traer clientes, que según Prosus apunta a vender más
-productos que no son vuelos; el margen quedó en 9%. Esa es la decisión de
-fondo que tiene enfrente: cuánta de la plata de crecimiento va a comprar clientes nuevos y cuánta a hacer
-volver a los que ya entraron.
+**Cuánto cuesta traer a alguien nuevo.** Según el [20-F](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm), el informe anual que Despegar presenta
+ante la SEC (el regulador de la bolsa de Estados Unidos), en 2024 tuvo 4,8 millones de clientes de viaje,
+y el 51,4% ya había comprado antes. El resto, unos 2,3 millones en mi cuenta, hubo que traerlo. Con el
+gasto comercial de ese año, mi cuenta da un techo de USD 107 por cliente nuevo. Es un techo porque ese
+gasto también paga marca y retención. Y es el costo de alguien nuevo: quien ya buscó en la app no se
+recompra a ese precio. Lo comparable sería lo que cuesta recuperarlo por un canal pago (buscadores,
+publicidad que lo sigue), y ese número no es público.
 
-El canal donde se juega eso es la app. Según los informes de Despegar ante la SEC, la app pasó de hacer
-el 36,1% de las transacciones [en el primer trimestre de 2023](https://www.sec.gov/Archives/edgar/data/1703141/000110465924062523/tm2414724d1_6k.htm) al 53,6% [en el cuarto de 2024](https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm). El 20-F
-agrega, sobre sí misma, que quien compra por el celular repite más que quien compra en la computadora.
-Quien vuelve a la app por un aviso llega directo: no hay que pagarle otra vez a Google ni a un comparador
-de precios para que entre.
+**La decisión de fondo.** [Según Prosus](https://web.archive.org/web/20261125234822/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-media-release.pdf), en el semestre que cerró en septiembre de 2026 el EBITDA
+ajustado de Despegar (la ganancia operativa antes de intereses, impuestos y amortizaciones) bajó "due to
+increased investment in customer acquisition", es decir, por invertir en traer clientes. Según Prosus,
+esa inversión apunta a vender más productos que no son vuelos. El margen quedó en 9%. La pregunta que
+Despegar tiene enfrente es cuánta plata de crecimiento va a traer gente nueva y cuánta a hacer volver a la
+que ya entró.
+
+**Dónde pasa.** En la app. Según los informes de Despegar ante la SEC, la app pasó de hacer el 36,1% de
+las transacciones [en el primer trimestre de 2023](https://www.sec.gov/Archives/edgar/data/1703141/000110465924062523/tm2414724d1_6k.htm) al 53,6% [en el cuarto de 2024](https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm). El 20-F
+agrega, sobre sí misma, que quien compra por el celular repite más que quien compra en la computadora. Y
+quien vuelve a la app por un aviso entra directo, sin que haya que pagarle otra vez a Google ni a un
+comparador de precios.
 
 ## ¿Despegar avisa cuando baja el precio?
 
-Sí. Tiene una alerta de precio, y en mi prueba se pudo crear por dos caminos: conversando con SOFIA (su
-asistente de inteligencia artificial) y con un formulario en "Mi Cuenta". Lo que encontré está en cómo
-llega ese aviso.
+Sí, tiene una alerta de precio. En mi prueba se pudo crear de dos formas: conversando con SOFIA, su
+asistente de inteligencia artificial, y con un formulario en "Mi Cuenta". El problema está en cómo llega
+el aviso.
 
-Lo dibujé como un circuito de seis pasos, de la búsqueda que no terminó en compra hasta la compra de
-vuelta. Cada paso necesita del anterior. El paso del aviso lo juzgo por el canal y no por un aviso de
-la alerta: en mi prueba ninguna alerta llegó a dispararse, y los avisos que vi fueron promociones.
+Para verlo, lo dibujé como un circuito de seis pasos: desde la búsqueda que no terminó en compra hasta la
+compra de vuelta. Cada paso necesita del anterior. Una aclaración: el paso del aviso lo juzgo por cómo
+llegan los avisos, no por un aviso de la alerta, porque en mi prueba ninguna alerta llegó a dispararse.
 
 <Figure
   src="/projects/despegar-home-app/g1_circuito.png"
@@ -159,58 +167,61 @@ la alerta: en mi prueba ninguna alerta llegó a dispararse, y los avisos que vi 
   caption="Codificación propia de mis capturas en un iPhone, del 2 al 6 de diciembre de 2026, con una sola cuenta. El estado de cada paso es mi lectura de lo que vi, no una medición sobre usuarios."
 />
 
-## El campo, paso a paso
+## Mi prueba, paso a paso
 
-**La bienvenida prometía el circuito.** Reinstalé la app el 2 de diciembre. La segunda pantalla de la
+Esto es lo que vi en cada paso del circuito, en orden.
+
+**1. La bienvenida prometía avisarme.** Reinstalé la app el 2 de diciembre. La segunda pantalla de la
 bienvenida pide los avisos con un motivo: "¿Querés que te avisemos si lo que buscás baja de precio?", con
-el dibujo de un aviso que dice "¡Tu viaje bajó de precio!". Es un pedido propio de la app, antes del
-cartel del sistema: si se rechaza ahí, el cartel de iOS queda para otro momento. Lo rechacé, y también el
-inicio de sesión que venía después ("cupón de hasta 10% off en tu primera compra"). Ahí le sacaba ventaja
-a las otras tres apps que relevé: en mi relevamiento del 30 de noviembre, Booking pedía los avisos para marketing, y
-Turismocity y Aerolíneas Argentinas mostraban el cartel del sistema sin motivo.
+el dibujo de un aviso que dice "¡Tu viaje bajó de precio!". Es un pedido de la app, antes del cartel del
+sistema: si se rechaza ahí, el cartel de iOS queda guardado para otro momento. Lo rechacé, y también el
+inicio de sesión que venía después ("cupón de hasta 10% off en tu primera compra"). En esto Despegar le
+ganaba a las otras tres apps que relevé el 30 de noviembre: Booking pedía los avisos para marketing, y
+Turismocity y Aerolíneas Argentinas mostraban el cartel del sistema sin explicar para qué.
 
-**La búsqueda quedó guardada.** "Continúa tu búsqueda" aparecía arriba de la home, con sesión y sin
-ella: se guardaba en el teléfono. En la prueba del 30 de noviembre, con la misma búsqueda de Buenos Aires a Río,
-Despegar y Booking la mostraban al reabrir, Turismocity sólo dejaba el buscador cargado y Aerolíneas no la
-recordaba.
+**2. La búsqueda quedó guardada.** La tarjeta "Continúa tu búsqueda" aparecía arriba de la pantalla de
+inicio, con sesión y sin ella, porque se guarda en el teléfono. En la prueba del 30 de noviembre, con la
+misma búsqueda de Buenos Aires a Río, Despegar y Booking la mostraban al volver a abrir la app;
+Turismocity sólo dejaba el buscador cargado, y Aerolíneas no la recordaba.
 
-**La alerta se crea, con fricción.** Le pedí a SOFIA un vuelo ida y vuelta de Posadas a Buenos Aires
-para enero. Me mostró un gráfico de precio por mes, ARS 93.086 (pesos argentinos) por persona del 26 al 30 de enero, y un
-botón fijo "Crear alerta de precio". Al tocarlo, SOFIA pidió un precio máximo por persona. Le dije que
-quería saber si bajaba, y repitió la pregunta; le dije que no sabía el máximo y que quería pagar lo menos
-posible, y sugirió "por debajo de ARS 90.000". Con "por debajo de los 120mil" respondió "Muy bien" y pidió
-iniciar sesión, sin advertir que ese tope ya se cumplía con el precio del momento.
+**3. Crear la alerta costó.** Le pedí a SOFIA un vuelo de ida y vuelta de Posadas a Buenos Aires para
+enero. Me mostró un gráfico con el precio de cada mes, ARS 93.086 (pesos argentinos) por persona del 26 al
+30 de enero, y un botón "Crear alerta de precio". Al tocarlo, me pidió un precio máximo por persona. Le
+dije que quería saber si bajaba, y repitió la pregunta. Le dije que no sabía el máximo y que quería pagar
+lo menos posible, y me sugirió "por debajo de ARS 90.000". Cuando escribí "por debajo de los 120mil",
+respondió "Muy bien" y me pidió iniciar sesión. No me advirtió que ese tope ya se cumplía con el precio del
+momento.
 
-Inicié sesión con Google y hubo que volver a pedir la alerta desde el principio. Las capturas lo
-muestran: a las 9:48 SOFIA pidió iniciar sesión, y a las 9:53 escribí el pedido de nuevo, desde cero
-("todo enero, avísame si baja de los 90mil"); el momento en que se pierde quedó en una grabación de
-pantalla. Quedó creada a las 9:53,
-siete minutos después del primer pedido de precio (con capturas de por medio): "Te avisaré si el precio
-baja de ARS 90.000 por persona", para todo enero, con estadías de 2 a 7 noches, "para 2 adultos". Mis
-búsquedas eran de una persona.
+Inicié sesión con Google y tuve que pedir la alerta de nuevo, desde el principio. Las capturas lo muestran:
+a las 9:48 SOFIA pidió iniciar sesión, y a las 9:53 escribí el pedido otra vez ("todo enero, avísame si
+baja de los 90mil"). El momento en que se pierde quedó en una grabación de pantalla. La alerta quedó
+creada a las 9:53, siete minutos después del primer pedido de precio (con capturas de por medio): "Te
+avisaré si el precio baja de ARS 90.000 por persona", para todo enero, con estadías de 2 a 7 noches,
+"para 2 adultos". Mis búsquedas eran de una persona.
 
 El 6 de diciembre probé el camino clásico: Vuelos, Posadas a Buenos Aires, del 4 al 11 de enero, una
-persona. En las nueve pantallas de resultados que recorrí no apareció ninguna opción de alerta (no abrí
-el detalle de un vuelo ni los filtros). Sí apareció SOFIA tres veces: un aviso flotante, una hoja que
-tapaba la lista y un recuadro en medio de los resultados. La alerta se puede crear, en cambio, desde un
-formulario en "Mi Cuenta", que arranca vacío: no traía la búsqueda que había hecho cuatro minutos antes.
-Ahí Turismocity me sacaba ventaja, porque ofrecía la alerta en los mismos resultados.
+persona. En las nueve pantallas de resultados que recorrí no apareció ninguna opción de alerta (no abrí el
+detalle de un vuelo ni los filtros). Lo que sí apareció fue SOFIA, tres veces: un aviso flotante, una hoja
+que tapaba la lista y un recuadro en medio de los resultados. La alerta se puede crear desde un formulario
+en "Mi Cuenta", pero arranca vacío: no traía la búsqueda que había hecho cuatro minutos antes. En esto
+Turismocity le ganaba, porque ofrecía la alerta en los mismos resultados.
 
-**En mi prueba, el permiso no se pidió al crear la alerta.** Ni SOFIA ni el formulario pidieron activar los avisos ni
+**4. Nunca me pidió permiso para avisarme.** Ni SOFIA ni el formulario pidieron activar los avisos, ni
 dijeron por dónde iban a llegar. El formulario terminó con "¡Listo! Te avisaremos cuando bajen los
-precios." Tampoco se pidió al volver a abrir la app, con sesión ni sin ella.
+precios." Tampoco lo pidió al volver a abrir la app, con sesión ni sin ella.
 
-**El aviso llegó en silencio.** En los ajustes de iOS, Despegar figuraba como "Notificar discretamente":
-avisos permitidos, pero sólo en el Centro de notificaciones, sin sonido, sin tira y fuera de la pantalla
-bloqueada. Nunca toqué esos ajustes. El estado coincide con lo que Apple llama [autorización provisional](https://web.archive.org/web/20261206192647/https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications.md):
-según su documentación, esos avisos "only appear in the notification center's history" y la app los
-puede mandar sin mostrar el cartel de permiso.
+**5. Los avisos llegaban en silencio.** En los ajustes de iOS, Despegar figuraba como "Notificar
+discretamente". Quiere decir que la app puede mandar avisos, pero no suenan, no aparecen como tira ni en
+la pantalla bloqueada, y sólo quedan guardados en el Centro de notificaciones. Yo nunca toqué esos
+ajustes. Apple llama a este estado [autorización provisional](https://web.archive.org/web/20261206192647/https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications.md): según su documentación, esos avisos
+"only appear in the notification center's history", y la app los puede mandar sin mostrar el cartel de
+permiso.
 
-**Y por ese canal llegaron promociones.** El 6 de diciembre al mediodía había cuatro avisos de Despegar
-en el Centro de notificaciones, del 2 y 3 de diciembre, que no había visto: Salvador con 20% pagando con
+**6. Y por ahí llegaron promociones.** El 6 de diciembre al mediodía había cuatro avisos de Despegar en el
+Centro de notificaciones, del 2 y 3 de diciembre, que yo no había visto: Salvador con 20% pagando con
 ICBC, Mar del Plata con "último día de Black Despegar", "Tenés hasta $60.000 para viajar" y Bariloche en
 12 cuotas con Galicia. Ninguno nombraba Posadas, Buenos Aires ni enero. Eso no prueba que la alerta haya
-fallado: el precio estaba en ARS 93.086 contra un tope de 90.000 y no sé si bajó.
+fallado: el precio estaba en ARS 93.086, el tope era 90.000, y no sé si bajó.
 
 <Figure
   src="/projects/despegar-home-app/g2_capturas.png"
@@ -220,33 +231,36 @@ fallado: el precio estaba en ARS 93.086 contra un tope de 90.000 y no sé si baj
   caption="Capturas propias en un iPhone, 2, 5 y 6 de diciembre de 2026, recortadas. Una sola cuenta. El contenido de los cuatro avisos está en el texto."
 />
 
-**Al volver, la tarjeta no decía nada nuevo.** "Continúa tu búsqueda" mostraba "Buenos Aires 26 ene - 30
-ene" sin precio, y la alerta no aparecía en la home: estaba en "Mi Cuenta → Alerta de precios", donde la
-tarjeta tampoco mostraba el precio de ese día, ni los pasajeros, ni por dónde avisaba. El precio sí estaba en la
-home, pero en otro lado: dos pantallas más abajo, en el carrusel "Pasajes baratos", aparecía Posadas a
-Buenos Aires del 26 al 31 de enero desde $93.086, sin decir que era mi búsqueda. No sé si ese carrusel la
-usa o si es coincidencia, porque Posadas es el origen que la app detecta.
+**7. Al volver, la tarjeta no decía nada nuevo.** "Continúa tu búsqueda" mostraba "Buenos Aires 26 ene -
+30 ene", sin precio, y la alerta no aparecía en la pantalla de inicio. Estaba en "Mi Cuenta → Alerta de
+precios", y ahí la tarjeta tampoco mostraba el precio del día, ni los pasajeros, ni por dónde avisaba. El
+precio sí estaba en la pantalla de inicio, pero en otro lado: dos pantallas más abajo, en el carrusel
+"Pasajes baratos", aparecía Posadas a Buenos Aires del 26 al 31 de enero desde $93.086, sin decir que era
+mi búsqueda. No sé si ese carrusel usa mi búsqueda o si es casualidad, porque Posadas es la ciudad que la
+app detecta como origen.
 
-La app tiene los datos para cerrar ese hueco. El formulario de alerta, al completarlo, mostró "Precio
-estimado para esta fecha $ 227.399,00": sabe el precio de hoy. La tarjeta de la alerta, después, no lo
-mostró.
+**Lo que esto muestra.** La app tiene los datos para cerrar el circuito. El formulario de alerta, al
+completarlo, mostró "Precio estimado para esta fecha $ 227.399,00": sabe el precio de hoy. Pero la
+tarjeta de la alerta, después, no lo mostró.
 
 ## La cuenta: cuánto vale cada compra de vuelta
 
-**Cada 1.000 compras de vuelta = entre USD 74.400 y 77.200 de ingreso**, en mi cuenta con el ingreso
-por pedido de Prosus. Es ingreso, no margen, y son compras brutas: una parte iba a pasar igual, y
-separarla es justo lo que hace el grupo de control.
+Esta sección responde cuánta plata hay en juego, con lo que se puede saber desde afuera.
 
-Lo que no sé es cuántas compras de vuelta saldrían del circuito. La fórmula es:
+**Lo que vale cada vuelta.** Cada 1.000 compras de vuelta son entre USD 74.400 y 77.200 de ingreso, en mi
+cuenta con el ingreso por pedido de Prosus. Ojo con dos cosas: es ingreso, no ganancia, y cuenta todas las
+compras, incluso las que iban a pasar igual. Separar esas últimas es justo lo que hace el grupo de
+control.
 
-**compras de vuelta = búsquedas sin compra × parte que crea una alerta × parte con avisos visibles ×
-parte que abre el aviso × parte que compra.**
+**Lo que no sé.** Cuántas compras de vuelta saldrían del circuito. Para saberlo hay que multiplicar cinco
+cosas: las búsquedas que no terminan en compra, la parte que crea una alerta, la parte que tiene los
+avisos visibles, la parte que abre el aviso y la parte que después compra.
 
-Ningún factor es público. Lo único que se puede estimar con fuentes externas es el tramo del medio, si
-la app pide el permiso al crear la alerta. [Airship publica](https://web.archive.org/web/20260521174046/https://growth.airship.com/rs/313-QPJ-195/images/Airship-2025-Push-Notification-Benchmarks-EN.pdf), para apps de viajes y transporte en iOS,
-cuántos usuarios aceptan avisos (leído de su gráfico, cerca de 26% en el percentil 10, 60% en el medio y
-80% en el 90) y cuántos avisos se abren (12,2% en el percentil 90; leído de su gráfico, cerca de 3,7% en
-el medio y 1,2% abajo).
+Ninguna de esas cinco es pública. Desde afuera sólo se pueden estimar las dos del medio, si la app pide el
+permiso al crear la alerta. [Airship publica](https://web.archive.org/web/20260521174046/https://growth.airship.com/rs/313-QPJ-195/images/Airship-2025-Push-Notification-Benchmarks-EN.pdf), para apps de viajes y transporte en iOS, cuántos
+usuarios aceptan los avisos (leído de su gráfico: cerca de 26% en las apps de abajo, 60% en el medio y
+80% en las de arriba) y cuántos avisos se abren (12,2% en las de arriba; leído de su gráfico, cerca de 3,7%
+en el medio y 1,2% abajo).
 
 <Figure
   src="/projects/despegar-home-app/g3_aperturas.png"
@@ -256,19 +270,19 @@ el medio y 1,2% abajo).
   caption="Mi modelo: 10.000 personas con alerta × aceptación × apertura, con el informe 2025 de Airship (datos de 2024, apps de viajes en iOS). Son aperturas brutas, de avisos de todo tipo, no de precio. Con el permiso silencioso de hoy no hay referencia: no lo estimo."
 />
 
-Con esos números, mi modelo proyecta que cada aviso que llegue a 10.000 personas con alerta traería de 31 a
-976 aperturas, con 222 en el centro. Son aperturas brutas: no descuentan a quien iba a volver igual. Dos
-advertencias más. La apertura de Airship es la de todos los avisos de una app, no sólo los
-de precio; un aviso sobre un viaje que la persona buscó debería abrirse más, pero no hay dato
-público que lo diga. Y Airship afirma que quien acepta avisos compra 13% más que quien no: es una
-correlación (quien acepta ya era más comprador), así que no la uso como lo que ganaría Despegar.
+Con esos números, mi modelo da que cada aviso que llegue a 10.000 personas con alerta haría abrir la app a
+entre 31 y 976 de ellas, con 222 en el medio. Son aperturas brutas: incluyen a quien iba a volver igual.
+Hay dos advertencias más. La primera: la apertura de Airship es la de todos los avisos de una app, no sólo
+los de precio. Un aviso sobre un viaje que la persona buscó debería abrirse más, pero no hay un dato
+público que lo diga. La segunda: Airship afirma que quien acepta los avisos compra 13% más que quien no.
+Es una correlación (quien los acepta ya compraba más), así que no la uso como lo que ganaría Despegar.
 
-El último factor, la parte que compra después de volver, es el dato que Despegar tiene adentro y que el
-experimento mide. Sería lo primero que pediría.
+El último factor, cuántos compran después de volver, es un dato que Despegar tiene y que el experimento
+mide. Sería lo primero que pediría.
 
 ## Qué gana cada equipo
 
-El circuito toca tres equipos.
+El circuito toca a tres equipos, y cada uno lo mira con su propia métrica.
 
 | Equipo    | Qué le da la propuesta                                                                               | Su métrica                                                                      | Lo que no puede empeorar                                                                    |
 | --------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -283,84 +297,93 @@ El circuito toca tres equipos.
 
 ## Qué haría en el lugar del equipo de Growth de la app
 
-**La decisión que tiene enfrente.** Con un EBITDA ajustado que, según Prosus, bajó por invertir
-en traer clientes, la pregunta es cuánto vale hacer volver a los que ya buscaron. Mi recomendación es conectar las piezas que
-ya existen antes de construir otras.
+**La decisión.** Según Prosus, el EBITDA ajustado bajó por invertir en traer clientes. La pregunta es
+cuánto vale hacer volver a los que ya buscaron. Mi recomendación: conectar las piezas que ya existen antes
+de construir otras.
 
-**Hacia dónde, y por qué puede.** De las cuatro apps que relevé, Despegar es la única con las piezas
-hechas, y la alerta se puede crear por dos caminos. El activo es el dato: en mi prueba, la app guardaba qué
-viaje busqué (la tarjeta "Continúa tu búsqueda") y sabía cuánto costaba ese día (el formulario mostró el
-precio estimado). Hopper dijo en 2019, en una
-[conferencia de IATA](https://web.archive.org/web/20220120211707/http://www.iata.org/contentassets/ac09c0acbb7844029ffb74a6f98f78da/what-is-going-on-in-business-and-leisure-travel.pdf), que su objetivo del primer día es que el usuario
-active los avisos y siga un viaje, y que el 90% de sus ventas sale de un aviso. Es una app que vive de
-avisar y no se traslada a Despegar, pero muestra hasta dónde puede llegar el circuito cuando está
-conectado. Y muestra cómo: según el [análisis de Growth.Design](https://web.archive.org/web/20260622041106/https://growth.design/case-studies/hopper-permission-requests-ux), un sitio de casos de producto,
-Hopper pide el permiso de avisos justo cuando la app recomienda esperar porque el precio puede bajar y la
-persona toca para que le avise. Es el mismo momento que propongo para Despegar.
+**Por qué Despegar puede hacerlo.** De las cuatro apps que relevé, Despegar es la única con las piezas
+hechas, y la alerta se puede crear de dos formas. Su ventaja es el dato: en mi prueba, la app sabía qué
+viaje busqué (la tarjeta "Continúa tu búsqueda") y cuánto costaba ese día (el formulario mostró el precio
+estimado). Hay un antecedente. Hopper dijo en 2019, en una [conferencia de IATA](https://web.archive.org/web/20220120211707/http://www.iata.org/contentassets/ac09c0acbb7844029ffb74a6f98f78da/what-is-going-on-in-business-and-leisure-travel.pdf) (la asociación de
+aerolíneas), que su objetivo del primer día es que el usuario active los avisos y siga un viaje, y que el
+90% de sus ventas sale de un aviso. Es una app que vive de avisar y eso no se traslada a Despegar, pero
+muestra hasta dónde puede llegar un circuito conectado. Y muestra cómo: según el [análisis de
+Growth.Design](https://web.archive.org/web/20260622041106/https://growth.design/case-studies/hopper-permission-requests-ux), un sitio de casos de producto, Hopper pide el permiso de avisos justo cuando la app
+recomienda esperar porque el precio puede bajar y la persona toca para que le avise. Es el mismo momento
+que propongo para Despegar.
 
-**Qué haría, en orden.** El paso 1 es un arreglo y va para todos; los pasos 2 y 3 se prueban; el 4 va
-después, con lo que muestren:
+**Los cuatro pasos, en orden.** El primero es un arreglo y va para todos. El segundo y el tercero se
+prueban. El cuarto va después, con lo que muestren los anteriores.
 
-1. **Que iniciar sesión no pierda la alerta a medio armar.** Va primero porque es un arreglo sobre un
-   flujo que ya existe, y porque mientras esté, cualquier prueba de los pasos siguientes mide a través
-   de esa pérdida.
-2. **Pedir el permiso de avisos al crear la alerta**, con el motivo a la vista, sólo a quien lo rechazó
-   o nunca lo dio. Es el momento en que la persona acaba de decir que quiere un aviso. La única
-   referencia pública con número para ese momento es de LinkedIn: según su equipo de producto, [citado
-   por Growth.Design](https://web.archive.org/web/20260628020930/https://growth.design/case-studies/linkedin-retention-triggers), pedir el permiso con contexto (después de mandar un mensaje, avisar cuando
-   respondan) convierte entre 5% y 10%, contra 1% a 2% del pedido genérico. Es lo que LinkedIn dice de sí
-   misma, sobre usuarios que ya habían rechazado los avisos; en mi prueba, Despegar tenía el cartel del
-   sistema sin usar, así que no lo uso como estimación.
-3. **Alerta de un toque por defecto:** "avisame si baja del precio de hoy". El tope a mano queda como
-   opción, para quien lo tenga.
-4. **"Continúa tu búsqueda" con el precio de hoy**, la diferencia contra el de la búsqueda y la alerta,
-   con el botón de activar avisos si no están activos.
+1. **Que iniciar sesión no borre la alerta a medio armar.** Va primero porque es un error en algo que ya
+   existe. Mientras siga, cualquier prueba de los pasos siguientes sale contaminada por esa pérdida.
+2. **Pedir el permiso de avisos al crear la alerta**, con el motivo a la vista, sólo a quien lo rechazó o
+   nunca lo dio. Es el momento en que la persona acaba de pedir que le avisen. La única referencia pública
+   con número para ese momento es de LinkedIn: según su equipo de producto, [citado por
+   Growth.Design](https://web.archive.org/web/20260628020930/https://growth.design/case-studies/linkedin-retention-triggers), pedir el permiso con contexto (después de mandar un mensaje, ofrecer avisar
+   cuando respondan) lo aceptan entre 5% y 10% de las personas, contra 1% a 2% del pedido genérico. Es lo
+   que LinkedIn dice de sí misma, sobre usuarios que ya habían rechazado los avisos. En mi prueba, Despegar
+   tenía el cartel del sistema sin usar, así que no uso esa cifra como estimación.
+3. **Una alerta de un toque por defecto:** "avisame si baja del precio de hoy". El precio máximo queda
+   como opción, para quien lo tenga claro. En mi prueba, pedirlo fue lo que más vueltas le dio a la
+   conversación.
+4. **El precio de hoy en "Continúa tu búsqueda"**, con la diferencia contra el precio de cuando se buscó,
+   la alerta y un botón para activar los avisos si no están activos.
 
-**Qué mediría.** Una sola métrica decide: compras cada 100 personas que tocan "Crear alerta", a 30
-días y en cualquier canal, contra un grupo de control, con el efecto mínimo fijado antes de empezar. Al
-lado va la métrica del mecanismo: qué parte de esas personas termina con una alerta activa con aviso
-visible. Esa sube casi por construcción si se pide el permiso, así que avisa temprano si el cambio
-prendió, pero no decide. Para seguir el circuito en el tiempo, el número es qué parte de las búsquedas
-sin compra termina en una alerta con aviso visible. Todo por segmento, con el corte fijado antes de ver el resultado: sin cuenta, con cuenta sin compras y con
-compra previa; iOS y Android por separado. Y tres límites: las bajas de avisos y las desinstalaciones a
-30 días, el ingreso por pedido, y que el precio de la tarjeta coincida con el de la página (el 26 de
-noviembre, una tarjeta de hotel de la home decía 46% de descuento y la página, 5%).
+**Cómo lo mediría.**
 
-**El experimento.** El paso 1 no se prueba: se arregla para todos y se sigue con la parte de las
-alertas empezadas que terminan creadas. Los pasos 2 y 3 se prueban sobre quien toca "Crear alerta", en
-cuatro grupos al azar (con y sin el pedido de permiso, con y sin la alerta de un toque), para saber cuál
-de los dos movió el resultado. Para el paso 4, usuarios con una búsqueda guardada en los
-últimos 30 días, con la tarjeta con precio y alerta contra la de hoy. Sigue si las compras cada 100
-suben al menos el efecto mínimo y las bajas de avisos no pasan un umbral fijado con el dato base, los dos
-antes de empezar. Si sube
-sólo cuando el precio bajó, el precio se muestra sólo en ese caso.
+- **El número que decide:** compras cada 100 personas que tocan "Crear alerta", a 30 días y por cualquier
+  canal de venta, contra el grupo de control, con el efecto mínimo fijado antes de empezar.
+- **La señal que llega antes:** qué parte de esas personas termina con una alerta activa y con avisos
+  visibles. Sube casi sola si se pide el permiso, así que sirve para saber pronto si el cambio funcionó,
+  pero no decide.
+- **El número para seguir el circuito en el tiempo:** qué parte de las búsquedas sin compra termina en una
+  alerta con avisos visibles.
+- **Por grupos, fijados antes de ver el resultado:** sin cuenta, con cuenta y sin compras, y con compras
+  previas; iOS y Android por separado.
+- **Lo que no puede empeorar:** cuánta gente apaga los avisos o desinstala la app a 30 días, el ingreso
+  por pedido, y que el precio de la tarjeta coincida con el de la página (el 26 de noviembre, una tarjeta
+  de hotel de la pantalla de inicio decía 46% de descuento y la página, 5%).
 
-**Qué no construiría.** No rehacería la home. No pondría a SOFIA como entrada para todos. Y no haría
-obligatorio el tope de precio: en mi prueba, fue lo que más vueltas le dio a la conversación.
+**El experimento.**
 
-**El criterio de corte y lo que se arriesga.** Si con el permiso pedido al crear la alerta las compras cada 100 a 30
-días no se mueven contra el control, el que falla es el aviso (qué dice y cuándo llega), y eso se revisa antes
-de invertir en el paso 4. El riesgo que asume Despegar: el permiso visible lo comparten la alerta y las
-promociones. Si Comercial lo usa para más campañas, las bajas de avisos pueden subir y llevarse también
-las alertas. Por eso las bajas son el límite que decide.
+- **Paso 1:** no se prueba. Se arregla para todos y se sigue con la parte de las alertas empezadas que
+  terminan creadas.
+- **Pasos 2 y 3:** se prueban con quien toca "Crear alerta", repartido al azar en cuatro grupos (con y sin
+  el pedido de permiso, con y sin la alerta de un toque), para saber cuál de los dos cambios movió el
+  resultado.
+- **Paso 4:** con usuarios que buscaron algo en los últimos 30 días, la tarjeta con precio y alerta contra
+  la tarjeta de hoy.
+- **Cuándo seguir:** si las compras cada 100 suben al menos el efecto mínimo y las bajas de avisos no
+  pasan un límite fijado con el dato de hoy, los dos antes de empezar. Si las compras suben sólo cuando el
+  precio bajó, el precio se muestra sólo en ese caso.
+
+**Qué no construiría.** No rehacería la pantalla de inicio. No pondría a SOFIA como entrada para todos. Y
+no haría obligatorio el precio máximo: en mi prueba, fue lo que más vueltas dio.
+
+**Cuándo cortar y qué se arriesga.** Si con el permiso pedido al crear la alerta las compras cada 100 a 30
+días no se mueven contra el grupo de control, lo que falla es el aviso (qué dice y cuándo llega), y eso se
+revisa antes de invertir en el paso 4. El riesgo para Despegar: el permiso de avisos lo comparten la
+alerta y las promociones. Si Comercial lo usa para más campañas, la gente puede apagar los avisos y se
+pierden también las alertas. Por eso cuánta gente apaga los avisos es el límite que decide.
 
 ## Lo que este trabajo no puede sostener
 
-- Es una corrida en un iPhone con una cuenta. No sé qué pasa en Android, otro día u otro usuario.
-- Ninguna alerta llegó a dispararse en mi prueba, así que el paso del aviso lo juzgo por el canal. Tampoco
-  sé si la alerta avisa por mail cuando no hay avisos en el teléfono.
+- Es una prueba en un iPhone, con una cuenta. No sé qué pasa en Android, otro día o con otra persona.
+- Ninguna alerta llegó a dispararse en mi prueba, así que el paso del aviso lo juzgo por cómo llegan los
+  avisos. Tampoco sé si la alerta avisa por mail cuando no hay avisos en el teléfono.
 - No sé si la bienvenida del 2 de diciembre, que pedía iniciar sesión, es un experimento: el 26 de
-  noviembre era de una pantalla.
-- No tengo cuántas alertas se crean, cuántos usuarios tienen los avisos activos ni cuántos vuelven por
-  un aviso. La cuenta de aperturas usa referencias de terceros sobre avisos de todo tipo.
+  noviembre era de una sola pantalla.
+- No sé cuántas alertas se crean, cuántos usuarios tienen los avisos activos ni cuántos vuelven por un
+  aviso. La cuenta de aperturas usa cifras de terceros sobre avisos de todo tipo.
 - Los datos están cortados al 6 de diciembre de 2026.
 
 ## Qué me haría cambiar de opinión
 
-Si en una segunda corrida, otro día o en Android, iniciar sesión no perdiera la alerta y la app pidiera
-el permiso al crearla, la tesis quedaría refutada en su centro: el circuito pasaría de desconectado a
-tener fricción, y lo principal habría que reescribirlo alrededor del precio de hoy en "Continúa tu
-búsqueda". Y si la alerta se pudiera crear con un toque desde los resultados clásicos y pidiera el
-permiso ahí, la tesis habría que acotarla a SOFIA y al formulario de Mi Cuenta, sin cambiar la decisión.
+Dos cosas. Si en otra prueba, otro día o en Android, iniciar sesión no borrara la alerta y la app pidiera
+el permiso al crearla, la tesis caería: el circuito pasaría de cortado a tener fricción, y lo
+principal habría que reescribirlo alrededor del precio de hoy en "Continúa tu búsqueda". Y si la alerta se
+pudiera crear con un toque desde los resultados clásicos y pidiera el permiso ahí, la tesis habría que
+acotarla a SOFIA y al formulario de "Mi Cuenta", sin cambiar la decisión.
 
 <small>Análisis independiente, no afiliado a las empresas mencionadas.</small>
