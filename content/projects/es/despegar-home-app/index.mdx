@@ -1,0 +1,176 @@
+---
+title: "Alerta de precios de Despegar: ¿te avisa cuando bajan los pasajes?"
+tagline: "En mi prueba, la alerta se creó sin pedir el permiso, y el canal de avisos quedó en silencio: por ahí llegaron cuatro promociones."
+description: "Probé en un iPhone la alerta de precios de pasajes de la app de Despegar: cómo se crea, por qué en mi prueba los avisos llegaron en silencio, cuánto vale una compra de vuelta y qué haría primero en el lugar del equipo de Growth."
+year: 2026
+date: "2026-12-06"
+status: "concept"
+kind: "case-study"
+subject: "external"
+topic: "viajes"
+featured: false
+cover:
+  src: ./cover.jpg
+  alt: "Ilustración en tinta y acuarela sobre papel blanco, no una fotografía: de izquierda a derecha, el puente San Roque González de Santa Cruz sobre el Paraná en Posadas, con la costa de tierra roja y palmeras, una torre de control y una terminal de aeropuerto, un avión quieto en tierra sin despegar, y en Buenos Aires el Obelisco junto a edificios de esquina con cúpulas y balcones, todo sobre una línea de suelo que termina en espirales"
+entities:
+  - "Despegar"
+  - "Prosus"
+  - "Apple"
+  - "Airship"
+  - "Hopper"
+stack: ["Relevamiento de producto", "Informes ante la SEC", "Python", "matplotlib"]
+sources:
+  - name: "Despegar, informe anual 20-F de 2024 ante la SEC"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm"
+  - name: "Despegar, resultados del cuarto trimestre de 2024 (formulario 6-K)"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm"
+  - name: "Despegar, resultados del primer trimestre de 2024 (formulario 6-K)"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000110465924062523/tm2414724d1_6k.htm"
+metrics:
+  - label: "Transacciones de Despegar hechas en la app, cuarto trimestre de 2024"
+    value: "53,6%"
+  - label: "1% de los pedidos de un año, en ingreso (mi cuenta)"
+    value: "USD 8 M"
+  - label: "Techo del costo de traer un cliente nuevo, mi cuenta sobre el informe anual de 2024"
+    value: "USD 107"
+  - label: "Avisos de Despegar en mi teléfono en dos días, todos promociones"
+    value: "4"
+question: "En mi prueba, la app guardaba qué viaje busqué y sabía su precio de ese día, pero el aviso llegaba por el mismo canal que las promociones. ¿Cuántos avisos por semana tolera alguien que pidió una alerta antes de apagarlos todos?"
+translationKey: "despegar-home-app"
+draft: true
+---
+
+{/* Versión corta (plantilla: .claude/docs/narrativa-version-corta.md). Números: data/despegar-home-app/facts.md. */}
+
+El 2 de diciembre de 2026 reinstalé la app de Despegar en mi iPhone. La segunda pantalla me preguntó:
+"¿Querés que te avisemos si lo que buscás baja de precio?". Dije que no, busqué un vuelo de Posadas a
+Buenos Aires para enero y le pedí a SOFIA, el asistente de la app, una alerta de precio. Cuatro días
+después, el teléfono guardaba cuatro avisos de Despegar que yo no había visto. Los cuatro eran
+promociones; ninguno nombraba mi ruta.
+
+Eso importa por plata. En mi cuenta sobre el ingreso y los pedidos que publica Prosus, la dueña de Despegar,
+cada 1.000 compras de alguien que vuelve valen entre USD 74.400 y 77.200 de ingreso. Y traer a un cliente nuevo le
+costaba, según mi cuenta sobre el 20-F de 2024 (el informe anual ante el regulador de la bolsa de Estados
+Unidos), hasta USD 107.
+
+¿Por qué, en mi prueba, una app que ya sabía qué viaje busqué dejó la alerta en un canal que no se ve, el mismo de las promociones?
+
+## La foto completa
+
+Despegar vende pasajes, hoteles y paquetes en América Latina. Según sus informes ante el regulador, la
+app pasó de hacer el 36,1% de sus transacciones a principios de 2023 al 53,6% a fines de 2024. En 2024
+tuvo 4,8 millones de clientes de viaje, y el 51,4% ya había comprado antes.
+
+Según Prosus, en el semestre que cerró en septiembre de 2026, el EBITDA ajustado
+de Despegar (la ganancia operativa antes de intereses, impuestos y amortizaciones) bajó por invertir en
+traer clientes nuevos, con un margen de 9%. La otra mitad del negocio es hacer volver a los que ya entraron, y el que vuelve por un
+aviso llega directo a la app, sin pagarle otra vez a Google.
+
+## Lo que pasó en mi prueba
+
+SOFIA me mostró el precio por mes y un botón "Crear alerta de precio". Me pidió un precio máximo; le
+dije que sólo quería saber si bajaba, y me lo volvió a pedir. Acepté un tope, me pidió iniciar sesión, y
+después de entrar con Google hubo que armar la alerta de nuevo. Quedó creada: "Te avisaré si el precio
+baja de ARS 90.000 por persona" (en pesos argentinos).
+
+Nunca me pidió activar los avisos. El 6 de diciembre creé otra alerta desde un formulario en "Mi
+Cuenta", y tampoco: terminó con "¡Listo! Te avisaremos cuando bajen los precios."
+
+En los ajustes del iPhone, Despegar figuraba como "Notificar discretamente": puede mandar avisos, pero
+sólo al Centro de notificaciones, sin sonido ni tira, y no aparecen en la pantalla bloqueada. Yo nunca
+toqué esos ajustes. El estado coincide con lo que Apple llama autorización provisional, que deja a una
+app mandar avisos así sin mostrar el cartel de permiso. Por ahí llegaron las cuatro promociones: Salvador con ICBC, Mar del Plata con "último día de
+Black Despegar", "Tenés hasta $60.000 para viajar" y Bariloche en cuotas con Galicia.
+
+<Figure
+  src="/projects/despegar-home-app/g2_capturas.png"
+  alt="Cuatro capturas de un iPhone, recortadas, una al lado de la otra. 1, la bienvenida de la app con el dibujo de un aviso que dice Tu viaje bajó de precio y la pregunta Querés que te avisemos si lo que buscás baja de precio. 2, la lista Alerta de precios con dos alertas de Posadas a Buenos Aires, hasta 150.000 y hasta 90.000 pesos, y el mensaje Listo, te avisaremos cuando bajen los precios. 3, los ajustes de iOS de Despegar con los avisos sólo en el Centro de notificaciones y los sonidos apagados. 4, el Centro de notificaciones con cuatro avisos de Despegar del 2 y 3 de diciembre, sin texto visible."
+  width={1495}
+  height={886}
+  caption="Capturas propias en un iPhone, 2, 5 y 6 de diciembre de 2026, recortadas. Una sola cuenta."
+/>
+
+Ojo con lo que esto no dice: no sé si mi alerta tenía algo que avisar, porque el precio estaba en
+93.086 pesos y el tope era 90.000.
+
+## Cómo crear una alerta de precio en Despegar y que te avise
+
+Nadie sabe de antemano cuándo bajan los pasajes; para enterarte sirven las alertas de vuelos baratos, y la
+app de Despegar tiene la suya. Esto es lo que encontré en la app de iPhone, al 6 de diciembre de 2026 (no la probé en Android):
+
+1. **Desde SOFIA.** Buscá el vuelo con el buscador de arriba de la home; en la conversación aparece el
+   botón "Crear alerta de precio". Te pide un precio máximo por persona y, si no iniciaste sesión, al final te lo pide.
+2. **Desde la cuenta.** "Cuenta", abajo a la derecha, y después "Alerta de precios" → "Crear alerta". Es
+   un formulario: vuelos o paquetes, origen, destino, fechas y precio máximo. Arranca vacío aunque
+   hayas buscado ese viaje minutos antes.
+3. **Para que el aviso se vea.** Revisá Ajustes → Notificaciones → Despegar: si sólo está marcado "Centro
+   de notificaciones", como en mi prueba, activá también "Pantalla de bloqueo" y "Tiras".
+
+Las alertas creadas quedan en "Cuenta" → "Alerta de precios", donde también se borran.
+
+## Falta una conexión
+
+La lectura obvia sería que a Despegar le falta una función. Pero las piezas están, y algunas mejor que en
+la competencia: en mi relevamiento del 30 de noviembre, Despegar era la única que pedía los avisos con un
+motivo (Booking los pedía para marketing; Turismocity y Aerolíneas Argentinas, con el cartel del sistema
+en frío), y en mi prueba del 2 de diciembre "Continúa tu búsqueda" seguía arriba de la home aun sin
+sesión. En mi prueba faltaba que
+cada pieza llevara a la siguiente.
+
+<Figure
+  src="/projects/despegar-home-app/g1_circuito.png"
+  alt="Diagrama de seis cajas en fila unidas por flechas, con el circuito para traer de vuelta a quien buscó. 1, búsqueda sin compra: está hecho, con Continúa tu búsqueda arriba de la home. 2, alerta creada: está, con fricción, porque SOFIA pide un tope y hubo que volver a pedirla tras iniciar sesión, y el formulario de Mi Cuenta arranca vacío. 3, permiso visible; 4, aviso visto; y 5, vuelta con contexto, marcados en naranja como no se conecta. 6, compra, con borde punteado: sin dato, es lo que mide el experimento."
+  width={1495}
+  height={886}
+  caption="Codificación propia de mis capturas en un iPhone, del 2 al 6 de diciembre de 2026, con una sola cuenta. El estado de cada paso es mi lectura de lo que vi, no una medición sobre usuarios."
+/>
+
+Al volver a la app, la tarjeta de mi búsqueda no tenía precio y la alerta no estaba en la home. El precio
+de esa ruta sí estaba en la home, $93.086 del 26 al 31 de enero, dos pantallas más abajo, en un carrusel ("Pasajes baratos")
+que no decía que era mi búsqueda.
+
+<Thesis>
+
+Despegar ya tiene las tres piezas para que vuelva quien buscó y no compró: la búsqueda guardada arriba de
+la home, la alerta de precio y un pedido de notificaciones con motivo. En mi prueba no se tocan entre sí,
+y lo que la bienvenida promete termina en una alerta que avisa en silencio, por el mismo canal por el que
+llegan las promociones.
+
+</Thesis>
+
+## Quién lo hizo al revés
+
+Hopper, una app de viajes, dijo en 2019 ante IATA (la asociación de aerolíneas) que su objetivo del primer
+día es que el usuario active los avisos y siga un viaje, y que el 90% de sus ventas sale de un aviso. Es lo
+que dice de sí misma una app que vive de avisar, pero muestra el orden: primero el permiso, atado a un viaje.
+
+## Qué haría en el lugar del equipo de Growth
+
+1. Que iniciar sesión no pierda la alerta a medio armar. Va primero porque es un arreglo sobre algo que
+   ya existe, y mientras esté, toda prueba de lo que sigue mide a través de esa pérdida.
+2. Pedir el permiso de avisos en el momento de crear la alerta, con el motivo a la vista, a quien no lo
+   dio, en el momento en que pidió que le avisaran.
+3. Una alerta de un toque: "avisame si baja del precio de hoy", con el tope a mano como opción.
+4. Recién después, el precio de hoy y la alerta dentro de "Continúa tu búsqueda".
+
+Lo mediría con un número: qué parte de las búsquedas sin compra termina en una alerta con aviso visible
+(que aparezca en la pantalla bloqueada o como tira, no sólo en el Centro de notificaciones). Después, cuántos de esos usuarios vuelven y compran a 30
+días, contra un grupo de control elegido al azar, separado según la historia de compra: sin
+cuenta, con cuenta y sin compras, y con compras previas. El límite que decide son las bajas de avisos: el permiso visible lo
+comparten la alerta y las promociones, y si Comercial lo satura, se pierden las dos.
+
+Con referencias de Airship (una empresa que vende el envío de avisos), mi modelo proyecta de 33 a 904
+aperturas por cada tanda de avisos a 10.000 alertas si el permiso se pide al crearlas, suponiendo que lo
+acepta la misma parte que hoy tiene avisos activos en iOS. Cuántas terminan en
+compra es el dato que Despegar tiene y yo no: sería lo primero que pediría.
+
+No rehacería la home, no pondría a SOFIA como entrada para todos y no haría obligatorio el tope de
+precio. Y si con el permiso pedido en el momento justo la vuelta a 30 días no se moviera contra el
+control, revisaría qué dice el aviso y cuándo llega antes de tocar la tarjeta de la home.
+
+Es una corrida en un iPhone, con una cuenta, con datos al 6 de diciembre de 2026. Si otra corrida, en
+Android u otro día, mostrara que la app pide el permiso al crear la alerta y no pierde lo armado al
+iniciar sesión, la tesis quedaría refutada en su centro. El campo completo, las cuentas y cada cifra con
+su fuente están en el análisis completo.
+
+<small>Análisis independiente, no afiliado a las empresas mencionadas.</small>
