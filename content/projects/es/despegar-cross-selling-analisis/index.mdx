@@ -1,0 +1,306 @@
+---
+title: "SOFIA y la venta cruzada de Despegar: el análisis completo"
+tagline: "Las tres corridas, la comparación del mismo vuelo por los dos caminos y el experimento con su corte, detrás de la versión corta."
+description: "Análisis independiente de la compra de un vuelo en Despegar por SOFIA, su asistente de inteligencia artificial, y por el camino clásico: qué ofertas aparecen en cada uno, por qué importa para el ingreso y qué mediría y probaría primero."
+year: 2026
+date: "2026-12-06"
+status: "concept"
+kind: "case-study"
+subject: "external"
+topic: "viajes"
+featured: false
+cover:
+  src: ./cover.jpg
+  alt: "Ilustración en tinta y acuarela sobre papel blanco, no una fotografía: el interior de un aeropuerto. A la izquierda, una puerta giratoria de entrada; a la derecha, un mostrador de embarque frente a un ventanal con un avión blanco sin marcas. Entre las dos salen dos caminos. Abajo, un sendero largo y sinuoso pasa por tres puestos con toldo, pintados en ocre, sepia y oliva: uno con valijas, otro con un botiquín, un paraguas y una almohada de viaje, y otro con tarjetas y una caja de regalo. Arriba, una cinta transportadora recta y sin color va directo de la entrada al mostrador, por encima de los puestos, sin tocarlos. Abajo, una línea de suelo que termina en espirales."
+entities:
+  - "Despegar"
+  - "Prosus"
+  - "Universal Assistance"
+stack: ["Relevamiento de producto", "Informes ante la SEC", "Python", "matplotlib"]
+sources:
+  - name: "Despegar, informe anual 20-F de 2024 ante la SEC"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm"
+  - name: "Despegar, resultados del cuarto trimestre de 2024 (formulario 6-K)"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm"
+metrics:
+  - label: "Ofertas antes de pagar por el camino clásico, mismo vuelo (mi prueba)"
+    value: "3"
+  - label: "Ofertas antes de pagar por SOFIA, mismo vuelo (mi prueba)"
+    value: "0"
+  - label: "Valor reservado por clientes finales a través de SOFIA, según Prosus"
+    value: "8,3%"
+  - label: "Ingreso por transacción no aérea contra aérea, 2024 (mi cuenta)"
+    value: "1,7 veces"
+code:
+  - "scripts/analysis/despegar-cross-selling.py"
+  - "scripts/charts/despegar-cross-selling.py"
+question: "SOFIA sabe recomendar la asistencia cuando se le pregunta, y la app le manda toda búsqueda con fechas flexibles. ¿Hasta dónde debería un asistente de compra ofrecer lo que la persona no pidió, y qué tendría que mostrar el dato para que se lo permitan?"
+translationKey: "despegar-cross-selling-analisis"
+parent: "despegar-cross-selling"
+draft: false
+---
+
+{/* Todo número sale de data/despegar-cross-selling/facts.md; las cuentas, de scripts/analysis/despegar-cross-selling.py. */}
+
+<Abstract label="En resumen">
+
+En mis pruebas, comprar por SOFIA salteó lo que el camino clásico vende además del pasaje. En mi prueba del 6 de diciembre de
+2026, el mismo vuelo a Río, con el mismo total de $1.435.518, pasó por tres ofertas antes de pagar por el camino
+clásico y por ninguna por SOFIA. Según Prosus, SOFIA ya hace el 8,3% del valor reservado por clientes finales.
+Propongo medir la venta de extras por camino y, si la diferencia existe, probar que SOFIA ofrezca la asistencia y
+el equipaje después de elegir el vuelo.
+
+</Abstract>
+
+<Thesis>
+
+El mismo vuelo, al mismo precio, comprado por SOFIA llega al pago sin las tres ofertas que el camino clásico
+muestra: Club, la tarifa con equipaje y la asistencia al viajero. SOFIA sabe recomendar la asistencia y buscar vuelos con equipaje si le preguntan, pero la
+compra no la hace preguntar, y la app manda a SOFIA toda búsqueda con fechas flexibles. Cada compra que se muda
+a SOFIA deja de ver esas ofertas, y no hay un dato publicado que diga si eso se decidió.
+
+</Thesis>
+
+## Qué es dato y qué es supuesto
+
+| Cifra                                                                                                                                                  | Estatus                            | Fuente                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 4,6 millones de transacciones de pasajes y USD 262,5 millones de ingreso (34%), 2024                                                                   | dato publicado                     | 6-K (el informe trimestral ante la SEC, el regulador de la bolsa de Estados Unidos) del cuarto trimestre de 2024 |
+| 5,0 millones de transacciones de paquetes, hoteles y otros, y USD 494,0 millones (64%), 2024                                                           | dato publicado                     | idem                                                                                                             |
+| USD 57 contra USD 99 de ingreso por transacción, razón de 1,7                                                                                          | cálculo propio                     | sobre el 6-K; `scripts/analysis/despegar-cross-selling.py`                                                       |
+| Exclusividad con Universal Assistance de marzo de 2024 a marzo de 2027                                                                                 | dato publicado                     | informe anual 20-F de 2024                                                                                       |
+| La asistencia es parte del segmento no aéreo                                                                                                           | dato publicado                     | 20-F de 2024                                                                                                     |
+| El EBITDA ajustado (la ganancia operativa antes de intereses, impuestos y amortizaciones) bajó por inversión en traer clientes para vender lo no aéreo | lo que dice Prosus                 | presentación de resultados de Prosus, noviembre de 2026                                                          |
+| La asistencia se ofrece antes de confirmar y pagar                                                                                                     | lo que dice Despegar de su proceso | 20-F de 2024                                                                                                     |
+| SOFIA, de 1,2% a 8,3% del valor reservado por clientes finales en un año (septiembre de 2026)                                                          | lo que dice Prosus                 | comunicado de resultados de Prosus, noviembre de 2026                                                            |
+| USD 74 a 77 de ingreso por pedido                                                                                                                      | lo que dice Prosus, cálculo propio | planilla de Prosus; caso `despegar-home-app`                                                                     |
+| $1.435.518 de total, 88 puntos, por los dos caminos                                                                                                    | campo propio                       | app de iPhone, 6 de diciembre de 2026, 21:33 a 21:40 y 22:02 a 22:11                                             |
+| 3 ofertas por el clásico, 0 por SOFIA                                                                                                                  | codificación propia                | idem                                                                                                             |
+| Club: $50.053, 3,5% del total, anunciado como 6%                                                                                                       | campo propio, cálculo propio       | idem                                                                                                             |
+| Tarifa: 5 escalones por tramo en la app                                                                                                                | campo propio                       | idem                                                                                                             |
+| Asistencia Plata $193.722 (13,4%) y Oro $246.174 (17,1%), mismo vuelo                                                                                  | campo propio, cálculo propio       | web sin sesión, 6 de diciembre de 2026                                                                           |
+| Total de $1.443.671 en la web; Club "Ahorrá $50.329" y 4 escalones de tarifa por tramo                                                                 | campo propio                       | idem                                                                                                             |
+| Equipaje de mano $209.664 (16,1%), Plata $174.474 (13,4%), Oro $221.570 (17,0%), sobre $1.306.114                                                      | campo propio, cálculo propio       | app, 26 de noviembre de 2026                                                                                     |
+| Vuelos con equipaje que ofreció SOFIA: $1.534.515, 6,9% más                                                                                            | campo propio                       | app, 6 de diciembre de 2026 (que lo incluyan no lo verifiqué)                                                    |
+| Tres minutos de respuesta sobre la asistencia                                                                                                          | campo propio                       | idem                                                                                                             |
+| Requisitos para entrar a Brasil                                                                                                                        | dato publicado                     | Consulado General de Brasil en Buenos Aires, página del 21 de mayo de 2026                                       |
+| Recomendación de seguro para Brasil                                                                                                                    | dato publicado                     | Cancillería argentina, verano de 2026                                                                            |
+| Cuánto le deja a Despegar cada agregado                                                                                                                | sin dato                           | no se publica                                                                                                    |
+| Venta de agregados por camino                                                                                                                          | sin dato                           | no se publica                                                                                                    |
+| Costo y plazo de la prueba                                                                                                                             | sin dato                           | no lo estimo                                                                                                     |
+
+<TableCaption>
+  Cada cifra, con su estatus. "Campo propio" es lo que vi en pantalla, con fecha y dispositivo;
+  "cálculo propio", una cuenta mía sobre esas pantallas o sobre informes publicados.
+</TableCaption>
+
+## Por qué importa: la plata está en lo que no es pasaje
+
+En 2024, según su
+[informe de resultados](https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm)
+ante la SEC (el regulador de la bolsa de Estados Unidos), Despegar hizo 4,6 millones de transacciones de pasajes,
+que dejaron USD 262,5 millones (el 34% de su ingreso), y 5,0 millones de transacciones de paquetes, hoteles y
+otros productos, que dejaron USD 494,0 millones (el 64%). En mi cuenta, cada transacción de pasaje dejó unos
+USD 57 y cada una del segundo grupo, unos USD 99: 1,7 veces lo de un pasaje.
+
+La asistencia al viajero es parte de ese segundo grupo, según el
+[informe anual 20-F](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm).
+El mismo informe dice que la vende con Universal Assistance en exclusividad, por un acuerdo que va de marzo de
+2024 a marzo de 2027.
+
+Según la presentación de resultados de Prosus, la dueña de Despegar, el EBITDA ajustado de Despegar (la ganancia operativa antes de intereses,
+impuestos y amortizaciones) bajó en el semestre que cerró en septiembre de 2026 porque invirtió en traer clientes para vender después lo que no es
+aéreo, que tiene más margen. Y, también
+[según Prosus](https://web.archive.org/web/20261125234822/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-media-release.pdf),
+SOFIA pasó del 1,2% al 8,3% del valor reservado por clientes finales en un año.
+
+Lo que factura Despegar es compras por lo que deja cada compra, unos
+USD 74 a 77 por pedido en mi cuenta sobre la planilla de Prosus. Lo que deja cada compra es el vuelo más los extras. Y la
+puerta por la que entra la compra decide qué extras ve la persona.
+
+## ¿Es obligatoria la asistencia al viajero para Brasil?
+
+Google la sugiere primero al escribir "asistencia al viajero es obligatoria". El
+[Consulado General de Brasil en Buenos Aires](https://web.archive.org/web/20260617164640/https://www.gov.br/mre/pt-br/consulado-buenos-aires/vistos-1/importante/necesito-visa-para-viajar-a-brasil-por-turismo-transito-o-negocios)
+pide a todos los viajeros un documento de viaje válido (los argentinos pueden usar el DNI) y, salvo situaciones
+excepcionales, no pide vacunas. En su página, actualizada el 21 de mayo de 2026, el seguro no figura entre los
+requisitos para entrar.
+
+La
+[Cancillería argentina](https://web.archive.org/web/20261207012347/https://www.cancilleria.gob.ar/es/recomendaciones-turistas-paises-limitrofes-verano-2026)
+lo recomienda en sus consejos para el verano de 2026: el sistema público de Brasil cubre sólo urgencias y
+emergencias, y otras internaciones o tratamientos se cobran. Aconseja un seguro que incluya emergencias,
+traslados sanitarios y enfermedades preexistentes, y aclara que el DNI tiene que ser el original.
+
+No es un requisito para entrar; es una recomendación de tu propio país. Por eso, quien no la trae resuelta depende de
+que alguien se la ofrezca, y en Despegar ese momento depende del camino.
+
+## El campo, en tres corridas
+
+Relevé la compra del mismo itinerario (Buenos Aires a Río de Janeiro, dos personas, clase económica) tres veces,
+sin cargar datos ni pagar.
+
+**26 de noviembre de 2026, app de iPhone, con sesión.** Con fechas flexibles, el buscador prendió SOFIA solo
+("Se activó por tus fechas flexibles"). SOFIA avisó en el texto que los vuelos no incluían equipaje de mano, pero en las capturas de ese día pasó de
+sus resultados directo al checkout (la pantalla de datos y
+pago), sin tarifa, asistencia ni Club. Por el camino clásico, con fechas exactas, aparecieron los tres, sin nada
+preseleccionado. Sobre un total de $1.306.114, el equipaje de mano en los dos tramos sumaba $209.664 (16,1%) y la
+asistencia Plata $174.474 (13,4%) y la Oro $221.570 (17,0%).
+
+**6 de diciembre de 2026, web, sin sesión, fechas exactas.** SOFIA fue de sus resultados al checkout sin las tres
+ofertas, con un total de $1.443.671. El mismo vuelo por el camino clásico pasó por Club ("Ahorrá $50.329"),
+tarifa (cuatro escalones por tramo) y asistencia, con Plata a $193.722 y Oro a $246.174 para dos personas: 13,4%
+y 17,1% del total. La pantalla de asistencia decía "Comprar tu asistencia ahora es más barato que agregarla
+después." y marcaba "Sin asistencia" como "Opción no recomendada".
+
+**6 de diciembre de 2026, app de iPhone, con sesión, fechas exactas.** Es la comparación central: el mismo vuelo
+(LATAM a la ida, JetSMART a la vuelta), con media hora de diferencia, primero con SOFIA prendida a mano y
+después apagada.
+
+|                     | Por SOFIA (21:33 a 21:40)                                  | Camino clásico (22:02 a 22:11)                    |
+| ------------------- | ---------------------------------------------------------- | ------------------------------------------------- |
+| Vuelo               | LATAM 15:10 a la ida, JetSMART 19:05 a la vuelta           | el mismo                                          |
+| Total del pago      | $1.435.518                                                 | $1.435.518                                        |
+| Club                | no aparece                                                 | banner del 6% y pantalla entera, "Ahorrá $50.053" |
+| Tarifa con equipaje | no hay paso; el detalle dice "No incluye equipaje de mano" | pantalla propia, 5 tarifas por tramo              |
+| Asistencia          | no aparece                                                 | pantalla propia, "Opción no recomendada" en el No |
+| Puntos              | 88                                                         | 88                                                |
+
+<TableCaption>
+  Mi codificación de las capturas del 6 de diciembre de 2026, app de iPhone, con sesión iniciada.
+</TableCaption>
+
+<Figure
+  src="/projects/despegar-cross-selling/g1_mismo_vuelo.png"
+  alt="Dos filas de capturas recortadas de la app de Despegar en un iPhone, con cuatro columnas: Club, Tarifa con equipaje, Asistencia al viajero y Pago. Arriba, el camino clásico, con SOFIA apagada: la pantalla de Club que dice Ahorrá 50.053 pesos en tu vuelo a Rio de Janeiro, la de tarifa con la Basic de más 0 pesos seleccionada, la de Universal Assistance con Sin asistencia y la franja Opción no recomendada, y el pago con un total de 1.435.518 pesos. Abajo, por SOFIA: tres recuadros vacíos con una cruz roja que dicen no aparece, y el resumen de compra con el mismo total de 1.435.518 pesos."
+  width={1495}
+  height={886}
+  caption="Capturas propias en la app de iPhone, 6 de diciembre de 2026, con sesión iniciada, recortadas. Qué aparece en cada camino es mi codificación de esas capturas; el script que arma la figura está en scripts/charts/despegar-cross-selling.py."
+/>
+
+En el camino clásico, un banner anunciaba "Ahorrá 6% con Club"; la pantalla de Club ofrecía $50.053, el 3,5% del
+total: 7% en la ida y nada en la vuelta, que no tenía precio de socio.
+
+Dos límites del relevamiento. Los precios de Plata y Oro en la app el 6 de diciembre quedaron fuera de la
+captura, así que uso los de la web para el mismo vuelo. Y no vi si SOFIA ofrece algo después de pagar, por mail o
+en "Mis viajes", porque no pagué.
+
+## SOFIA responde si le preguntan
+
+En la corrida de la app del 6 de diciembre le pregunté dos cosas a SOFIA en la misma conversación.
+
+A "¿Puedo agregar equipaje de mano?", contestó con otros vuelos que, según ella, ya lo incluían, a $1.534.515
+(6,9% más que el más barato de sus resultados, el que después elegí), y siguió con "¿Necesitás además despachar una valija?". No ofreció agregarle equipaje a ese
+vuelo, y no verifiqué que esos otros vuelos lo incluyeran.
+
+A "¿Me conviene una asistencia al viajero?", tardó tres minutos y la recomendó: se ofreció a buscar opciones de
+asistencia para Río en mis fechas.
+
+En las corridas que hice, nada en el camino de compra hizo que SOFIA preguntara. Y la app le manda las
+búsquedas con fechas flexibles. En el calendario, las fechas flexibles se llaman "Fechas flexibles con SOFIA", con una etiqueta de
+"Nuevo"; al apagar SOFIA, las fechas vuelven a ser exactas. El camino clásico con fechas flexibles no existe en
+la app. Con SOFIA apagada, el buscador muestra un globo: "SOFIA te ayuda. Activá esta opción y encontrá las
+mejores alternativas para tu viaje con nuestra asistente".
+
+<Figure
+  src="/projects/despegar-cross-selling/g2_fechas_flexibles.png"
+  alt="Dos capturas recortadas de la app de Despegar en un iPhone. A la izquierda, el pie del calendario: Ida y vuelta para viaje de 10 días, la línea Fechas flexibles con SOFIA, la etiqueta Nuevo y las opciones Fecha exacta, más o menos 1 noche marcada y más o menos 3 noches, con el botón Aplicar. A la derecha, el buscador con las fechas exactas Mié. 3 feb. y Vie. 12 feb., Cualquier fecha más barata apagado, 2 personas en Económica, el interruptor Buscar con SOFIA apagado y un globo que dice SOFIA te ayuda, Activá esta opción y encontrá las mejores alternativas para tu viaje con nuestra asistente."
+  width={1495}
+  height={886}
+  caption="Capturas propias en la app de iPhone, 6 de diciembre de 2026, con sesión iniciada, recortadas."
+/>
+
+Hay una lectura a favor de cómo está hoy: una conversación sin pantallas de más puede convertir mejor, y saltear
+las ofertas puede ser una decisión para eso.
+
+## Qué gana cada equipo
+
+| Equipo                    | Qué le importa                                                            | Qué le da la propuesta                                        | Su miedo                                                |
+| ------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------- |
+| Dirección                 | El margen y lo no aéreo                                                   | Que crecer en SOFIA no baje lo que deja cada compra           | Que SOFIA convierta menos                               |
+| Comercial y venta cruzada | La venta de extras, con la exclusividad de asistencia hasta marzo de 2027 | La venta por camino, un dato si el acuerdo se renegocia       | Que SOFIA venda de más y suban cancelaciones o reclamos |
+| Producto de SOFIA         | Que la conversación termine en compra y deje conforme                     | Una pregunta en el momento justo, que SOFIA ya sabe contestar | Alargar la conversación                                 |
+
+<TableCaption>
+  Mi lectura de los incentivos de cada equipo; no es información interna de Despegar.
+</TableCaption>
+
+## Qué haría en el lugar de Despegar
+
+**El objetivo.** Que la compra por SOFIA no venda menos extras que la compra clásica del mismo vuelo, sin que
+baje la conversión del vuelo en SOFIA (la parte de las conversaciones que termina en compra).
+
+**Hacia dónde puede ir, y por qué puede.** La plata está en lo que no es pasaje, y SOFIA es la puerta que crece.
+Despegar ya tiene las dos piezas: el camino clásico tiene las ofertas armadas, con precio para cada vuelo, y SOFIA
+ya sabe recomendar la asistencia y buscar vuelos con equipaje cuando se le pregunta.
+
+**El pedido.** Probar que SOFIA ofrezca la asistencia y el equipaje en la conversación, después de que la persona
+elige el vuelo y antes de "Comprar", de a una oferta y con el precio del vuelo elegido. Club queda afuera de la
+primera prueba: es una suscripción, de otro equipo y con otro riesgo.
+
+**En orden, y por qué.**
+
+1. **Medir antes de tocar nada.** Venta de asistencia y de equipaje cada 100 compras de vuelo, por camino (SOFIA o
+   clásico) y por canal (iOS, Android, web), con el mismo destino y la misma semana de compra. Va primero porque es barato, porque el dato
+   lo tiene Despegar y yo no, y porque decide si vale la pena lo demás: si la diferencia no existe en los datos,
+   se corta acá. Qué cuenta como diferencia se fija antes de mirar el dato: la menor brecha que pagaría el
+   cambio.
+2. **El experimento.** En una parte de las conversaciones de SOFIA que llegan a elegir vuelo, SOFIA pregunta por
+   el equipaje (cuando la tarifa no lo incluye) y por la asistencia (en vuelos internacionales). El resto sigue
+   como hoy, y quién va a cada grupo se decide al azar.
+3. **Si funciona, las fechas flexibles.** Llevar la misma lógica a esas búsquedas, que en la app van todas a SOFIA.
+
+**Cómo lo mediría.**
+
+- **El número que decide:** ingreso neto a 30 días por cada conversación de SOFIA que llega a elegir vuelo
+  (vuelo más extras, después de las cancelaciones de la asistencia), grupo con la pregunta contra grupo sin ella.
+  Elijo el ingreso neto porque una asistencia que se cancela en los primeros días no deja nada, aunque cuente como
+  extra vendido. Y lo cuento por conversación, que es lo que se sortea: si la pregunta espantara a los que gastan
+  poco, el ingreso por compra subiría por quién queda comprando y el total podría bajar.
+- **La señal que llega antes:** qué parte de las compras por SOFIA suma al menos un extra. Dice si la pregunta se
+  escucha, antes de que se acumulen los 30 días.
+- **Lo que no puede empeorar:** la conversión del vuelo en SOFIA, con el corte fijado con el dato base antes de
+  empezar; las cancelaciones de la asistencia en los primeros días; las consultas a atención por compra.
+- **Por segmento:** nacional e internacional; con y sin una tarifa que ya incluya equipaje; iOS, Android y web.
+  La asistencia sólo se pregunta en internacionales, así que mezclar los dos diluiría el resultado.
+
+**Qué no construiría.** Un paso de ofertas obligatorio dentro de SOFIA, porque repetiría el camino clásico y le
+sacaría lo que la hace corta. La asistencia marcada por defecto. Y Club en la conversación, en la primera prueba.
+
+**El corte.** Antes de empezar, con el dato base, se fijan el menor aumento del ingreso neto que paga el
+cambio, la caída de conversión que se tolera y la duración necesaria para detectarlos. Si el ingreso neto por
+conversación no sube al menos eso contra el grupo sin la pregunta, o la conversión del vuelo en
+SOFIA cae más que el corte fijado, se deja SOFIA como está y se ofrece la asistencia después de pagar, por mail
+o en "Mis viajes". Un resultado que parecería éxito y no lo es: más extras vendidos con más cancelaciones, que
+deja el ingreso neto igual.
+
+**Lo que se arriesga.** La conversión de SOFIA en la parte del tráfico que recibe la pregunta, durante lo que
+dure la prueba; esa duración la fija el cálculo de muestra. Es el miedo de Dirección, y por eso tiene su corte. Cuánto
+cuesta construirlo y en cuánto tiempo, no lo sé desde afuera y no lo estimo. El plazo sí tiene una fecha: la
+exclusividad con Universal Assistance vence en marzo de 2027, y la venta de asistencia por camino sería un dato
+si el acuerdo se renegocia.
+
+## Lo que este trabajo no puede sostener
+
+- **Cuánta plata se pierde.** No sé cuánto le deja a Despegar cada oferta. El equipaje es tarifa de la aerolínea
+  y no está claro que Despegar cobre algo por el cambio de tarifa; la asistencia es comisión de Universal
+  Assistance, sin tasa pública. El 13,4%, el 17,1% o el 3,5% son lo que pesa cada oferta en el ticket de quien compra;
+  lo que le deja a Despegar no se publica.
+- **Que sea un descuido.** Puede ser una decisión para que SOFIA convierta más. Lo planteo como algo a medir.
+- **Que pase en todas las rutas.** Son tres corridas, una sola ruta (Buenos Aires a Río), un iPhone y la web de
+  escritorio, una cuenta.
+- **Qué pasa después de pagar.** No pagué, así que no vi si SOFIA ofrece la asistencia por mail o en
+  "Mis viajes".
+- **Cuántos ya tienen asistencia por otro lado**, por ejemplo con una tarjeta de crédito. Para ellos, que SOFIA
+  no la ofrezca no cambia nada.
+- **Cuánto se vende por cada camino.** Es el primer dato que pediría.
+
+## Qué me haría cambiar de opinión
+
+Los datos de este análisis llegan al 6 de diciembre de 2026. La tesis quedaría refutada si una corrida nueva, en
+otra ruta u otro día, mostrara a SOFIA ofreciendo sin que se le pregunte al menos dos de las tres ofertas antes
+de pagar. También quedaría refutada si Despegar publicara un dato que muestre que la venta de agregados por SOFIA
+no es menor que por el camino clásico. Y si la medición del primer paso no encontrara diferencia por camino,
+habría que reescribir la recomendación, porque los dos caminos venderían lo mismo aunque se vean distintos.
+
+<small>Análisis independiente, no afiliado a las empresas mencionadas.</small>
