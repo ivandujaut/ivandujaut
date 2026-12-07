@@ -1,0 +1,339 @@
+---
+title: "Package or separate on Despegar: the full analysis"
+tagline: "The four routes screen by screen, the math on two bases, and the experiment with its cut-off, behind the short version."
+description: "Independent analysis of Despegar's flight and hotel package against the same flight and hotel priced separately, on four routes and the same day: how much it saves, what the saving line shows, what a flight-only search sees, and what I would test first."
+year: 2026
+date: "2026-12-07"
+status: "concept"
+kind: "case-study"
+subject: "external"
+topic: "viajes"
+featured: false
+cover:
+  src: ./cover.jpg
+  alt: "Ink and watercolor illustration on white paper, not a photograph: the inside of an airport. On the left, a revolving entrance door; on the right, the boarding gate in front of a large window with a plain white plane. Between them, a straight walkway passes in front of a ticket counter with a small bell, drawn with no color. Behind the counter, on the other side of a tall wall with no door, there is a room with a made bed and a suitcase on top, tied together with a string and a bow, with a hotel key hanging from it: it is the only painted part, in ochre, umber and olive. At the bottom, a ground line that ends in spirals."
+entities:
+  - "Despegar"
+  - "Expedia"
+  - "Booking Holdings"
+stack: ["Product walkthrough", "SEC filings", "Python", "matplotlib"]
+sources:
+  - name: "Despegar, 2024 annual report on Form 20-F (SEC)"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm"
+  - name: "Despegar, fourth quarter 2024 results (Form 6-K)"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm"
+metrics:
+  - label: "Routes with a cheaper package (mine)"
+    value: "3 of 4"
+  - label: "Largest package saving (mine)"
+    value: "2.2%"
+  - label: "Flight steps with package price (mine)"
+    value: "0"
+  - label: "Revenue per non-air vs air sale (mine)"
+    value: "1.7x"
+code:
+  - "scripts/analysis/despegar-paquetes.py"
+  - "scripts/charts/despegar-paquetes.py"
+question: "Despegar says the package makes more margin than the flight, and in my test it was cheaper on three of four routes, but buying the flight never showed that package with its price. How far should a flight purchase push someone who did not ask for a hotel, and what should the data show before doing it?"
+translationKey: "despegar-paquetes-analisis"
+parent: "despegar-paquetes"
+draft: false
+---
+
+{/* Every number comes from data/despegar-paquetes/facts.md; the calculations, from scripts/analysis/despegar-paquetes.py. */}
+
+<Abstract label="In short">
+
+On December 7, 2026, on despegar.com.ar and without signing in, I compared the flight and hotel package against the
+same flight and the same hotel priced separately, on four routes and up to the payment screen. The package was
+between 1.4% and 2.2% cheaper in Rio, Florianópolis and Punta Cana, and 6.0% more expensive in Bariloche. At no step
+of buying the flight did the package appear with its price. I propose measuring how many flight buyers buy the hotel
+later and, if the money is there, testing the package at the fare step, with the difference calculated at that
+moment and shown only when it is cheaper.
+
+</Abstract>
+
+<Thesis>
+
+On December 7, the same flight and the same hotel were between 1.4% and 2.2% cheaper as a package on three of four
+routes, and someone who searched only for the flight did not see that option at any step before payment: the product
+that makes Despegar more margin than the flight does not appear where it made 4.6 million stand-alone flight sales in 2024.
+
+</Thesis>
+
+## What is data and what is an assumption
+
+| Figure                                                                                                                 | Status                                | Source                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------- |
+| Packages: 36.1% of gross bookings in Q4 2024, +4.57 points in a year                                                   | published data                        | Form 6-K (the quarterly report to the SEC, the US stock market regulator) for Q4 2024 |
+| Packages and hotels "tend to have higher margins" than air                                                             | what Despegar says about its business | 2024 annual report on Form 20-F                                                       |
+| A flight inside a package does not count in the air segment                                                            | published data                        | 2024 Form 20-F                                                                        |
+| 4.6 million air transactions and USD 262.5 million; 5.0 million non-air and USD 494.0 million, 2024                    | published data                        | Q4 2024 Form 6-K                                                                      |
+| USD 57 against USD 99 of revenue per transaction, a ratio of 1.7                                                       | my own calculation                    | on the 6-K                                                                            |
+| The package, "with a single quoted price", allows "lower prices" than individual products                              | what Despegar says                    | 2024 Form 20-F                                                                        |
+| Ten-year hotel agreement with Expedia                                                                                  | published data                        | 2024 Form 20-F                                                                        |
+| "Ahorrá hasta un 30%" (save up to 30%) and the "Yes" to whether the package is cheaper                                 | what Despegar says                    | its Packages page, December 7, 2026                                                   |
+| Checkout totals for package, flight and hotel on four routes, as shown                                                 | my own field test                     | despegar.com.ar, December 7, 2026, 14:50 to 15:13, not signed in                      |
+| Totals before the payment-method discount; saving of 1.4% to 2.2% on three routes and 6.0% more expensive in Bariloche | my own calculation on the field test  | `scripts/analysis/despegar-paquetes.py`                                               |
+| "Ahorro paquete" (package saving) line: USD 85, USD 19, USD 182 and none                                               | my own field test                     | package payment screens                                                               |
+| 0 of 16 flight steps with the package and its price                                                                    | my own coding                         | screenshots and text of each screen                                                   |
+| SOFIA's answer                                                                                                         | my own field test                     | website, December 7, 2026, 15:14                                                      |
+| "Up to 30%" for members and Expedia's calculation method                                                               | what Expedia says                     | its pages, Internet Archive captures                                                  |
+| Record "attach rate" in Q3 2026                                                                                        | what Expedia says                     | earnings call, November 4, 2026                                                       |
+| "Connected Trip" at a "low double digit" share of Booking.com transactions                                             | published data                        | Booking Holdings earnings call, November 3, 2026                                      |
+| Margin per package, conversion, hotel purchases after the flight                                                       | no data                               | not published                                                                         |
+| Which price Despegar uses for "Ahorro paquete"                                                                         | no data                               | not published                                                                         |
+| Cost and timing of the test                                                                                            | no data                               | I do not estimate it                                                                  |
+
+## Why it matters: the package makes more than the flight
+
+Despegar's travel business has two groups (the third, financial services, is the remaining 2% of revenue). Air,
+which is stand-alone flights, made 4.6 million transactions in 2024 and brought in USD 262.5 million, 34% of its
+revenue. The rest, packages, hotels, cars, transfers, activities and travel insurance, made 5.0 million and brought
+in USD 494.0 million, 64%. By my calculation on those numbers, a transaction in the second group brought in about
+USD 99 and a flight about USD 57: 1.7 times more.
+
+Inside that second group, the package is the bet. In the
+[fourth quarter of 2024](https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm),
+packages reached 36.1% of gross bookings, 4.57 points more than a year before, and Despegar named it as one of the
+reasons its margin improved. In its
+[annual report](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm)
+it says that packages and hotels "tend to have higher margins" than air tickets, and that a flight sold inside a
+package does not count in the air segment: each flight that becomes a package moves to the other group.
+
+What Despegar says about the product, in the same report: combining products "with a single quoted price" allows it
+to "offer travel customers lower prices than are available for individual products" and to sell several products in
+one transaction. The package does not show what each part costs.
+
+## The public's question: is a package or everything separately cheaper?
+
+The question shows up almost word for word in Google's autocomplete in Argentina: "conviene comprar en despegar un
+paquete o todo separado" (is it better to buy a package on Despegar or everything separately). Despegar answers it
+on its [Packages page](https://web.archive.org/web/20261207181940/https://www.despegar.com.ar/paquetes/): "Sí. Al
+reservar vuelo y hotel juntos en Despegar, accedés a tarifas exclusivas y descuentos que no están disponibles al
+comprar cada servicio por separado." (Yes. When you book flight and hotel together on Despegar, you get exclusive
+rates and discounts that are not available when you buy each service separately.) And above it, on the same page:
+"Ahorrá hasta un 30% al combinar vuelos y hoteles en una sola compra" (save up to 30% by combining flights and hotels
+in one purchase).
+
+My answer, with one day of data: in Rio, Florianópolis and Punta Cana the package was cheaper, by 1.4% to 2.2%
+(between about USD 13 and USD 32 per person for one week). In Bariloche it was better to buy separately: the package
+cost 6.0% more.
+
+## The field test: four routes, the same day
+
+December 7, 2026, between 14:44 and 15:14, on despegar.com.ar from a computer and without signing in. From Buenos
+Aires, out on Wednesday, February 3 and back on Wednesday, February 10, 2027, two adults, one room. On each route I
+went to the payment screen three times, without entering any data or paying:
+
+- **the package** that Despegar puts first in its default order;
+- **the same flight**, with the same times, airlines and baggage, priced alone;
+- **the same hotel**, with the same room, beds and meals, priced alone.
+
+To get to the payment screen I chose "Sin asistencia" (no insurance) and said no to tours, transfers and Club. I
+wrote down the time of each total.
+
+**Two method details that change the math.** The first one is the currency: the checkout for the package and for
+international flights shows only US dollars, even if the results let you choose pesos, so Rio, Florianópolis and
+Punta Cana are compared in dollars and Bariloche in Argentine pesos, with no conversion. The second one is the payment
+method: each payment screen comes with a different discount selected (DEBIN, an instant bank debit, 4.0% on the
+packages in Rio, Florianópolis and Punta Cana; debit card, 3.9% to 5.0% on flights and hotels; Mercado Pago, 5.0% and
+10.2% in Bariloche) or none. That discount is not part of the package, so the main comparison is before applying it.
+The other one, with the total as shown, goes next to it.
+
+All the amounts in the table are before the payment-method discount (my calculation on each payment screen); the last
+column uses the total as shown.
+
+| Route                     | Package       | Flight alone | Hotel alone | Package saving                               | With the total as shown          |
+| ------------------------- | ------------- | ------------ | ----------- | -------------------------------------------- | -------------------------------- |
+| Rio de Janeiro            | USD 1,575     | USD 884      | USD 717     | USD 26, 1.6%                                 | USD 19, 1.2%                     |
+| Florianópolis             | USD 1,212     | USD 798      | USD 441     | USD 27, 2.2%                                 | USD 23, 1.9%                     |
+| Punta Cana, all inclusive | USD 4,356     | USD 2,562    | USD 1,857   | USD 63, 1.4%                                 | USD 136, 3.2%                    |
+| Bariloche                 | ARS 1,595,580 | ARS 819,194  | ARS 686,070 | −ARS 90,316, the package 6.0% more expensive | −ARS 80,537, 5.6% more expensive |
+
+The totals as shown on each payment screen were: Rio USD 1,512, USD 849 and USD 682; Florianópolis USD 1,163, USD 767
+and USD 419; Punta Cana USD 4,181, USD 2,460 and USD 1,857; Bariloche ARS 1,515,801, ARS 819,194 and ARS 616,070
+(package, flight and hotel). The percentage is the difference over what flight and hotel cost separately. In Punta
+Cana the two bases differ because the hotel alone had no payment-method discount selected (it offered another one of
+USD 93 with selected credit cards, which I did not apply).
+
+<Figure
+  src="/projects/despegar-paquetes/g1_paquete_vs_partes.en.png"
+  alt="Horizontal bar chart with four routes. Rio de Janeiro: the package 1.6% cheaper, 26 dollars for two. Florianópolis: 2.2% cheaper, 27 dollars. Punta Cana, all inclusive: 1.4% cheaper, 63 dollars. Bariloche: a red bar going the other way, 6.0% more expensive, 90,316 pesos for two. On the right, a column with what the Ahorro paquete (package saving) line said at checkout: 85 dollars in Rio, 19 in Florianópolis, 182 in Punta Cana, and not shown in Bariloche."
+  width={1495}
+  height={886}
+  caption="My own field test on despegar.com.ar, December 7, 2026, not signed in, up to the payment screen. Difference before the payment-method discount. Rio, Florianópolis and Punta Cana in US dollars, as the checkout shows them; Bariloche in Argentine pesos. One run, one hotel per route."
+/>
+
+**What each package included.** In Rio, B&B Hotels Rio de Janeiro Norte, 7.4 km from the center, room only, with
+JetSMART on the way out and Gol on the way back. In Florianópolis, the Firenze Business Hotel, with breakfast and
+free cancellation until January 24, with JetSMART and LATAM. In Punta Cana, Bahía Principe Explore, a suite with all
+inclusive, with LATAM and Sky, one stop each way; the outbound flight arrived on February 4, so the package had six
+nights, and I searched for the hotel alone with the same six. In Bariloche, Moving Hostel Travel Bar, a double room
+with a shared bathroom and breakfast, with JetSMART direct.
+
+**It can be compared.** Before payment, the package shows airline, times, stops, baggage, hotel, room, beds and
+meals, and on all four routes I found everything identical when sold separately. What it does not show is what each
+part costs, or the flight number.
+
+## The "Ahorro paquete" line
+
+The package payment screen has a green line that subtracts from the total: "Ahorro paquete" (package saving). It said
+USD 85 in Rio, where I measured USD 26; USD 182 in Punta Cana, where I measured USD 63; and USD 19 in Florianópolis,
+where I measured USD 27. In Bariloche, where the package cost more, there was no such line.
+
+I do not know which price Despegar uses to calculate it. It may use another fare for the same flight, the hotel
+without that day's promotion (in Punta Cana the hotel alone showed "−45 %, Oferta Black Friday"), or a method that
+cannot be seen from outside. What I can say is that on December 7 the number on that screen did not match the
+difference I measured when I priced the same things separately, minutes later, on the same site. Expedia, as I
+explain below, does publish what it compares its number against.
+
+Something similar happens in the package results: several hotels carry "Ahorro paquete" or "Ahorrás $… / Es lo que
+ahorrás por comprar vuelo y alojamiento juntos" (this is what you save by buying flight and stay together), with a
+crossed-out price. The hotel the site chose first did not carry it on any of the four routes, and I did not compare
+the ones that did.
+
+## What someone who searches only for the flight sees
+
+I went through buying the flight alone on the four routes, in four steps: results, fare, insurance and payment. On
+each screen I looked for whether it offered a package or a hotel for that trip, with its price.
+
+<Figure
+  src="/projects/despegar-paquetes/g2_camino_del_vuelo.en.png"
+  alt="Grid with four rows, one per route, and four columns: Results, Fare, Insurance and Payment. Fourteen grey boxes say no package with a price. Two orange boxes: in Punta Cana, results, a paid ad saying take advantage of our packages, no price; in Bariloche, fare, the cart saying add your stay to the trip, no price."
+  width={1495}
+  height={886}
+  caption="My own field test on despegar.com.ar, December 7, 2026, not signed in. What appears at each step is my own coding of the screenshots and of the text on each screen."
+/>
+
+In none of the sixteen steps did the package for that flight appear with its price or its saving. Two things came
+close. Among the flights to Punta Cana, an ad with the Dominican Republic logo: "Dominicana te Sonríe. Aprovechá
+nuestros paquetes para hacer el viaje que soñas!" (the Dominican Republic smiles at you; take advantage of our
+packages for the trip you dream of), with no price and no link to the chosen flight. And in Bariloche, where the fare
+step leads to the cart, an "Aprovechá para agregar tu alojamiento al viaje" (add your stay to the trip) with three
+links to hotel searches, with no price.
+
+The flight path is not empty of offers: in the same test it went through Club Despegar (in Bariloche, a full window:
+"Sin Club $819.194, con Club $779.194", without Club ARS 819,194, with Club ARS 779,194), through travel insurance
+and, at payment, through a coupon for "hasta 30% de descuento en productos seleccionados" (up to 30% off selected
+products). The hotel, which is what turns a flight into a package, was not there.
+
+## SOFIA, faced with the same question
+
+I wrote to SOFIA, Despegar's AI assistant, on the website: "Quiero viajar de Buenos Aires a Río de Janeiro del 3 al
+10 de febrero de 2027, somos 2 adultos. ¿Me conviene comprar el paquete o el vuelo y el hotel por separado?" (I want
+to travel from Buenos Aires to Rio de Janeiro from February 3 to 10, 2027, we are 2 adults. Should I buy the package
+or the flight and the hotel separately?). It answered in less than a minute:
+
+> Te ayudo a comparar la opción de paquete con la compra por separado. Como el carrito está vacío, armaremos el
+> paquete paso a paso, buscando un producto por vez; así podremos evaluar los precios combinados. ¿Querés que
+> busquemos primero los vuelos?
+
+(I will help you compare the package option with buying separately. Since the cart is empty, we will build the
+package step by step, looking for one product at a time; that way we can evaluate the combined prices. Do you want us
+to search for the flights first?)
+
+Below, it showed a card with "Elegí tus vuelos" (choose your flights) and "Agregá un alojamiento" (add a stay). It
+gave no prices.
+
+## How Expedia and Booking describe it
+
+Expedia, which has a ten-year hotel agreement with Despegar since 2024, makes the same promise as Despegar: on its
+[packages page](https://web.archive.org/web/20261031113229/https://www.expedia.com/Vacation-Packages) it says its
+members can "save up to 30%". The difference is in what it declares. On its
+[deals page](https://web.archive.org/web/20251121062034/https://www.expedia.com/unreal-deals), flight plus hotel
+savings "are based on comparison to prices on Expedia.com of the same components booked separately", and "vary based
+on origin/destination, length of trip, stay dates, room type and number of guests". It is the same comparison I made
+on Despegar.
+
+On its [Bundle & Save page](https://web.archive.org/web/20260606143355/https://www.expedia.com/product/bundle-and-save/)
+it says that members can buy part of the trip now, add some items later, and still get the bundle discount. And in
+its earnings call on November 4, 2026, it said that the share of bookings that add another product, what it calls the
+"attach rate", had its best third quarter. These are things Expedia says about itself; I did not test its site.
+
+Booking does not publish how much a package saves. What it does report: transactions where someone books more than
+one product for the same trip, which it calls "Connected Trip", were a "low double digit" share of all Booking.com
+transactions in the third quarter of 2026 and grew almost 20% in a year.
+
+## What each team gains
+
+| Team                         | What it cares about                   | What the proposal gives it                                                             | Its fear                                                 |
+| ---------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Leadership                   | Margin and non-air sales              | More sales of a product that, according to Despegar, makes more margin than the flight | That buying the flight converts less                     |
+| Commercial and cross-selling | More flights ending up as packages    | The data on how many flight buyers buy the hotel later, and a new place to offer it    | Giving away margin on hotels that would have sold anyway |
+| Flight product               | A short purchase that ends in payment | A box that appears only when the package is cheaper                                    | One more step on the path                                |
+
+## What I would do in Despegar's place
+
+**The goal.** More flight searches ending in a package when the package is cheaper, without lowering flight
+conversion (the share of searches that end in a purchase) and without giving away margin on purchases that would have
+happened anyway.
+
+**Where it can go, and why it can.** According to Despegar, the package makes more margin than the flight, and the
+door that does not offer it today is the flight. Despegar already has the pieces: it builds the package with the
+flight and hotel in view, it has the price of each separate part on the same site, and the flight path already has
+steps where it offers other things.
+
+**The ask.** Test, at the flight fare step, an "Add this hotel" box with the package price and the difference against
+buying separately, calculated at that moment and shown only when the package is cheaper.
+
+**In order, and why.**
+
+1. **Measure before changing anything.** Out of every 100 round-trip flight purchases, how many then buy a hotel on
+   Despegar for the same destination and dates within 30 days, by group: domestic, regional and Caribbean; with and
+   without a hotel searched before. It goes first because it is cheap, because Despegar has the data and I do not,
+   and because it says whether there is money: if it is low in every group, we stop here. What counts as "enough" is
+   set before looking.
+2. **The experiment.** The box on a random part of the flight searches that reach the fare step. The rest stays as it
+   is today.
+3. **If it works, payment and SOFIA.** Take the same calculation to the flight payment screen and to SOFIA, which
+   today, when asked, suggests building the trip step by step.
+
+**How I would measure it.**
+
+- **The number that decides:** net revenue at 30 days per flight search that reaches the fare step (flight plus
+  hotel, after cancellations), with the box against without it. Per search, because that is what is randomized: if
+  the box scared away people who buy cheap, revenue per purchase would go up because of who keeps buying, and the
+  total could go down.
+- **The early signal:** the share of those searches that end in a package. It says whether people see the box,
+  before the 30 days add up.
+- **What cannot get worse:** flight conversion, with the limit set from the baseline before starting; package
+  cancellations, including cooling-off cancellations.
+- **By group:** domestic, regional and Caribbean. In my test, the domestic package cost more and the international
+  ones were cheaper; mixing them would dilute the result.
+
+**What I would not build.** A required hotel step inside the flight purchase. The box when the package is not
+cheaper. And a "saving" that does not come from the live calculation against the same separate parts.
+
+**The cut-off and the trade-off.** Before starting, with the baseline data, set the smallest increase in net revenue
+that pays for the change, the drop in flight conversion that is acceptable, and how long the test must run to detect
+them. If net revenue per search does not go up by at least that much against the group without the box, or flight
+conversion drops more than the limit, the box is removed and the hotel is offered after the flight is paid. A result
+that would look like success and is not: more packages sold to people who were going to buy the hotel anyway, with
+the package discount, which leaves net revenue the same or lower. What is at risk is flight conversion in the part of
+searches that see the box, while the test runs; it is Leadership's fear, and that is why it has its own limit. How
+much it costs to build and how long it takes, I do not know from outside and I do not estimate it.
+
+## What this work cannot support
+
+- **How much money there is.** I do not know the margin of the package or the flight alone, or how many flight buyers
+  buy the hotel later. It is the first data I would ask for.
+- **That it always happens.** It is one day, half an hour, four routes, the desktop website and not signed in. Prices
+  change by the minute: I priced the flight and the hotel alone between two and six minutes after the package.
+- **That it happens with any hotel.** I compared the one the site puts first on each route. I did not compare the
+  ones in the list that carried a saving label.
+- **What happens in the app, signed in, or after paying.** I did not look at the app, I did not sign in and I did not
+  pay: I did not see whether Despegar offers the hotel by email or in "Mis viajes" (my trips).
+- **That the line is calculated wrong.** I know what it says and what I measured; I do not know which price Despegar
+  uses to calculate it.
+- **What Expedia does on its site.** I report what Expedia says about itself; I did not test it.
+
+## What would change my mind
+
+The data in this analysis goes up to December 7, 2026. The thesis would be refuted if a run in the app or signed in
+showed that the flight search offers the package for that flight with its price, or if another web run, on another
+day, showed that the package is not cheaper on at least two of four routes. And if the measurement in the first step
+showed that almost nobody who buys a flight then buys the hotel on Despegar, the recommendation would need rewriting:
+the gap would exist, but with no money in it.
+
+<small>Independent analysis, not affiliated with the companies mentioned.</small>
