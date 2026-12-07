@@ -1,0 +1,321 @@
+---
+title: "Paquete o por separado en Despegar: el análisis completo"
+tagline: "Las cuatro rutas pantalla por pantalla, las cuentas en dos bases y el experimento con su corte, detrás de la versión corta."
+description: "Análisis independiente del paquete de vuelo y hotel de Despegar contra el mismo vuelo y el mismo hotel comprados por separado, en cuatro rutas y el mismo día: cuánto ahorra, qué muestra el rótulo de ahorro, qué ve quien busca sólo el vuelo y qué mediría y probaría primero."
+year: 2026
+date: "2026-12-07"
+status: "concept"
+kind: "case-study"
+subject: "external"
+topic: "viajes"
+featured: false
+cover:
+  src: ./cover.jpg
+  alt: "Ilustración en tinta y acuarela sobre papel blanco, no una fotografía: el interior de un aeropuerto. A la izquierda, una puerta giratoria de entrada; a la derecha, la puerta de embarque frente a un ventanal con un avión blanco sin marcas. Entre las dos, un pasillo recto pasa frente a un mostrador de pasajes con una campanilla, dibujado sin color. Detrás del mostrador, del otro lado de una pared alta que no tiene puerta, hay un cuarto con una cama tendida y una valija encima, atadas juntas con un cordón con moño y una llave de hotel colgando: es lo único pintado, en ocre, siena y oliva. Abajo, una línea de suelo que termina en espirales."
+entities:
+  - "Despegar"
+  - "Expedia"
+  - "Booking Holdings"
+stack: ["Relevamiento de producto", "Informes ante la SEC", "Python", "matplotlib"]
+sources:
+  - name: "Despegar, informe anual 20-F de 2024 ante la SEC"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm"
+  - name: "Despegar, resultados del cuarto trimestre de 2024 (formulario 6-K)"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm"
+metrics:
+  - label: "Rutas donde el paquete salió más barato que por separado (mi prueba)"
+    value: "3 de 4"
+  - label: "Mayor ahorro medido del paquete, antes del descuento por medio de pago (mi prueba)"
+    value: "2,2%"
+  - label: "Pasos de la compra del vuelo que mostraron el paquete con su precio (mi prueba)"
+    value: "0"
+  - label: "Ingreso por transacción no aérea contra aérea, 2024 (mi cuenta)"
+    value: "1,7 veces"
+code:
+  - "scripts/analysis/despegar-paquetes.py"
+  - "scripts/charts/despegar-paquetes.py"
+question: "Despegar dice que el paquete deja más margen que el pasaje y, en mi prueba, convenía en tres de cuatro rutas, pero la compra del vuelo no mostró ese paquete con su precio. ¿Hasta dónde debería la compra de un vuelo empujar a quien no pidió hotel, y qué tendría que mostrar el dato para hacerlo?"
+translationKey: "despegar-paquetes-analisis"
+parent: "despegar-paquetes"
+draft: false
+---
+
+{/* Todo número sale de data/despegar-paquetes/facts.md; las cuentas, de scripts/analysis/despegar-paquetes.py. */}
+
+<Abstract label="En resumen">
+
+El 7 de diciembre de 2026, en despegar.com.ar y sin iniciar sesión, comparé el paquete de vuelo y hotel contra el
+mismo vuelo y el mismo hotel comprados sueltos, en cuatro rutas y hasta la pantalla de pago. El paquete salió entre
+1,4% y 2,2% más barato en Río, Florianópolis y Punta Cana, y 6,0% más caro en Bariloche. En ningún paso de la compra
+del vuelo apareció el paquete con su precio. Propongo medir cuántos compradores de vuelo compran el hotel después y,
+si la plata está, probar el paquete en el paso de tarifa, con la diferencia calculada en el momento y sólo cuando
+conviene.
+
+</Abstract>
+
+<Thesis>
+
+El 7 de diciembre, el mismo vuelo y el mismo hotel salieron entre 1,4% y 2,2% más baratos como paquete en tres de
+cuatro rutas, y quien buscaba sólo el vuelo no vio esa opción en ningún paso hasta el pago: el producto que a
+Despegar le deja más margen que el pasaje no aparece donde hizo 4,6 millones de ventas de pasajes sueltos en 2024.
+
+</Thesis>
+
+## Qué es dato y qué es supuesto
+
+| Cifra                                                                                                           | Estatus                            | Fuente                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Paquetes: 36,1% del valor reservado en el cuarto trimestre de 2024, +4,57 puntos en un año                      | dato publicado                     | 6-K (el informe trimestral ante la SEC, el regulador de la bolsa de Estados Unidos) del cuarto trimestre de 2024 |
+| Los paquetes y hoteles "tienden a tener márgenes más altos" que el aéreo                                        | lo que dice Despegar de su negocio | informe anual 20-F de 2024                                                                                       |
+| El pasaje dentro de un paquete no cuenta en el segmento aéreo                                                   | dato publicado                     | 20-F de 2024                                                                                                     |
+| 4,6 millones de transacciones aéreas y USD 262,5 millones; 5,0 millones no aéreas y USD 494,0 millones, 2024    | dato publicado                     | 6-K del cuarto trimestre de 2024                                                                                 |
+| USD 57 contra USD 99 de ingreso por transacción, razón de 1,7                                                   | cálculo propio                     | sobre el 6-K                                                                                                     |
+| El paquete, "con un único precio", permite "precios más bajos" que los productos sueltos                        | lo que dice Despegar               | 20-F de 2024                                                                                                     |
+| Acuerdo de hoteles con Expedia por diez años                                                                    | dato publicado                     | 20-F de 2024                                                                                                     |
+| "Ahorrá hasta un 30%" y el "Sí" a si el paquete es más barato                                                   | lo que dice Despegar               | su página de Paquetes, 7 de diciembre de 2026                                                                    |
+| Totales de pago de paquete, vuelo y hotel en cuatro rutas, tal como se vieron                                   | campo propio                       | despegar.com.ar, 7 de diciembre de 2026, 14:50 a 15:13, sin sesión                                               |
+| Totales antes del descuento por medio de pago; ahorro de 1,4% a 2,2% en tres rutas y 6,0% más caro en Bariloche | cálculo propio sobre el campo      | sobre el campo; `scripts/analysis/despegar-paquetes.py`                                                          |
+| Renglón "Ahorro paquete": US$85, US$19, US$182 y ninguno                                                        | campo propio                       | pantallas de pago del paquete                                                                                    |
+| 0 de 16 pasos del vuelo con el paquete y su precio                                                              | codificación propia                | capturas y texto de cada pantalla                                                                                |
+| Respuesta de SOFIA                                                                                              | campo propio                       | web, 7 de diciembre de 2026, 15:14                                                                               |
+| "Hasta 30%" para socios y el método de cálculo de Expedia                                                       | lo que dice Expedia                | sus páginas, capturas del Internet Archive                                                                       |
+| Récord de "attach rate" en el tercer trimestre de 2026                                                          | lo que dice Expedia                | llamada de resultados, 4 de noviembre de 2026                                                                    |
+| "Connected Trip" en un "low double digit" de las transacciones de Booking.com                                   | dato publicado                     | llamada de resultados de Booking Holdings, 3 de noviembre de 2026                                                |
+| Margen por paquete, conversión, compra de hotel después del vuelo                                               | sin dato                           | no se publica                                                                                                    |
+| Contra qué precio calcula Despegar el "Ahorro paquete"                                                          | sin dato                           | no se publica                                                                                                    |
+| Costo y plazo de la prueba                                                                                      | sin dato                           | no lo estimo                                                                                                     |
+
+## Por qué importa: el paquete deja más que el pasaje
+
+El negocio de viajes de Despegar tiene dos grupos (el tercero, servicios financieros, es el 2% restante del ingreso). El aéreo, los pasajes sueltos, hizo 4,6 millones de
+transacciones en 2024 y dejó USD 262,5 millones, el 34% de su ingreso. El resto, paquetes, hoteles, autos,
+traslados, actividades y asistencia al viajero, hizo 5,0 millones y dejó USD 494,0 millones, el 64%. En mi cuenta
+sobre esos números, una transacción del segundo grupo dejó unos USD 99 y una de pasajes unos USD 57: 1,7 veces.
+
+Dentro de ese segundo grupo, el paquete es la apuesta. En el
+[cuarto trimestre de 2024](https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm)
+los paquetes llegaron al 36,1% del valor reservado, 4,57 puntos más que un año antes, y Despegar lo puso como una
+de las razones de la mejora de su margen. En su
+[informe anual](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm)
+dice que los paquetes y hoteles "tienden a tener márgenes más altos" que los pasajes, y que el pasaje que se vende
+dentro de un paquete no cuenta en el segmento aéreo: cada vuelo que se convierte en paquete cambia de grupo.
+
+Lo que Despegar dice del producto, en el mismo informe: combinar productos "con un único precio" le permite
+"ofrecer precios más bajos que los de los productos individuales" y vender varios productos en una sola
+transacción. El paquete no muestra cuánto vale cada parte.
+
+## La pregunta del público: ¿conviene un paquete o todo por separado?
+
+La pregunta sale casi tal cual en el autocompletado de Google: "conviene comprar en despegar un paquete o todo
+separado". Despegar la contesta en su
+[página de Paquetes](https://web.archive.org/web/20261207181940/https://www.despegar.com.ar/paquetes/): "Sí. Al
+reservar vuelo y hotel juntos en Despegar, accedés a tarifas exclusivas y descuentos que no están disponibles al
+comprar cada servicio por separado." Y arriba, en la misma página: "Ahorrá hasta un 30% al combinar vuelos y hoteles
+en una sola compra".
+
+Mi respuesta, con los datos de un día: en Río, Florianópolis y Punta Cana convenía el paquete, por entre 1,4% y 2,2%
+(entre unos US$13 y US$32 por persona en una semana). En Bariloche convenía separado: el paquete salía 6,0% más caro.
+
+## El campo: cuatro rutas, el mismo día
+
+El 7 de diciembre de 2026, entre las 14:44 y las 15:14, en despegar.com.ar desde una computadora y sin iniciar
+sesión. Origen Buenos Aires, ida el miércoles 3 y vuelta el miércoles 10 de febrero de 2027, dos adultos, una
+habitación. En cada ruta hice tres compras hasta la pantalla de pago, sin cargar datos ni pagar:
+
+- **el paquete** que Despegar pone primero en su orden por defecto;
+- **el mismo vuelo**, con los mismos horarios, aerolíneas y equipaje, comprado solo;
+- **el mismo hotel**, con la misma habitación, camas y comidas, comprado solo.
+
+Para llegar al pago elegí "Sin asistencia" y dije que no a tours, traslados y Club. Anoté la hora de cada total.
+
+**Dos detalles de método que cambian la cuenta.** El primero, la moneda: el pago del paquete y del vuelo
+internacional se muestra sólo en dólares, aunque los resultados dejen elegir pesos, así que Río, Florianópolis y
+Punta Cana se comparan en dólares y Bariloche, en pesos, sin convertir. El segundo, el medio de pago: cada pantalla
+de pago trae marcado un descuento distinto (DEBIN, el débito inmediato, de 4,0% en los paquetes de Río, Florianópolis y Punta Cana; débito de
+3,9% a 5,0% en vuelos y hoteles; Mercado Pago de 5,0% y 10,2% en Bariloche) o ninguno. Ese descuento no es parte del paquete, así que la
+comparación principal es antes de aplicarlo. La otra, con el total tal como se ve, va al lado.
+
+Todos los montos de la tabla son antes del descuento por medio de pago (mi cuenta sobre cada pantalla de pago); la
+última columna usa el total tal como se vio.
+
+| Ruta                      | Paquete    | Vuelo solo | Hotel solo | Ahorro del paquete                 | Con el total tal como se vio |
+| ------------------------- | ---------- | ---------- | ---------- | ---------------------------------- | ---------------------------- |
+| Río de Janeiro            | US$1.575   | US$884     | US$717     | US$26, 1,6%                        | US$19, 1,2%                  |
+| Florianópolis             | US$1.212   | US$798     | US$441     | US$27, 2,2%                        | US$23, 1,9%                  |
+| Punta Cana, todo incluido | US$4.356   | US$2.562   | US$1.857   | US$63, 1,4%                        | US$136, 3,2%                 |
+| Bariloche                 | $1.595.580 | $819.194   | $686.070   | −$90.316, el paquete 6,0% más caro | −$80.537, 5,6% más caro      |
+
+Los totales tal como se vieron en cada pago fueron: Río US$1.512, US$849 y US$682; Florianópolis US$1.163, US$767
+y US$419; Punta Cana US$4.181, US$2.460 y US$1.857; Bariloche $1.515.801, $819.194 y $616.070 (paquete, vuelo y
+hotel). El porcentaje es la diferencia sobre lo que cuestan vuelo y hotel sueltos. En Punta Cana las dos bases se separan
+porque el hotel suelto no traía ningún descuento por medio de pago marcado (ofrecía otro de US$93 con tarjetas de
+crédito seleccionadas, que no apliqué).
+
+<Figure
+  src="/projects/despegar-paquetes/g1_paquete_vs_partes.png"
+  alt="Gráfico de barras horizontales con cuatro rutas. Río de Janeiro: el paquete 1,6% más barato, 26 dólares para dos. Florianópolis: 2,2% más barato, 27 dólares. Punta Cana, todo incluido: 1,4% más barato, 63 dólares. Bariloche: una barra roja hacia el otro lado, 6,0% más caro, 90.316 pesos para dos. A la derecha, una columna con lo que decía el renglón Ahorro paquete en el pago: 85 dólares en Río, 19 en Florianópolis, 182 en Punta Cana y no aparece en Bariloche."
+  width={1495}
+  height={886}
+  caption="Campo propio en despegar.com.ar, 7 de diciembre de 2026, sin iniciar sesión, hasta la pantalla de pago. Diferencia antes del descuento por medio de pago. Río, Florianópolis y Punta Cana en dólares, como los muestra el pago; Bariloche en pesos. Una corrida, un hotel por ruta."
+/>
+
+**Qué trajo cada paquete.** En Río, el B&B Hotels Rio de Janeiro Norte, a 7,4 km del centro, sólo alojamiento, con
+JetSMART a la ida y Gol a la vuelta. En Florianópolis, el Firenze Business Hotel, con desayuno y cancelación gratis
+hasta el 24 de enero, con JetSMART y LATAM. En Punta Cana, el Bahía Principe Explore, una suite con todo incluido,
+con LATAM y Sky, una escala en cada tramo; el vuelo de ida llegaba el 4 de febrero, así que el paquete traía seis
+noches, y el hotel suelto lo busqué con esas mismas seis. En Bariloche, el Moving Hostel Travel Bar, una habitación
+doble con baño compartido y desayuno, con JetSMART directo.
+
+**Se puede comparar.** Antes de pagar, el paquete muestra aerolínea, horarios, escalas, equipaje, hotel,
+habitación, camas y comidas, y en las cuatro rutas encontré todo idéntico suelto. Lo que no muestra es cuánto vale
+cada parte, ni el número de vuelo.
+
+## El renglón "Ahorro paquete"
+
+La pantalla de pago del paquete trae un renglón en verde que resta del total: "Ahorro paquete". Decía US$85 en Río,
+donde medí US$26; US$182 en Punta Cana, donde medí US$63; y US$19 en Florianópolis, donde medí US$27. En Bariloche,
+donde el paquete salía más caro, no había renglón.
+
+No sé contra qué precio lo calcula Despegar. Puede usar otra tarifa del mismo vuelo, el hotel sin la promoción del
+día (en Punta Cana el hotel suelto tenía un "−45 %, Oferta Black Friday"), o un método que desde afuera no se ve. Lo
+que sí puedo decir es que el 7 de diciembre el número de esa pantalla no coincidió con la diferencia que medí
+cotizando lo mismo suelto, minutos después, en el mismo sitio. Expedia, como cuento más abajo, sí publica contra qué calcula el suyo.
+
+En los resultados del paquete pasa algo parecido: varios hoteles llevan "Ahorro paquete" o "Ahorrás $… / Es lo que
+ahorrás por comprar vuelo y alojamiento juntos", con precio tachado. El hotel que el sitio eligió primero no lo
+llevaba en ninguna de las cuatro rutas, y los que sí lo llevaban no los comparé.
+
+## Qué ve quien busca sólo el vuelo
+
+Recorrí la compra del vuelo solo en las cuatro rutas, en cuatro pasos: resultados, tarifa, asistencia y pago. En
+cada pantalla busqué si ofrecía un paquete o un hotel para ese viaje, con su precio.
+
+<Figure
+  src="/projects/despegar-paquetes/g2_camino_del_vuelo.png"
+  alt="Grilla de cuatro filas, una por ruta, y cuatro columnas: Resultados, Tarifa, Asistencia y Pago. Catorce casilleros grises dicen sin paquete con precio. Dos casilleros naranjas: en Punta Cana, resultados, aviso pago Aprovechá nuestros paquetes, sin precio; en Bariloche, tarifa, el carrito: Aprovechá para agregar tu alojamiento, sin precio."
+  width={1495}
+  height={886}
+  caption="Campo propio en despegar.com.ar, 7 de diciembre de 2026, sin iniciar sesión. Qué aparece en cada paso es mi codificación de las capturas y del texto de cada pantalla."
+/>
+
+En ninguno de los dieciséis pasos apareció el paquete de ese vuelo con su precio o su ahorro. Hubo dos cosas
+cerca. Entre los vuelos a Punta Cana, un aviso con el logo de República Dominicana: "Dominicana te Sonríe.
+Aprovechá nuestros paquetes para hacer el viaje que soñas!", sin precio ni relación con el vuelo elegido. Y en
+Bariloche, donde el paso de tarifa lleva al carrito, un "Aprovechá para agregar tu alojamiento al viaje" con tres
+accesos a búsquedas de hoteles, sin precio.
+
+El camino del vuelo no está vacío de ofertas: en la misma prueba pasó por Club Despegar (en Bariloche, una ventana
+entera: "Sin Club $819.194, con Club $779.194"), por la asistencia al viajero y, en el pago, por un cupón de "hasta
+30% de descuento en productos seleccionados". El hotel, que es lo que convierte el vuelo en paquete, no estaba.
+
+## SOFIA, ante la misma pregunta
+
+Le escribí a SOFIA, la asistente de inteligencia artificial de Despegar, en la web: "Quiero viajar de Buenos Aires a
+Río de Janeiro del 3 al 10 de febrero de 2027, somos 2 adultos. ¿Me conviene comprar el paquete o el vuelo y el
+hotel por separado?". Contestó en menos de un minuto:
+
+> Te ayudo a comparar la opción de paquete con la compra por separado. Como el carrito está vacío, armaremos el
+> paquete paso a paso, buscando un producto por vez; así podremos evaluar los precios combinados. ¿Querés que
+> busquemos primero los vuelos?
+
+Debajo mostró una tarjeta con "Elegí tus vuelos" y "Agregá un alojamiento". No dio precios.
+
+## Cómo lo cuentan Expedia y Booking
+
+Expedia, con quien Despegar tiene un acuerdo de hoteles por diez años desde 2024, promete lo mismo que Despegar: en
+su [página de paquetes](https://web.archive.org/web/20261031113229/https://www.expedia.com/Vacation-Packages) dice que
+sus socios "ahorran hasta 30%". La diferencia está en lo que declara. En su
+[página de ofertas](https://web.archive.org/web/20251121062034/https://www.expedia.com/unreal-deals), el ahorro de
+vuelo más hotel "se basa en la comparación con los precios en Expedia.com de los mismos componentes reservados por
+separado", y "varía según origen y destino, duración, fechas, habitación y cantidad de huéspedes". Es la misma
+comparación que hice en Despegar.
+
+En su [página de Bundle & Save](https://web.archive.org/web/20260606143355/https://www.expedia.com/product/bundle-and-save/)
+dice que sus socios pueden comprar una parte del viaje ahora, agregar otra después y conseguir igual el descuento por
+combinar. Y en su llamada de resultados del 4 de noviembre de 2026 contó que la proporción de compras que suman otro
+producto, lo que llama "attach rate", tuvo su mejor tercer trimestre. Son cosas que Expedia dice de sí misma; no
+medí su sitio.
+
+Booking no publica cuánto ahorra un paquete. Lo que sí informa: las transacciones en las que alguien compra más de
+un producto para el mismo viaje, que llama "Connected Trip", fueron un porcentaje de dos dígitos bajo ("low double digit") del total de Booking.com
+en el tercer trimestre de 2026 y crecieron casi 20% en un año.
+
+## Qué gana cada equipo
+
+| Equipo                    | Qué le importa                            | Qué le da la propuesta                                                                            | Su miedo                                             |
+| ------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Dirección                 | El margen y lo no aéreo                   | Más ventas de un producto que, según Despegar, deja más margen que el pasaje                      | Que la compra del vuelo convierta menos              |
+| Comercial y venta cruzada | Que más vuelos terminen en paquete        | El dato de cuántos compradores de vuelo compran el hotel después, y un lugar nuevo para ofrecerlo | Regalar margen en hoteles que se iban a vender igual |
+| Producto del vuelo        | Que la compra sea corta y termine en pago | Un módulo que sólo aparece cuando conviene                                                        | Un paso más en el camino                             |
+
+## Qué haría en el lugar de Despegar
+
+**El objetivo.** Que más búsquedas de vuelo terminen en paquete cuando el paquete conviene, sin bajar la
+conversión del vuelo (la parte de las búsquedas que termina en compra) y sin regalar margen en compras que iban a
+pasar igual.
+
+**Hacia dónde puede ir, y por qué puede.** Según Despegar, el paquete deja más margen que el pasaje, y la puerta que
+hoy no lo ofrece es la del vuelo. Despegar ya tiene las piezas: arma el paquete con el vuelo y el hotel a la vista, tiene el precio de cada parte
+suelta en el mismo sitio, y el camino del vuelo ya tiene pasos donde ofrece otras cosas.
+
+**El pedido.** Probar, en el paso de tarifa del vuelo, un "Sumá este hotel" con el precio del paquete y la
+diferencia contra comprar separado, calculada en el momento y mostrada sólo cuando el paquete sale más barato.
+
+**En orden, y por qué.**
+
+1. **Medir antes de tocar nada.** De cada 100 compras de vuelo de ida y vuelta, cuántas compran después un hotel en
+   Despegar para el mismo destino y fechas, dentro de los 30 días, por grupo: nacionales, regionales y Caribe; con y
+   sin un hotel buscado antes. Va primero porque es barato, porque el dato lo tiene Despegar y yo no, y porque dice
+   si hay plata: si es bajo en todos los grupos, se corta acá. Qué cuenta como "suficiente" se fija antes de mirar.
+2. **El experimento.** El módulo en una parte de las búsquedas de vuelo que llegan a la tarifa, elegida al azar. El
+   resto sigue como hoy.
+3. **Si funciona, el pago y SOFIA.** Llevar la misma cuenta al pago del vuelo y a SOFIA, que hoy, ante la pregunta,
+   propone armar el viaje paso a paso.
+
+**Cómo lo mediría.**
+
+- **El número que decide:** ingreso neto a 30 días por cada búsqueda de vuelo que llega a la tarifa (vuelo más hotel,
+  después de cancelaciones), con el módulo contra sin él. Por búsqueda, que es lo que se sortea: si el módulo
+  espantara a los que compran barato, el ingreso por compra subiría por quién queda comprando y el total podría
+  bajar.
+- **La señal que llega antes:** qué parte de esas búsquedas termina en paquete. Dice si el módulo se ve, antes de que
+  se acumulen los 30 días.
+- **Lo que no puede empeorar:** la conversión del vuelo, con el corte fijado con el dato base antes de empezar; las
+  cancelaciones y los arrepentimientos del paquete.
+- **Por grupo:** nacionales, regionales y Caribe. En mi prueba, el paquete de cabotaje salió más caro y los
+  internacionales más baratos; mezclarlos diluiría el resultado.
+
+**Qué no construiría.** Un paso obligatorio de hotel dentro de la compra del vuelo. El módulo cuando el paquete no
+conviene. Y un "ahorro" que no salga de la cuenta en el momento contra las mismas partes sueltas.
+
+**El corte y el trade-off.** Antes de empezar, con el dato base, se fijan el menor aumento del ingreso neto que paga
+el cambio, la caída de conversión del vuelo que se tolera y la duración necesaria para detectarlos. Si el ingreso
+neto por búsqueda no sube contra el grupo sin módulo al menos eso, o la conversión del vuelo cae más que el corte, se saca el módulo y se prueba
+ofrecer el hotel después de pagar el vuelo. Un resultado que parecería éxito y no lo es: más paquetes vendidos a
+gente que igual iba a comprar el hotel, con el descuento del paquete, que deja el ingreso neto igual o menor. Lo que
+se arriesga es la conversión del vuelo en la parte de las búsquedas que ve el módulo, mientras dure la prueba; es el
+miedo de Dirección y por eso tiene su corte. Cuánto cuesta construirlo y en cuánto tiempo, no lo sé desde afuera y no
+lo estimo.
+
+## Lo que este trabajo no puede sostener
+
+- **Cuánta plata hay.** No sé el margen del paquete ni del vuelo suelto, ni cuántos compradores de vuelo compran el
+  hotel después. Es el primer dato que pediría.
+- **Que pase siempre.** Es un día, media hora, cuatro rutas, la web de escritorio y sin sesión. Los precios cambian
+  por minuto: el vuelo y el hotel sueltos los tomé entre dos y seis minutos después del paquete.
+- **Que pase con cualquier hotel.** Comparé el que el sitio pone primero en cada ruta. Los que llevaban rótulo de
+  ahorro en la lista no los comparé.
+- **Qué pasa en la app, con sesión o después de pagar.** No miré la app, no inicié sesión y no pagué: no vi si
+  Despegar ofrece el hotel por mail o en "Mis viajes".
+- **Que el rótulo esté mal calculado.** Sé lo que dice y lo que medí; no sé contra qué precio lo calcula Despegar.
+- **Qué hace Expedia en su sitio.** Cuento lo que Expedia dice de sí misma; no lo medí.
+
+## Qué me haría cambiar de opinión
+
+Los datos de este análisis llegan al 7 de diciembre de 2026. La tesis quedaría refutada si una corrida en la app o
+con sesión mostrara que la búsqueda del vuelo ofrece el paquete de ese vuelo con su precio, o si otra corrida web, otro
+día, mostrara que el paquete no sale más barato en al menos dos de cuatro rutas. Y si la medición del primer paso
+mostrara que casi nadie que compra un vuelo compra después el hotel en Despegar, habría que reescribir la
+recomendación: el hueco existiría, pero sin plata adentro.
+
+<small>Análisis independiente, no afiliado a las empresas mencionadas.</small>
