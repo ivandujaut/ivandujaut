@@ -1,0 +1,19 @@
+Paso 1 · La imagen (Google AI Studio, sin imagen adjunta)
+
+Hand-drawn ink sketch illustration on pure white paper, in the style of a loose travel sketchbook. Fine black fountain-pen lines, slightly wobbly and doubled, with visible hand jitter and small overshoots at the corners. Sparse, flat watercolor washes applied only to some surfaces, in a muted palette: warm grey, raw umber, pale ochre and dusty olive green; most of the drawing is left white, uncolored line work. A single wavy hand-drawn ground line runs across the bottom and curls into a small spiral at each end.
+
+Composition, left to right, as one continuous scene inside an airport, standing on that ground line: on the far left, a low terminal entrance with a revolving door. From it, two paths lead to the same boarding gate on the far right, a gate desk with a large window behind it and the tail and wing of a plain passenger jet visible through the glass, drawn in plain line with no livery.
+The lower path is a long, gently winding walkway on the ground that passes three small market stalls with striped awnings, one after the other, each with a little counter: the first stall displays a few hard-shell suitcases and a cabin trolley bag; the second displays a small first-aid case, a folded umbrella and a travel pillow; the third displays a neat stack of blank membership cards and a small wrapped gift box with a ribbon. The three stalls carry the watercolor washes in ochre, umber and olive, and are the most detailed part of the drawing.
+The upper path is a short, straight moving walkway, raised slightly above the stalls on thin legs, running directly from the entrance to the same gate. It is drawn in clean, sparse line work with no color, smooth and quick, and it passes right over the three stalls without touching them.
+Both paths arrive at exactly the same gate. Generous empty white space above.
+
+Large, simple shapes that still read at card size. No people, no cars, no text, no letters, no numbers, no prices, no logos, no brand colors, no flags, no signage, no UI, no phones, no screens, no chat bubbles, no robots. No gradients, no shadows, no digital texture, no vector look. Keep the bottom-right corner empty white paper. Aspect ratio 16:9, wide horizontal.
+
+
+Paso 2 · Reencuadre (con la imagen del paso 1 adjunta)
+
+Edit the attached image. Keep exactly the same drawing: the same terminal entrance, the same two paths, the same three stalls, the same gate, in the same order, with the same loose black ink lines, the same sparse watercolor washes in warm grey, raw umber, pale ochre and dusty olive green, and the same plain white paper. Do not redraw, restyle, recolor or add anything.
+
+Change only the framing to a 16:9 wide horizontal format. Scale the whole scene uniformly, without distorting it, so it spans about 88% of the image width, centered, with an equal margin of empty white paper on the left and right. Keep the wavy ground line and the small spirals at both of its ends fully inside the frame, with clear white space beyond each spiral. Place the ground line at about 85% of the image height, so the scene sits in the lower part and the space above stays plain white paper. Extend the white paper as needed to fill the new format.
+
+Keep the bottom-right corner empty white paper. No text, no letters, no numbers, no logos, no signage, no people, no frame, no border, no shadows, no watermark. Aspect ratio 16:9.

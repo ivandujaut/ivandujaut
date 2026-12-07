@@ -1,0 +1,193 @@
+---
+title: "Is travel insurance required for Brazil? And why SOFIA, in my test, did not offer it"
+tagline: "The same flight to Rio, at the same price: on Despegar's classic path I saw three offers before paying; through SOFIA, none."
+description: "I went through the purchase of the same flight to Rio twice in the Despegar app, up to the payment screen, once with SOFIA, its AI assistant, and once without it. What offers I saw on each path, whether travel insurance is required for Brazil, and what I would measure in Despegar's place."
+year: 2026
+date: "2026-12-06"
+status: "concept"
+kind: "case-study"
+subject: "external"
+topic: "viajes"
+featured: false
+cover:
+  src: ./cover.jpg
+  alt: "Ink and watercolor illustration on white paper, not a photograph: the inside of an airport. On the left, a revolving entrance door; on the right, a boarding gate desk in front of a large window with a plain white plane. Two paths go from one to the other. Below, a long winding path passes three market stalls with awnings, painted in ochre, umber and olive: one with suitcases, one with a first-aid case, an umbrella and a travel pillow, and one with cards and a gift box. Above, a straight moving walkway with no color goes directly from the entrance to the gate, over the stalls, without touching them. At the bottom, a ground line that ends in spirals."
+entities:
+  - "Despegar"
+  - "Prosus"
+  - "Universal Assistance"
+stack: ["Product walkthrough", "SEC filings", "Python", "matplotlib"]
+sources:
+  - name: "Despegar, 2024 annual report on Form 20-F (SEC)"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm"
+  - name: "Despegar, fourth quarter 2024 results (Form 6-K)"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm"
+metrics:
+  - label: "Offers before paying, classic path"
+    value: "3"
+  - label: "Offers before paying, through SOFIA"
+    value: "0"
+  - label: "Bookings value via SOFIA (Prosus)"
+    value: "8.3%"
+  - label: "Gold insurance vs. flight total (web)"
+    value: "17.1%"
+code:
+  - "scripts/analysis/despegar-cross-selling.py"
+  - "scripts/charts/despegar-cross-selling.py"
+question: "On the classic path, Despegar offers travel insurance before payment; in my test, SOFIA recommended it only when I asked. At what point in a conversation does an offer stop helping and start annoying, and who should decide that?"
+seoTitle: "Is travel insurance required to visit Brazil from Argentina?"
+seoDescription: "Not on the entry list: Brazil asks Argentines for an ID card or passport. Argentina's Foreign Ministry advises it anyway. Does Despegar offer it?"
+translationKey: "despegar-cross-selling"
+draft: false
+---
+
+{/* Short version (template: .claude/docs/narrativa-version-corta.md). Numbers: data/despegar-cross-selling/facts.md. */}
+
+On December 6, 2026, at half past nine at night, I asked SOFIA, the AI assistant in the Despegar app, for a
+flight from Buenos Aires to Rio de Janeiro in February, for two people. Before buying, I asked it: "Should I get
+travel insurance?". It took three minutes and said yes. I tapped "buy" and reached the payment screen without
+the insurance ever showing up.
+
+Half an hour later I searched for the same flight with SOFIA turned off. Before paying, the app stopped me three
+times: to join Club Despegar, to choose a fare with baggage and to offer me the insurance, with "no insurance"
+marked as "not recommended". The total, both times: ARS 1,435,518 (Argentine pesos).
+
+(So is it required for Brazil? To enter, it is not on the list of requirements; Argentina's Foreign Ministry
+recommends it anyway. The sources are [further down](#is-travel-insurance-required-for-brazil).)
+
+**In short:** in my test, purchases through SOFIA reach payment without seeing what the classic path sells on
+top of the ticket, and the app sends people who search with flexible dates to SOFIA. I propose that SOFIA
+offer the insurance and the baggage in the conversation, after the person picks the flight, and measuring
+whether what each purchase brings in goes up without fewer people buying.
+
+Why does it matter? [According to Prosus](https://web.archive.org/web/20261125234822/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-media-release.pdf),
+Despegar's owner, SOFIA went from 1.2% to 8.3% of the value booked by consumers in one year, up to September 2026. And what is not a plane ticket brings in more: in my calculation on the
+[2024 results](https://www.sec.gov/Archives/edgar/data/1703141/000110465925040374/tm2513219d1_6k.htm), each
+transaction of packages, hotels and other products brought in about USD 99 of revenue, against about USD 57
+for a plane ticket.
+
+So why did a way to buy that is growing like this reach payment, in my test, without any of the three offers
+of the classic path?
+
+## Is travel insurance required for Brazil?
+
+The
+[Consulate General of Brazil in Buenos Aires](https://web.archive.org/web/20260617164640/https://www.gov.br/mre/pt-br/consulado-buenos-aires/vistos-1/importante/necesito-visa-para-viajar-a-brasil-por-turismo-transito-o-negocios)
+asks all travelers for a valid travel document, and Argentines can use their national ID card (DNI). On its
+page, updated on May 21, 2026, insurance is not among the entry requirements.
+
+[Argentina's Foreign Ministry](https://web.archive.org/web/20261207012347/https://www.cancilleria.gob.ar/es/recomendaciones-turistas-paises-limitrofes-verano-2026),
+in its advice for summer 2026, recommends it: Brazil's public health system only covers urgent care and
+emergencies, and other hospital stays or treatments have to be paid.
+
+So you can enter without it, but if you need a doctor for something that is not an emergency, you pay for
+it.
+
+## The full picture
+
+Despegar sells plane tickets, hotels and packages in Latin America. In 2024, according to its results report
+to the SEC (the US stock market regulator), it made 4.6 million plane ticket transactions, which brought in
+USD 262.5 million (34% of its revenue), and 5.0 million transactions of packages, hotels and other products,
+which brought in USD 494.0 million (64%). Travel insurance is in that second group, and until March 2027
+Despegar sells it with Universal Assistance on an exclusive basis. In its
+[annual report](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm),
+Despegar says it offers insurance before the customer confirms and pays for a flight, a hotel or a package.
+
+## What happened in my test
+
+Through SOFIA, the chat showed me the flights, I opened the details of the cheapest one and tapped "buy". The
+details said the carry-on bag was not included and that I could buy bags at an online price, with no button to
+add them there. From there
+I went straight to the checkout and the payment method: no Club, no fare, no insurance.
+
+On the classic path, the same flight went through three screens before payment. First, a banner that said
+"save 6% with Club"; then a full screen that offered to save ARS 50,053 on the flight, 3.5% of the total. The fare screen offered five
+levels per leg, with the basic one selected. The insurance screen showed Universal Assistance plans, with
+nothing selected.
+
+<Figure
+  src="/projects/despegar-cross-selling/g1_mismo_vuelo.en.png"
+  alt="Two rows of cropped screenshots from the Despegar app on an iPhone, in Spanish, with four columns: Club, Fare with baggage, Travel insurance and Payment. On top, the classic path, with SOFIA off: the Club screen that says save 50,053 pesos on your flight to Rio de Janeiro, the fare screen with the Basic fare at plus 0 pesos selected, the Universal Assistance screen with no insurance and a red band that says not recommended, and payment with a total of 1,435,518 pesos. Below, through SOFIA: three empty boxes with a red cross that say not shown, and the purchase summary with the same total of 1,435,518 pesos."
+  width={1495}
+  height={886}
+  caption="My own screenshots in the iPhone app, December 6, 2026, signed in, cropped. What shows on each path is my coding of those screenshots. One route, one account, one day."
+/>
+
+That same day, on the website and without signing in, the same thing happened with the same flight. On the
+website, insurance for that flight cost ARS 193,722 for the Silver plan and ARS 246,174 for the Gold plan, for
+two people: 13.4% and 17.1% of the website total (ARS 1,443,671). That is its weight in the buyer's ticket;
+how much each add-on brings in for Despegar, the company does not publish.
+
+## The obvious reading would be that SOFIA cannot sell
+
+In my test, it can answer. When I asked whether I could add a carry-on bag, it showed me other flights that,
+according to SOFIA, already included one, 6.9% more expensive than the cheapest of its results, and asked me
+if I also needed to check a bag.
+
+In my test, it did not ask on its own. And the app sends it the searches with flexible dates: the calendar
+calls them "flexible dates with SOFIA", and turning SOFIA off makes the
+dates exact again. With SOFIA off, the search screen shows a bubble that invites you to turn it on.
+
+<Figure
+  src="/projects/despegar-cross-selling/g2_fechas_flexibles.en.png"
+  alt="Two cropped screenshots from the Despegar app on an iPhone, in Spanish. On the left, the bottom of the calendar: round trip for a 10-day trip, the line flexible dates with SOFIA, a New label and the options exact date, plus or minus 1 night selected and plus or minus 3 nights, with an Apply button. On the right, the search screen with the exact dates Wednesday February 3 and Friday February 12, any cheaper date turned off, 2 people in Economy, the search with SOFIA switch turned off and a bubble that says SOFIA helps you, turn on this option and find the best options for your trip with our assistant."
+  width={1495}
+  height={886}
+  caption="My own screenshots in the iPhone app, December 6, 2026, signed in, cropped."
+/>
+
+<Thesis>
+
+The same flight, at the same price, bought through SOFIA reaches payment without the three offers that the
+classic path shows: Club, the fare with baggage and travel insurance. SOFIA can recommend the insurance and
+look for flights with baggage if you ask, but the purchase does not make it ask, and the app sends every
+search with flexible dates to SOFIA. Every purchase that moves to SOFIA stops seeing those offers, and there
+is no published data that says whether that was decided.
+
+</Thesis>
+
+It may be a decision: a conversation without extra screens may convert better. That is why what I propose
+starts with measuring.
+
+## What I would do in Despegar's place
+
+What I would ask for: test SOFIA offering the insurance and the baggage in the conversation, after the person
+picks the flight and before "Comprar", one offer at a time and with the price for the chosen flight. Club stays
+out of the first test, because it is a subscription, run by another team, with another risk.
+
+1. **Measure before changing anything.** How many insurance policies and how many bags are sold for every 100
+   flight purchases, by path (SOFIA or classic) and by channel (iOS, Android, web), with the same destination
+   and the same purchase week. It goes first because Despegar has this data and I do not: if the gap does not
+   show up in its data, it stops here.
+2. **Test the question.** In part of the conversations that get to a flight choice, SOFIA asks about baggage
+   (when the fare does not include it) and about insurance (on international flights). The rest stays as it is
+   today.
+3. **If it works, take it to every conversation**, including those with flexible dates, which in the app all go
+   to SOFIA.
+
+I would decide with one number: net revenue at 30 days for each SOFIA conversation that gets to a flight
+choice (flight plus extras, minus cancelled insurance), with the question against without it. I count it per
+conversation because, if the question scared away people who spend little, revenue per purchase could go up
+while the total goes down. What cannot get worse: how many people end up buying the flight through SOFIA,
+insurance cancellations and calls to customer service, which are the sales team's fear.
+
+I would not build a required offers step inside SOFIA, because it would copy the classic path and take away
+what makes SOFIA short. I would not preselect the insurance. And if revenue per conversation does not go up
+against the group without the question, or flight purchases drop more than the cutoff set from the baseline,
+I would leave SOFIA as it is and offer the insurance after payment, by email or in "Mis viajes" (my trips).
+
+The exclusive deal with Universal Assistance ends in March 2027, and sales by path would be a useful number
+if the deal is renegotiated.
+
+## To sum up
+
+That night, SOFIA already knew the insurance was a good idea for me: it told me when I asked. What was missing
+was SOFIA saying it on its own, before "buy", the way the classic path does with its screen. It is a question
+built on pieces Despegar already has, and it is measured in what each conversation brings in.
+
+The limits: it is one route, one account, an iPhone and the website, with data up to December 6, 2026. If
+another test showed SOFIA offering at least two of the three offers on its own before payment, or if Despegar
+published that SOFIA sells as many extras as the classic path, this thesis would fall. The details and every
+number with its source are in [the full analysis](/en/projects/despegar-cross-selling-analisis).
+
+<small>Independent analysis, not affiliated with the companies mentioned.</small>
