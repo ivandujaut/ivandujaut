@@ -25,7 +25,7 @@ import { ShareLinkButton } from "@/components/common/share-link-button";
 import { CaseStudyClose } from "@/components/content/case-study-close";
 import { CaseStudyNext, type NextProject } from "@/components/content/case-study-next";
 import { AnalysisCta, ParentNote } from "@/components/content/analysis-layer";
-import { CaseAuthor, CaseByline } from "@/components/content/case-author";
+import { CaseByline } from "@/components/content/case-author";
 import { StackList } from "@/components/content/stack-list";
 import { CaseSourceCode } from "@/components/content/case-source-code";
 import { ReadingProgress } from "@/components/content/reading-progress";
@@ -378,15 +378,16 @@ export default async function ProjectPage({ params }: Props) {
 
             1. Tarjeta del análisis completo, si lo hay: pegada al cuerpo
                porque es la prueba de dos capas y se mide en ese lugar.
-            2. "Tu turno": la pregunta del caso con los botones para
-               contestarla al lado (ver case-study-close.tsx).
-            3. Quién escribe (ver case-author.tsx).
-            4. Seguir leyendo: las tarjetas de otros casos y "Ver todos". Ya no
+            2. "Tu turno": la pregunta del caso y un solo botón para
+               contestarla (ver case-study-close.tsx). Hasta el 08/12/2026
+               eran cuatro botones, más una tarjeta "Quién escribe" con otros
+               dos; quién escribe queda en la firma bajo el subtítulo.
+            3. Seguir leyendo: las tarjetas de otros casos y "Ver todos". Ya no
                van pegadas al cuerpo (94 contra 45 en `acceso-parte-d` las había
                subido): ahora quedan después de dos bloques cortos que piden
                una acción, y se mide si eso les quita los pocos clics que
                tenían (`data/metricas/2026-11-23-medicion-bloque-autor.md`).
-            5. Cómo está hecho: stack y código, al fondo. */}
+            4. Cómo está hecho: stack y código, al fondo. */}
         {analysis && (
           <AnalysisCta
             locale={typedLocale}
@@ -401,13 +402,10 @@ export default async function ProjectPage({ params }: Props) {
 
         <CaseStudyClose
           locale={typedLocale}
-          shareUrl={`${SITE_URL}${projectPath}`}
-          shareTitle={project.title}
+          hasAnalysis={Boolean(analysis)}
           question={project.question}
           own={project.subject === "own"}
         />
-
-        <CaseAuthor locale={typedLocale} slug={project.slug} />
 
         <CaseStudyNext locale={typedLocale} projects={nextProjects} />
 

@@ -155,9 +155,7 @@
       "bodyOwn": "I built this from what I saw up close, so from somewhere else you can see things I cannot. If you would do it differently, or something here does not add up, tell me why.",
       "ctas": {
         "linkedin": "Reply on LinkedIn",
-        "email": "Reply by email",
-        "call": "Book a call",
-        "feed": "Get the feed"
+        "email": "Reply by email"
       },
       "moreLabel": "More cases",
       "allProjects": "See all case studies",
@@ -165,15 +163,7 @@
       "otherCase": "Another case"
     },
     "author": {
-      "byline": "By <link>Iván Dujaut</link>, AI Product Manager",
-      "label": "Who wrote this",
-      "name": "Iván Dujaut",
-      "role": "AI Product Manager · Biomedical Engineer (ITBA) · Techstars W24",
-      "body": "I analyze the business and build the product. I write these cases to show how I approach a decision: the question, the numbers and what I would do.",
-      "ctas": {
-        "about": "More about me",
-        "cv": "See my CV"
-      }
+      "byline": "By <link>Iván Dujaut</link>, AI Product Manager"
     },
     "trend": {
       "good": "improving",
