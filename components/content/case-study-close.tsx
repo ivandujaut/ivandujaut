@@ -26,13 +26,13 @@ const SECUNDARIO =
 /**
  * La pregunta del caso trae, por regla, una oración que plantea la tensión y
  * después la pregunta abierta ("Parcialito deja que la IA corrija... ¿Hasta
- * dónde...?"). Como título entero son cuatro renglones; se muestran separadas:
- * el contexto en gris y la pregunta como título. Si no hay oración previa, va
- * todo como título.
+ * dónde...?"). Acá va sólo la pregunta: la tensión ya la contó el caso, y
+ * hasta el 08/12/2026 se mostraba en gris arriba del título. Si no hay
+ * oración previa, va el texto entero.
  */
-function partirPregunta(texto: string): { contexto?: string; pregunta: string } {
-  const m = texto.match(/^([\s\S]*[.!])\s+([^.!]+\?)$/);
-  return m ? { contexto: m[1], pregunta: m[2] } : { pregunta: texto };
+function soloPregunta(texto: string): string {
+  const m = texto.match(/^[\s\S]*[.!]\s+([^.!]+\?)$/);
+  return m ? m[1] : texto;
 }
 
 /**
@@ -86,7 +86,7 @@ export async function CaseStudyClose({
   question,
 }: CaseStudyCloseProps) {
   const t = await getTranslations({ locale, namespace: "projects.close" });
-  const { contexto, pregunta } = partirPregunta(question ?? t("title"));
+  const pregunta = soloPregunta(question ?? t("title"));
   const className = hasAnalysis ? SECUNDARIO : PRINCIPAL;
 
   const boton =
@@ -119,9 +119,6 @@ export async function CaseStudyClose({
   return (
     <section className="mt-16 border-t border-border pt-10">
       <Eyebrow>{t("eyebrow")}</Eyebrow>
-      {contexto && (
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{contexto}</p>
-      )}
       <h2 className="mt-2 text-xl font-semibold tracking-tight">{pregunta}</h2>
       {/* El botón lleva su texto también en celular, contra la regla de dejar
           sólo el ícono: es el único del bloque, y un ícono de LinkedIn suelto
