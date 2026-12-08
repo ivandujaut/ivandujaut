@@ -1,0 +1,24 @@
+Portada del caso despegar-avisame-si-baja: el aviso que pedí llega al mismo buzón que las promociones y queda
+tapado. Misma serie que despegar-paquetes (tinta suelta y aguadas de acuarela sobre papel blanco). Sin marcas:
+ni Despegar, ni Apple, ni aerolíneas.
+
+Dos pasos en Google AI Studio: la imagen y después el reencuadre sobre esa misma imagen.
+
+
+Paso 1 · La imagen (sin imagen adjunta)
+
+Hand-drawn ink sketch illustration on pure white paper, in the style of a loose travel sketchbook. Fine black fountain-pen lines, slightly wobbly and doubled, with visible hand jitter and small overshoots at the corners. Sparse, flat watercolor washes applied only to some surfaces, in a muted palette: warm grey, raw umber, pale ochre and dusty olive green; most of the drawing is left white, uncolored line work. A single wavy hand-drawn ground line runs across the bottom and curls into a small spiral at each end.
+
+Composition, left to right, as one continuous scene standing on that ground line: on the far left, a low airport fence with a small control tower behind it; beyond the fence, a plain passenger jet parked on the ground in side profile, drawn in plain line with no livery, waiting. On the right half, in front of a small house porch, stands one old-fashioned mailbox on a wooden post, with its little flag down. The mailbox door hangs open and it is overflowing: a messy pile of identical folded leaflets and brochures spills out of it and down onto the ground around the post, all drawn in plain line with no color. Half buried in that pile, near the bottom, lies one small envelope tied with a thin string, with a tiny brass bell hanging from the string. The envelope and the bell are the only parts of the drawing with watercolor washes, in ochre and raw umber, and the most detailed part of the drawing. Nothing points to the envelope: no arrow, no highlight, no glow.
+Generous empty white space above.
+
+Large, simple shapes that still read at card size. No people, no cars, no text, no letters, no numbers, no prices, no price tags, no percent signs, no logos, no brand colors, no flags, no signage, no UI, no phones, no screens, no chat bubbles, no notification badges, no robots. No gradients, no shadows, no digital texture, no vector look. Keep the bottom-right corner empty white paper. Aspect ratio 16:9, wide horizontal.
+
+
+Paso 2 · Reencuadre (con la imagen del paso 1 adjunta)
+
+Edit the attached image. Keep exactly the same drawing: the same fence and control tower, the same parked jet, the same porch, the same mailbox on its post with the open door, the same pile of uncolored leaflets, and the same small envelope with the tiny bell half buried in the pile, in the same order, with the same loose black ink lines, the same sparse watercolor washes in warm grey, raw umber, pale ochre and dusty olive green, and the same plain white paper. Do not redraw, restyle, recolor or add anything.
+
+Change only the framing to a 16:9 wide horizontal format. Scale the whole scene uniformly, without distorting it, so it spans about 88% of the image width, centered, with an equal margin of empty white paper on the left and right. Keep the wavy ground line and the small spirals at both of its ends fully inside the frame, with clear white space beyond each spiral. Place the ground line at about 85% of the image height, so the scene sits in the lower part and the space above stays plain white paper. Extend the white paper as needed to fill the new format.
+
+Keep the bottom-right corner empty white paper. No text, no letters, no numbers, no logos, no signage, no people, no frame, no border, no shadows, no watermark. Aspect ratio 16:9.
