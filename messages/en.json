@@ -76,7 +76,10 @@
       "copyCode": "Copy code",
       "codeCopied": "Copied",
       "expandImage": "Expand image",
-      "closeImage": "Close expanded image"
+      "closeImage": "Close expanded image",
+      "scene": "Scene",
+      "of": "of",
+      "principle": "Principle"
     },
     "breadcrumbs": {
       "label": "Breadcrumb"
