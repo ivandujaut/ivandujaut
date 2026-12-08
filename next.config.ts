@@ -191,6 +191,17 @@ const nextConfig: NextConfig = {
       // `utm_medium=profile` distingue esta señal permanente de la serie
       // (`utm_campaign=serie`), que es temporal: sin eso, el tráfico del perfil
       // se sumaría a los posts y les inflaría el crédito.
+      // despegar-home-app se fundió con despegar-avisame-si-baja el 2026-12-08: las
+      // dos versiones cortas contaban la misma prueba de la alerta de precio. El
+      // análisis completo sigue en despegar-home-app-analisis, ahora colgado de
+      // avisame. Va como permanente, a diferencia de los links cortos de arriba:
+      // el destino no cambia y es la señal que Google necesita para pasar la
+      // página vieja a la nueva.
+      ...["", "/es", "/en"].map((prefijo) => ({
+        source: `${prefijo}/projects/despegar-home-app`,
+        destination: `${prefijo === "/en" ? "/en" : ""}/projects/despegar-avisame-si-baja`,
+        permanent: true,
+      })),
       {
         source: "/li",
         destination: "/projects?utm_source=linkedin&utm_medium=profile",
