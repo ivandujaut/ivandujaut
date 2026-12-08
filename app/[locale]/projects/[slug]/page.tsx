@@ -404,7 +404,6 @@ export default async function ProjectPage({ params }: Props) {
           locale={typedLocale}
           hasAnalysis={Boolean(analysis)}
           question={project.question}
-          own={project.subject === "own"}
         />
 
         <CaseStudyNext locale={typedLocale} projects={nextProjects} />

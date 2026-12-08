@@ -14,12 +14,6 @@ interface CaseStudyCloseProps {
   hasAnalysis?: boolean;
   /** La pregunta propia del caso (`question` en el frontmatter). */
   question?: string;
-  /**
-   * Si el caso es un producto propio (`subject: "own"`). El texto de abajo de la
-   * pregunta dice "lo armo desde afuera de la industria", que en Parcialito o el
-   * bot es falso: ahí el autor es el que estuvo adentro.
-   */
-  own?: boolean;
 }
 
 const PRINCIPAL =
@@ -78,7 +72,9 @@ const VIA = { es: "linkedin", en: "email" } as const;
  * todas las páginas (`components/layout/footer.tsx`); compartir, en la cabecera
  * del caso; quién escribe, en la firma bajo el subtítulo (`CaseByline`), que
  * lleva a /about y de ahí al CV. La call no queda en ningún lado de la página:
- * nadie la usó. Benchmark y datos en
+ * nadie la usó. También se fue la línea de abajo de la pregunta ("lo armo
+ * desde afuera de la industria..."): la pregunta y el botón ya dicen qué se
+ * pide. Benchmark y datos en
  * `data/metricas/2026-12-08-cierre-de-casos-ctas.md`.
  *
  * Se mide con `contact_click` (`surface: "case-close"`), el mismo nombre de
@@ -88,7 +84,6 @@ export async function CaseStudyClose({
   locale,
   hasAnalysis = false,
   question,
-  own = false,
 }: CaseStudyCloseProps) {
   const t = await getTranslations({ locale, namespace: "projects.close" });
   const { contexto, pregunta } = partirPregunta(question ?? t("title"));
@@ -128,9 +123,6 @@ export async function CaseStudyClose({
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">{contexto}</p>
       )}
       <h2 className="mt-2 text-xl font-semibold tracking-tight">{pregunta}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        {t(own ? "bodyOwn" : "body")}
-      </p>
       {/* El botón lleva su texto también en celular, contra la regla de dejar
           sólo el ícono: es el único del bloque, y un ícono de LinkedIn suelto
           no dice "contestame". */}
