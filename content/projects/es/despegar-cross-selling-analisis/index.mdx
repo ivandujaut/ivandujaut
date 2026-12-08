@@ -69,6 +69,7 @@ a SOFIA deja de ver esas ofertas, y no hay un dato publicado que diga si eso se 
 | 5,0 millones de transacciones de paquetes, hoteles y otros, y USD 494,0 millones (64%), 2024                                                           | dato publicado                     | idem                                                                                                             |
 | USD 57 contra USD 99 de ingreso por transacción, razón de 1,7                                                                                          | cálculo propio                     | sobre el 6-K; `scripts/analysis/despegar-cross-selling.py`                                                       |
 | Exclusividad con Universal Assistance de marzo de 2024 a marzo de 2027                                                                                 | dato publicado                     | informe anual 20-F de 2024                                                                                       |
+| Las búsquedas de "asistencia al viajero" pican en la primera semana de enero                                                                           | dato publicado                     | Google Trends, Argentina, últimos 5 años, consultado el 6 de diciembre de 2026                                   |
 | La asistencia es parte del segmento no aéreo                                                                                                           | dato publicado                     | 20-F de 2024                                                                                                     |
 | El EBITDA ajustado (la ganancia operativa antes de intereses, impuestos y amortizaciones) bajó por inversión en traer clientes para vender lo no aéreo | lo que dice Prosus                 | presentación de resultados de Prosus, noviembre de 2026                                                          |
 | La asistencia se ofrece antes de confirmar y pagar                                                                                                     | lo que dice Despegar de su proceso | 20-F de 2024                                                                                                     |
@@ -228,15 +229,39 @@ las ofertas puede ser una decisión para eso.
 ## Qué haría en el lugar de Despegar
 
 **El objetivo.** Que la compra por SOFIA no venda menos extras que la compra clásica del mismo vuelo, sin que
-baje la conversión del vuelo en SOFIA (la parte de las conversaciones que termina en compra).
+baje la conversión del vuelo en SOFIA (la parte de las conversaciones que termina en compra). Es una
+optimización: SOFIA y sus compradores ya existen, y lo que se mejora es lo que deja cada conversación. Por eso se
+prueba contra un grupo de control.
 
 **Hacia dónde puede ir, y por qué puede.** La plata está en lo que no es pasaje, y SOFIA es la puerta que crece.
 Despegar ya tiene las dos piezas: el camino clásico tiene las ofertas armadas, con precio para cada vuelo, y SOFIA
-ya sabe recomendar la asistencia y buscar vuelos con equipaje cuando se le pregunta.
+ya sabe recomendar la asistencia y buscar vuelos con equipaje cuando se le pregunta. Frente por frente:
 
-**El pedido.** Probar que SOFIA ofrezca la asistencia y el equipaje en la conversación, después de que la persona
-elige el vuelo y antes de "Comprar", de a una oferta y con el precio del vuelo elegido. Club queda afuera de la
-primera prueba: es una suscripción, de otro equipo y con otro riesgo.
+- **Técnico:** las dos piezas existen; falta conectarlas en el momento de la compra.
+- **Diseño:** en mi prueba no apareció ninguna tarjeta de oferta dentro de la conversación, así que habría que
+  sumar una, con el precio del vuelo elegido.
+- **Regulatorio:** la asistencia ya se vende hoy por el camino clásico; lo nuevo sería ofrecerla también dentro
+  de la conversación.
+- **Financiero:** cuánto cuesta construirlo y cuánto deja cada oferta no lo sé desde afuera. Es lo primero que
+  pediría.
+
+**El pedido, entre tres caminos.**
+
+- **La pregunta dentro de la conversación.** SOFIA ofrece la asistencia y el equipaje después de que la persona
+  elige el vuelo y antes de "Comprar", de a una oferta y con el precio del vuelo elegido. Usa lo que SOFIA ya
+  sabe hacer; a cambio, suma una o dos preguntas a una conversación que hoy es corta.
+- **Un paso de ofertas obligatorio dentro de SOFIA.** Vendería como el camino clásico, pero lo repetiría y le
+  sacaría a SOFIA lo que la hace corta. Es el que más arriesga la conversión.
+- **Ofrecer después de pagar,** por mail o en "Mis viajes". No toca la conversión, pero llega tarde: la propia
+  pantalla de asistencia del camino clásico dice que comprarla en ese momento es más barato que agregarla después.
+
+Elijo el primero. El tercero queda como salida si la prueba no pasa el corte. Club queda afuera de la primera
+prueba: es una suscripción, de otro equipo y con otro riesgo.
+
+**Por qué ahora.** La urgencia tiene fecha: la exclusividad con Universal Assistance vence en marzo de 2027, y la
+venta de asistencia por camino sería un dato si el acuerdo se renegocia. Además, en Google Trends las búsquedas de
+"asistencia al viajero" en Argentina pican cada año en la primera semana de enero. El esfuerzo, en cambio, lo
+supongo bajo porque las piezas existen, y es una hipótesis que confirmaría ingeniería.
 
 **En orden, y por qué.**
 
@@ -264,8 +289,8 @@ primera prueba: es una suscripción, de otro equipo y con otro riesgo.
 - **Por segmento:** nacional e internacional; con y sin una tarifa que ya incluya equipaje; iOS, Android y web.
   La asistencia sólo se pregunta en internacionales, así que mezclar los dos diluiría el resultado.
 
-**Qué no construiría.** Un paso de ofertas obligatorio dentro de SOFIA, porque repetiría el camino clásico y le
-sacaría lo que la hace corta. La asistencia marcada por defecto. Y Club en la conversación, en la primera prueba.
+**Qué no construiría.** El paso de ofertas obligatorio del segundo camino. La asistencia marcada por defecto. Y
+Club en la conversación, en la primera prueba.
 
 **El corte.** Antes de empezar, con el dato base, se fijan el menor aumento del ingreso neto que paga el
 cambio, la caída de conversión que se tolera y la duración necesaria para detectarlos. Si el ingreso neto por
@@ -276,9 +301,7 @@ deja el ingreso neto igual.
 
 **Lo que se arriesga.** La conversión de SOFIA en la parte del tráfico que recibe la pregunta, durante lo que
 dure la prueba; esa duración la fija el cálculo de muestra. Es el miedo de Dirección, y por eso tiene su corte. Cuánto
-cuesta construirlo y en cuánto tiempo, no lo sé desde afuera y no lo estimo. El plazo sí tiene una fecha: la
-exclusividad con Universal Assistance vence en marzo de 2027, y la venta de asistencia por camino sería un dato
-si el acuerdo se renegocia.
+cuesta construirlo y en cuánto tiempo, no lo sé desde afuera y no lo estimo.
 
 ## Lo que este trabajo no puede sostener
 
