@@ -151,13 +151,9 @@
     "close": {
       "eyebrow": "Tu turno",
       "title": "¿Qué harías distinto?",
-      "body": "Lo armo desde afuera de la industria, así que quien trabaja adentro ve cosas que yo no. Si lo harías distinto, o algo acá está mal, contame por qué.",
-      "bodyOwn": "Lo construí con lo que vi de cerca, así que desde otro lugar se ven cosas que yo no veo. Si lo harías distinto, o algo acá no cierra, contame por qué.",
       "ctas": {
         "linkedin": "Contestame en LinkedIn",
-        "email": "Contestame por mail",
-        "call": "Agendá una call",
-        "feed": "Seguir por RSS"
+        "email": "Contestame por mail"
       },
       "moreLabel": "Más casos",
       "allProjects": "Ver todos los casos",
@@ -165,15 +161,7 @@
       "otherCase": "Otro caso"
     },
     "author": {
-      "byline": "Por <link>Iván Dujaut</link>, AI Product Manager",
-      "label": "Quién escribe",
-      "name": "Iván Dujaut",
-      "role": "AI Product Manager · Bioingeniero ITBA · Techstars W24",
-      "body": "Analizo el negocio y construyo el producto. Escribo estos casos para mostrar cómo encaro una decisión: la pregunta, los números y qué haría yo.",
-      "ctas": {
-        "about": "Más sobre mí",
-        "cv": "Ver mi CV"
-      }
+      "byline": "Por <link>Iván Dujaut</link>, AI Product Manager"
     },
     "trend": {
       "good": "mejora",
