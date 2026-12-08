@@ -318,6 +318,10 @@
  * queda tabla por delante, que es la señal de que hay más para ver.
  */
 .table-scroll {
+  /* Contiene a los hijos con position: absolute, como el texto sr-only de los
+     links externos ("se abre en pestaña nueva"): sin esto se ubican contra el
+     artículo, escapan del scroll y desbordan la página en mobile. */
+  position: relative;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   background:
