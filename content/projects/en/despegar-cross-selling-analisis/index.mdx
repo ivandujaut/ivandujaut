@@ -70,6 +70,7 @@ is no published data that says whether that was decided.
 | 5.0 million transactions of packages, hotels and other products, and USD 494.0 million (64%), 2024                                                 | published data                       | same                                                                                                |
 | USD 57 against USD 99 of revenue per transaction, a ratio of 1.7                                                                                   | my calculation                       | on the 6-K; `scripts/analysis/despegar-cross-selling.py`                                            |
 | Exclusive deal with Universal Assistance from March 2024 to March 2027                                                                             | published data                       | 2024 annual report on Form 20-F                                                                     |
+| Searches for "asistencia al viajero" (travel insurance) peak in the first week of January                                                          | published data                       | Google Trends, Argentina, last 5 years, checked on December 6, 2026                                 |
 | Travel insurance is part of the non-air segment                                                                                                    | published data                       | 2024 20-F                                                                                           |
 | Adjusted EBITDA (operating profit before interest, taxes and amortization) fell because of spending to bring in customers to sell non-air products | what Prosus says                     | Prosus results presentation, November 2026                                                          |
 | Insurance is offered before confirming and paying                                                                                                  | what Despegar says about its process | 2024 20-F                                                                                           |
@@ -233,15 +234,39 @@ and skipping the offers may be a decision made for that.
 ## What I would do in Despegar's place
 
 **The goal.** That buying through SOFIA does not sell fewer extras than the classic purchase of the same flight,
-without lowering flight conversion in SOFIA (the share of conversations that end in a purchase).
+without lowering flight conversion in SOFIA (the share of conversations that end in a purchase). It is an
+optimization: SOFIA and its buyers already exist, and what improves is what each conversation brings in. That is
+why it is tested against a control group.
 
 **Where it can go, and why it can.** The money is in what is not a plane ticket, and SOFIA is the way in that is
 growing. Despegar already has both pieces: the classic path has the offers built, with a price for each flight,
-and SOFIA can already recommend the insurance and look for flights with baggage when asked.
+and SOFIA can already recommend the insurance and look for flights with baggage when asked. Front by front:
 
-**The request.** Test SOFIA offering travel insurance and baggage in the conversation, after the person picks
-the flight and before "Comprar", one offer at a time and with the price for the chosen flight. Club stays out of
-the first test: it is a subscription, run by another team, with another risk.
+- **Technical:** both pieces exist; what is missing is connecting them at the moment of purchase.
+- **Design:** in my test no offer card showed up inside the conversation, so one would have to be added, with the
+  price for the chosen flight.
+- **Regulatory:** travel insurance is already sold today on the classic path; the new part would be offering it
+  inside the conversation too.
+- **Financial:** how much it costs to build and how much each offer brings in, I do not know from the outside. It
+  is the first thing I would ask for.
+
+**The request, among three paths.**
+
+- **The question inside the conversation.** SOFIA offers travel insurance and baggage after the person picks the
+  flight and before "Comprar", one offer at a time and with the price for the chosen flight. It uses what SOFIA
+  can already do; in exchange, it adds one or two questions to a conversation that is short today.
+- **A required offers step inside SOFIA.** It would sell like the classic path, but it would copy it and take
+  away what makes SOFIA short. It is the one that puts conversion most at risk.
+- **Offering after payment,** by email or in "Mis viajes". It does not touch conversion, but it comes late: the
+  classic path's own insurance screen says buying it at that moment is cheaper than adding it later.
+
+I choose the first one. The third one stays as the way out if the test does not pass the cutoff. Club stays out
+of the first test: it is a subscription, run by another team, with another risk.
+
+**Why now.** The urgency has a date: the exclusive deal with Universal Assistance ends in March 2027, and
+insurance sales by path would be a useful number if the deal is renegotiated. Also, in Google Trends, searches for
+"asistencia al viajero" (travel insurance) in Argentina peak every year in the first week of January. The effort,
+on the other hand, I assume is low because the pieces exist, and that is a hypothesis for engineering to confirm.
 
 **In order, and why.**
 
@@ -271,9 +296,8 @@ the first test: it is a subscription, run by another team, with another risk.
   Android and web. Insurance is only asked about on international flights, so mixing both would water down
   the result.
 
-**What I would not build.** A required offers step inside SOFIA, because it would copy the classic path and
-take away what makes SOFIA short. Insurance preselected by default. And Club in the conversation, in the first
-test.
+**What I would not build.** The required offers step of the second path. Insurance preselected by default. And
+Club in the conversation, in the first test.
 
 **The cutoff.** Before starting, with the baseline data, three things are set: the smallest increase in net
 revenue that pays for the change, the drop in conversion that is acceptable and how long the test must run to
@@ -285,8 +309,7 @@ extras sold with more cancellations, which leaves net revenue the same.
 **What is at risk.** SOFIA's conversion in the part of the traffic that gets the question, for as long as the
 test lasts; the sample size calculation sets that length. It is the leadership's fear, and that is why it has
 its own cutoff. How much it costs to build and how long it takes, I do not know from the outside and I do not
-estimate. The timing does have a date: the exclusive deal with Universal Assistance ends in March 2027, and
-insurance sales by path would be a useful number if the deal is renegotiated.
+estimate.
 
 ## What this work cannot support
 
