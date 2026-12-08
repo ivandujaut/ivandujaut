@@ -1,0 +1,467 @@
+---
+title: "Tell me when it drops: seven scenes of a price alert in the Despegar app"
+tagline: "I wanted to fly from Posadas to Buenos Aires in January, but only if the price dropped. This is how the price alert went, screen by screen."
+description: "I tested the price alert in the Despegar app on an iPhone and told it in seven scenes, with one behavior or usability principle in each: what the traveler needs, what Despegar gains if it solves it, and what I would change first."
+year: 2026
+date: "2026-12-08"
+status: "concept"
+kind: "case-study"
+subject: "external"
+topic: "viajes"
+featured: false
+entities:
+  - "Despegar"
+  - "Prosus"
+  - "Apple"
+  - "Hopper"
+  - "LinkedIn"
+  - "Growth.Design"
+stack: ["Product walkthrough", "Behavioral psychology", "SEC filings"]
+sources:
+  - name: "Despegar, 2024 annual report on Form 20-F (SEC)"
+    url: "https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm"
+metrics:
+  - label: "Minutes to create the alert, my test"
+    value: "7"
+  - label: "Despegar notifications in 2 days, all promos"
+    value: "4"
+  - label: "New-customer cost ceiling, my 2024 calc."
+    value: "USD 107"
+question: "In my test, the app offered to notify me before I searched for anything, and did not ask again when I created the alert. When would you ask someone to let you notify them, and what should the app do first to earn that yes?"
+translationKey: "despegar-avisame-si-baja"
+draft: false
+---
+
+{/* Scenes, Growth.Design format (Uber Eats case). Numbers and facts: data/despegar-avisame-si-baja/facts.md. */}
+
+In January I have to fly from Posadas to Buenos Aires. I am not in a hurry, but I have a limit: on December 2,
+2026, according to SOFIA, the app's assistant, the cheapest round trip in January was ARS 93,086 (Argentine
+pesos) per person, and I wanted to pay less.
+
+I don't want to open the app every day to check the price. That is what price alerts are for: you ask the app
+to tell you when the price drops, and you forget about it. I reinstalled the Despegar app on my iPhone to create
+one. The app is in Spanish, so the quotes are my translation.
+
+<Sides>
+  <Side label="What I want" user>
+    "I don't want to check the price every day. Tell me when it drops, and I'll buy."
+  </Side>
+  <Side label="What Despegar gains">
+    A purchase from someone who already searched. A person who comes back through a notification
+    goes straight to the app, and Despegar does not pay for an ad again to bring them. New customers
+    are expensive: in my calculation on its [2024 annual
+    report](https://web.archive.org/web/20261126031449/https://www.sec.gov/Archives/edgar/data/1703141/000162828025020808/desp-20241231.htm),
+    up to USD 107 per customer. The cost of winning back someone who already searched is not public.
+    And every 1,000 purchases from returning people bring in between USD 74,400 and 77,200 in
+    revenue, in my calculation on [the numbers published by
+    Prosus](https://web.archive.org/web/20261126072818/https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2027/hy2027-kpi-datasheet.xlsx),
+    Despegar's owner.
+  </Side>
+</Sides>
+
+<Thesis>
+
+If the app did what I asked, tell me when the price drops in a way I can see, Despegar could win back the
+purchase of someone who already searched, without paying again to bring them.
+
+</Thesis>
+
+This is how it went, scene by scene. Above each one is the time of the screenshot: the clock runs from
+Wednesday morning to Sunday.
+
+<Scene
+  n={1}
+  total={7}
+  time="Dec 2 · 9:14"
+  title="The welcome screen"
+  verdict="Too early"
+  tone="bad"
+  src="/projects/despegar-avisame-si-baja/e1-bienvenida.jpg"
+  alt="Welcome screen of the Despegar app, in Spanish, with a drawing of a notification that says your trip got cheaper and the question do you want us to tell you if what you are looking for drops in price, with an Activate button."
+  width={600}
+  height={1304}
+  caption="My screenshot, iPhone, December 2, 2026."
+>
+  <Beat>I open the freshly reinstalled app. This is the first thing I see:</Beat>
+  <Beat quote>"Do you want us to tell you if what you are looking for drops in price?"</Beat>
+  <Beat>
+    It is exactly what I came for. But I have not searched for anything yet: tell me about what?
+  </Beat>
+  <Beat>I close the screen. **They offered the notification before I needed it.**</Beat>
+  <Principle name="The moment of the ask">
+    People do something when three things meet at the same moment: they want to, they can, and
+    something asks them to. If the ask comes before the wish, it is lost, even if it is well
+    written.
+    <Source>
+      Source: the [BJ Fogg Behavior
+      Model](https://web.archive.org/web/20261205141728/https://www.behaviormodel.org/).
+    </Source>
+  </Principle>
+  <ForBusiness label="For Despegar">
+    It asks for permission with a reason instead of the cold system pop-up, which is good. The
+    problem is that it asks when the person has nothing to follow yet.
+  </ForBusiness>
+</Scene>
+
+<Scene
+  n={2}
+  total={7}
+  time="Dec 2 · 9:28"
+  title="The January price"
+  verdict="Well done"
+  tone="good"
+  src="/projects/despegar-avisame-si-baja/e2-sofia-precio-por-mes.jpg"
+  alt="Chat with SOFIA, the app's assistant, in Spanish: it says the cheapest option from Posadas to Buenos Aires is January 26 to 30 for 93,086 pesos per person, shows a bar chart with the price of each month and, below, a Create price alert button."
+  width={600}
+  height={1304}
+  caption="My screenshot, iPhone, December 2, 2026."
+>
+  <Beat>I ask SOFIA for flights from Posadas to Buenos Aires in January.</Beat>
+  <Beat>It shows a chart with the price of each month and tells me what I wanted to know:</Beat>
+  <Beat quote>"The cheapest is January 26 to 30 for ARS 93,086 per person (…)"</Beat>
+  <Beat>Below, a button: "Create price alert". **Right when I need it.**</Beat>
+  <Principle name="Use what they already did">
+    An app that uses what the person already did, so they don't repeat steps, makes life easier
+    every time they come back. Growth.Design, a site that reviews products, says it reduces churn.
+    <Source>
+      Source: [Growth.Design, Uber Eats
+      case](https://web.archive.org/web/20260628020930/https://growth.design/case-studies/uber-eats-scarcity),
+      where the app already has the address.
+    </Source>
+  </Principle>
+  <ForBusiness label="For Despegar">
+    This is the best moment of the journey: the app knows which trip I want and what it costs today,
+    and it offers to follow it. Everything after this depends on not losing it.
+  </ForBusiness>
+</Scene>
+
+<Scene
+  n={3}
+  total={7}
+  time="Dec 2 · 9:47"
+  title="The maximum price"
+  verdict="One question too many"
+  tone="bad"
+  src="/projects/despegar-avisame-si-baja/e3-precio-maximo.jpg"
+  alt="Chat with SOFIA, in Spanish: it asks for the maximum price per person for the alert; the user answers that they want to know if the price drops to pay less; SOFIA asks again what maximum price per person they want to set."
+  width={600}
+  height={1304}
+  caption="My screenshot, iPhone, December 2, 2026."
+>
+  <Beat>I tap "Create price alert". SOFIA asks me for a maximum price per person.</Beat>
+  <Beat>I answer that I only want to know if the price drops. It asks again:</Beat>
+  <Beat quote>"What maximum price per person do you want to set for the alert (…)?"</Beat>
+  <Beat>
+    I say I don't know, I want to pay as little as possible. It insists, and suggests "below ARS
+    90,000".
+  </Beat>
+  <Beat>**The app knows today's price. Why does it ask me to make one up?**</Beat>
+  <Principle name="What comes preset wins">
+    The option that is already chosen has a big effect on what people end up choosing. A good
+    default saves a decision; an empty box forces one.
+    <Source>
+      Source: [Johnson and Goldstein, "Do Defaults Save
+      Lives?"](https://doi.org/10.1126/science.1091721), Science, 2003, on organ donation.
+    </Source>
+  </Principle>
+  <ForBusiness label="For Despegar">
+    Every extra question is a chance for the person to leave the alert half done.
+  </ForBusiness>
+</Scene>
+
+<SceneFix>
+  <Sketch label="Proposal, not the real app">
+    <SketchCard>
+      **Posadas → Buenos Aires**
+      <br />
+      January · 1 person
+      <br />
+      Today, from **$93,086**
+    </SketchCard>
+    <SketchButton primary>Tell me if it drops from today</SketchButton>
+    <SketchButton>Choose another price</SketchButton>
+  </Sketch>
+  <FixList title="What I would test">
+    1. **Today's price as the default limit**, in one tap. 2. **Another price as an option**, for
+    people who know what they want.
+  </FixList>
+</SceneFix>
+
+<Scene
+  n={4}
+  total={7}
+  time="Dec 2 · 9:48"
+  title="Signing in"
+  verdict="The work is lost"
+  tone="bad"
+  src="/projects/despegar-avisame-si-baja/e4-pide-iniciar-sesion.jpg"
+  alt="Chat with SOFIA, in Spanish: the user writes below 120 thousand, SOFIA answers very well, to continue I need you to sign in, with a Sign in button."
+  width={600}
+  height={1304}
+  caption="My screenshot, iPhone, December 2, 2026."
+>
+  <Beat>I give it a limit of 120,000 pesos. "Very well", it says, and asks me to sign in.</Beat>
+  <Beat>
+    I sign in with Google and go back to the chat. The alert I was building is gone: I have to ask
+    for it again, from the start.
+  </Beat>
+  <Beat>At 9:53 I type again: "all of January, tell me if it drops below 90 thousand".</Beat>
+  <Beat>
+    **From 9:46, when I tapped "Create price alert", to 9:53: seven minutes for one alert.**
+  </Beat>
+  <Principle name="Progress pushes you to finish">
+    People who feel a task has already started finish it more often, and faster, than people who
+    feel they are starting from zero. Losing the work sends the person back to the start.
+    <Source>
+      Source: [Nunes and Drèze, "The Endowed Progress Effect"](https://doi.org/10.1086/500480),
+      Journal of Consumer Research, 2006.
+    </Source>
+  </Principle>
+  <ForBusiness label="For Despegar">
+    In my test, signing in deleted the half-built alert. It is the first thing I would fix: while it
+    happens, any test of the rest gives mixed-up results.
+  </ForBusiness>
+</Scene>
+
+<Scene
+  n={5}
+  total={7}
+  time="Dec 2 · 9:53"
+  title="The alert is created"
+  verdict="The missing ask"
+  tone="bad"
+  src="/projects/despegar-avisame-si-baja/e5-alerta-creada.jpg"
+  alt="Chat with SOFIA, in Spanish: done, I created an alert for round-trip flights from Posadas to Buenos Aires for all of January 2027, I will tell you if the price drops below 90,000 pesos per person, with a card Up to 90,000 pesos and a Search now button. The user's photo is blurred."
+  width={600}
+  height={1304}
+  caption="My screenshot, iPhone, December 2, 2026. My photo, blurred."
+>
+  <Beat quote>"I will tell you if the price drops below ARS 90,000 per person."</Beat>
+  <Beat>
+    Tell me how? On the welcome screen I said no to notifications, and since then the app has not
+    asked again.
+  </Beat>
+  <Beat>**This was the moment to ask. I had just asked, in my own words, to be notified.**</Beat>
+  <Beat>
+    On December 6 I tried the other way, the form in "My account". It ended with "Done! We will tell
+    you when prices drop.", and it did not ask either.
+  </Beat>
+  <Principle name="Ask when the wish is highest">
+    The same ask works differently depending on when it comes. Hopper, a travel app, asks for
+    permission right here, when you tap to be told if the price drops. According to the LinkedIn
+    team, 5 to 10 out of 100 people accept an ask with context like this, against 1 or 2 when it
+    comes out of nowhere; this is what LinkedIn says about itself.
+    <Source>
+      Sources: Growth.Design on
+      [Hopper](https://web.archive.org/web/20260622041106/https://growth.design/case-studies/hopper-permission-requests-ux)
+      and on
+      [LinkedIn](https://web.archive.org/web/20260628020930/https://growth.design/case-studies/linkedin-retention-triggers).
+    </Source>
+  </Principle>
+  <ForBusiness label="For Despegar">
+    An alert created without a notification the person can see is a return purchase that depends on
+    the person remembering to check on their own.
+  </ForBusiness>
+</Scene>
+
+<SceneFix>
+  <Sketch label="Proposal, not the real app">
+    <SketchCard>
+      **Alert created**
+      <br />
+      Posadas → Buenos Aires, January
+      <br />
+      I'll tell you if it drops below **$93,086**
+    </SketchCard>
+    <SketchNote>Can I notify you? Only about this alert.</SketchNote>
+    <SketchButton primary>Yes, notify me</SketchButton>
+    <SketchButton>Not now</SketchButton>
+  </Sketch>
+  <FixList title="What I would test">
+    1. **Ask for notification permission when the alert is created**, to people who have not given
+    it, with the reason in view. 2. **Say where the notification will arrive.**
+  </FixList>
+</SceneFix>
+
+<Scene
+  n={6}
+  total={7}
+  time="Dec 2 · 10:02"
+  title="Back in the app"
+  verdict="Almost"
+  tone="mixed"
+  src="/projects/despegar-avisame-si-baja/e6-continua-tu-busqueda.jpg"
+  alt="Home screen of the app, in Spanish, signed in: at the top the shortcuts to stays, flights and packages, and the Continue your search section with a card Flights, Buenos Aires, Jan 26 to Jan 30, with no price. Below, a banner about installments."
+  width={600}
+  height={1184}
+  caption="My screenshot, iPhone, December 2, 2026, cropped."
+>
+  <Beat>I close the app and open it again. Below the shortcuts:</Beat>
+  <Beat quote>"Continue your search · Flights · Buenos Aires · Jan 26 - Jan 30"</Beat>
+  <Beat>
+    **It remembers my trip, and that is good.** But the card does not say what it costs today, or
+    that I have an alert.
+  </Beat>
+  <Beat>
+    The price was two screens further down, in a "Cheap flights" carousel: Posadas to Buenos Aires,
+    January 26 to 31, from $93,086. It did not say it was my search.
+  </Beat>
+  <Principle name="Recognition rather than recall">
+    The screen shows what you need to decide, and the person does not have to remember something
+    they saw somewhere else.
+    <Source>
+      Source: heuristic 6 of the [ten usability heuristics by Nielsen Norman
+      Group](https://web.archive.org/web/20261207220745/https://www.nngroup.com/articles/ten-usability-heuristics/).
+    </Source>
+  </Principle>
+  <ForBusiness label="For Despegar">
+    A person who comes back has to see at a glance if today is a good day to buy. If they have to
+    look for the price, the visit can end without a purchase.
+  </ForBusiness>
+</Scene>
+
+<SceneFix>
+  <Sketch label="Proposal, not the real app">
+    <SketchCard>
+      **Continue your search**
+      <br />
+      Buenos Aires · January 26 to 30
+      <br />
+      Today **$93,086**
+    </SketchCard>
+    <SketchNote>Alert on: I'll tell you if it drops.</SketchNote>
+  </Sketch>
+  <FixList title="What I would test">
+    1. **Today's price and the alert on the search card**, to decide at a glance.
+  </FixList>
+</SceneFix>
+
+<Scene
+  n={7}
+  total={7}
+  time="Dec 6 · 12:42"
+  title="Sunday"
+  verdict="What I missed"
+  tone="bad"
+  src="/projects/despegar-avisame-si-baja/e7-centro-de-notificaciones.jpg"
+  alt="iPhone lock screen in Spanish, Sunday December 6 at 12:42, with the Notification Center open: two groups of Despegar notifications, one of 3 notifications from Thursday at 3:13 p.m. and one from Thursday at 2:40 p.m."
+  width={600}
+  height={1304}
+  caption="My screenshot, iPhone, December 6, 2026."
+>
+  <Beat>Four days went by. I thought my alert had nothing to tell me.</Beat>
+  <Beat>
+    On Sunday I swiped down from the top of the screen. In the Notification Center there were four
+    Despegar notifications, from Wednesday and Thursday. **I had not seen any of them.**
+  </Beat>
+  <Beat>
+    In the iPhone settings, Despegar was set to "Deliver Quietly": its notifications make no sound,
+    do not show on the lock screen, and only stay in that list. I never touched those settings. It
+    matches what Apple calls [provisional
+    authorization](https://web.archive.org/web/20261206192647/https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications.md),
+    which lets an app send notifications this way without asking.
+  </Beat>
+  <Beat>
+    I opened them: Salvador with ICBC bank, Mar del Plata with "Last day of Black Despegar!", "You
+    have up to $60,000 to travel", and Bariloche in installments with Galicia bank. **None of them
+    was about my trip.**
+  </Beat>
+  <Principle name="What repeats stops being seen">
+    The more a signal repeats, the less people react to it, and a notification you cannot act on
+    ends up ignored.
+    <Source>
+      Source: [Growth.Design on emergency
+      alerts](https://web.archive.org/web/20261206174501/https://growth.design/case-studies/amber-alert-ux).
+    </Source>
+  </Principle>
+  <ForBusiness label="For Despegar">
+    The notification from my alert would arrive in the same place as the promotions. If that place
+    fills up with notifications that have nothing to do with what I searched, the person will
+    probably turn them all off, and the alert would go with them.
+  </ForBusiness>
+</Scene>
+
+I don't know if my alert had anything to tell me. The price was 93,086 pesos and the alert was set to notify
+me below 90,000.
+
+## The whole journey
+
+<Journey
+  alt="A line that goes up and down over seven scenes: it starts at mid height on the welcome screen, goes to its highest point with the January price, drops with the maximum price, hits the bottom when signing in, comes back to mid height with the alert created and when returning to the app, and falls again on Sunday with the unseen notifications."
+  caption="My reading of how much patience each scene left me, in a test on one iPhone from December 2 to 6, 2026. It is not a measurement of users."
+  points={[
+    { label: "The welcome screen", value: 45, note: "offers the notification before I search" },
+    { label: "The January price", value: 85, note: "shows the price and offers the alert" },
+    { label: "The maximum price", value: 40, note: "asks for something the app already has" },
+    { label: "Signing in", value: 12, note: "I have to build it all again" },
+    {
+      label: "The alert is created",
+      value: 50,
+      note: "created, without saying how it will notify",
+    },
+    { label: "Back in the app", value: 60, note: "the card remembers my trip, without the price" },
+    { label: "Sunday", value: 20, note: "four unseen notifications, all promotions" },
+  ]}
+/>
+
+The app did the hardest part well, understanding which trip I wanted and what it cost. It broke twice: when I
+signed in, which deleted the half-built alert, and at the end, in the channel: the notification, if it comes,
+comes quietly, through the same place as the promotions.
+
+## What each side gains
+
+<Sides>
+  <Side label="Me" user>
+    I buy at the price I wanted, without checking the price every day.
+  </Side>
+  <Side label="Despegar">
+    It could win back the purchase of someone who already searched, who comes back through a
+    notification, without a paid ad.
+  </Side>
+</Sides>
+
+## What I would do in the Growth team's place
+
+Four changes, in this order:
+
+1. **Signing in should not delete a half-built alert** (scene 4).
+2. **Ask for notification permission when the alert is created** (scene 5), to people who have not given it.
+3. **A one-tap alert with today's price** (scene 3), with the maximum price as an option.
+4. **Today's price and the alert on "Continue your search"** (scene 6).
+
+The first two go first because without them the other two give mixed-up results: an alert that gets lost or
+that notifies quietly brings back fewer people, and there is no public data to know how many.
+
+<ExperimentCard title="The experiment">
+  <ExperimentRow label="Who">
+    People who tap "Create alert" and do not have visible notifications.
+  </ExperimentRow>
+  <ExperimentRow label="What changes">
+    The notification ask when the alert is created, with the reason in view.
+  </ExperimentRow>
+  <ExperimentRow label="Against what">A random group that keeps today's app.</ExperimentRow>
+  <ExperimentRow label="The deciding number">
+    Purchases within 30 days per 100 alerts created, split between people who already bought on
+    Despegar and people who did not.
+  </ExperimentRow>
+  <ExperimentRow label="The early signal">
+    How many alerts end up with a notification people can see: with sound or on the lock screen.
+  </ExperimentRow>
+  <ExperimentRow label="What cannot get worse">
+    How many people turn notifications off.
+  </ExperimentRow>
+  <ExperimentRow label="The cutoff, set before">
+    If after 30 days purchases are not above the comparison group by more than its normal variation,
+    I do not move to changes 3 and 4: first I review what the notification says and when it arrives.
+  </ExperimentRow>
+</ExperimentCard>
+
+**What I would not do.** I would not rebuild the home screen or add more promotion notifications to push people
+back: that is the same place where the alert notification has to arrive.
+
+This is a test on one iPhone, with one account, from December 2 to 6, 2026. If another test showed
+that the app asks for permission when the alert is created, or that the notification arrives visibly without
+asking, this thesis would fall. The full journey, with every number and its source, is in my [analysis of
+the Despegar app's home screen](/projects/despegar-home-app).
+
+<small>Independent analysis, not affiliated with the companies mentioned.</small>
