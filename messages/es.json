@@ -76,7 +76,10 @@
       "copyCode": "Copiar código",
       "codeCopied": "Copiado",
       "expandImage": "Ampliar la imagen",
-      "closeImage": "Cerrar la imagen ampliada"
+      "closeImage": "Cerrar la imagen ampliada",
+      "scene": "Escena",
+      "of": "de",
+      "principle": "Principio"
     },
     "breadcrumbs": {
       "label": "Migas de pan"

@@ -24,6 +24,24 @@ import { YouTube } from "@/components/mdx/youtube";
 import { BentoGrid } from "@/components/mdx/bento-grid";
 import { TableCaption } from "@/components/mdx/table-caption";
 import { Annex } from "@/components/mdx/annex";
+import {
+  Beat,
+  ExperimentCard,
+  ExperimentRow,
+  FixList,
+  ForBusiness,
+  Journey,
+  Principle,
+  Scene,
+  SceneFix,
+  Side,
+  Sides,
+  Sketch,
+  SketchButton,
+  SketchCard,
+  SketchNote,
+  Source,
+} from "@/components/mdx/scene";
 
 /**
  * Componentes MDX disponibles en posts y casos de estudio.
@@ -69,6 +87,24 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     BentoGrid,
     TableCaption,
     Annex,
+
+    // Escenas (formato Growth.Design)
+    Scene,
+    Beat,
+    Principle,
+    Source,
+    ForBusiness,
+    SceneFix,
+    Sketch,
+    SketchCard,
+    SketchButton,
+    SketchNote,
+    FixList,
+    Sides,
+    Side,
+    Journey,
+    ExperimentCard,
+    ExperimentRow,
 
     // Overrides de elementos HTML
     a: MdxLink,
