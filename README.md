@@ -34,7 +34,7 @@ inside WhatsApp, the funnel stage no insurer's bot covers.
 
 **[Parcialito](https://ivandujaut.com/en/projects/parcialito)** — exam simulator where AI suggests the
 grade and the teacher confirms it. I use it with my own students.
-[Live](https://getparcialito.com) · [Code](https://github.com/ivandujaut/rendi)
+[Live](https://getparcialito.com) · [Code](https://github.com/ivandujaut/parcialito)
 
 ---
 
