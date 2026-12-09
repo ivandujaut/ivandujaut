@@ -3,7 +3,7 @@
 **I launched two generative AI products that are now in production, and I write
 cases on health and insurance that end in a decision.** Bioengineer from ITBA.
 
-Sixteen of those cases live at **[ivandujaut.com/en](https://ivandujaut.com/en)**. Every
+Nineteen of those cases live at **[ivandujaut.com/en](https://ivandujaut.com/en)**. Every
 figure traces back to its source, every assumption is declared as one, and anything
 labelled as my own calculation has a committed script in this repository with the
 raw dataset's download URL inside. The rules are
@@ -34,7 +34,7 @@ inside WhatsApp, the funnel stage no insurer's bot covers.
 
 **[Parcialito](https://ivandujaut.com/en/projects/parcialito)** — exam simulator where AI suggests the
 grade and the teacher confirms it. I use it with my own students.
-[Live](https://getparcialito.com) · [Code](https://github.com/ivandujaut/rendi)
+[Live](https://getparcialito.com) · [Code](https://github.com/ivandujaut/parcialito)
 
 ---
 
