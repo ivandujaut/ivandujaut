@@ -87,6 +87,8 @@ const POSTS_DE_CASO: Record<string, { slug: string; post: number }> = {
   apd2: { slug: "acceso-parte-d", post: 2 },
   lk1: { slug: "leqembi-kisunla", post: 1 },
   lk2: { slug: "leqembi-kisunla", post: 2 },
+  pb1: { slug: "pix-brasil", post: 1 },
+  pb2: { slug: "pix-brasil", post: 2 },
 };
 
 const nextConfig: NextConfig = {
