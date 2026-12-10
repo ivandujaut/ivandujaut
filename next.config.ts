@@ -79,6 +79,7 @@ const POSTS_DE_CASO: Record<string, { slug: string; post: number }> = {
   gqr1: { slug: "glp1-quien-receta", post: 1 },
   gqr2: { slug: "glp1-quien-receta", post: 2 },
   gop1: { slug: "glp1-open-payments", post: 1 },
+  gop2: { slug: "glp1-open-payments", post: 2 },
   sh1: { slug: "seguro-hogar-argentina", post: 1 },
   sh2: { slug: "seguro-hogar-argentina", post: 2 },
   xsv1: { slug: "xarelto-sin-visita", post: 1 },
@@ -91,6 +92,30 @@ const POSTS_DE_CASO: Record<string, { slug: string; post: number }> = {
   pb2: { slug: "pix-brasil", post: 2 },
   pc1: { slug: "pasajes-chatgpt", post: 1 },
   pc2: { slug: "pasajes-chatgpt", post: 2 },
+  ioz1: { slug: "influencers-ozempic", post: 1 },
+  ioz2: { slug: "influencers-ozempic", post: 2 },
+  dab1: { slug: "despegar-avisame-si-baja", post: 1 },
+  dab2: { slug: "despegar-avisame-si-baja", post: 2 },
+  dpq1: { slug: "despegar-paquetes", post: 1 },
+  dpq2: { slug: "despegar-paquetes", post: 2 },
+  dcs1: { slug: "despegar-cross-selling", post: 1 },
+  dcs2: { slug: "despegar-cross-selling", post: 2 },
+  // Casos de la serie insurtech: sus links `/r/2` … `/r/13` miden la campaña
+  // `serie`. Estas claves son para posts nuevos sobre esos casos, medidos por caso.
+  cbs1: { slug: "cobranza-seguros", post: 1 },
+  cbs2: { slug: "cobranza-seguros", post: 2 },
+  cds1: { slug: "canal-digital-seguros", post: 1 },
+  cds2: { slug: "canal-digital-seguros", post: 2 },
+  prc1: { slug: "primo-cobranza", post: 1 },
+  prc2: { slug: "primo-cobranza", post: 2 },
+  nsa1: { slug: "nubank-seguros-argentina", post: 1 },
+  nsa2: { slug: "nubank-seguros-argentina", post: 2 },
+  iab1: { slug: "insurance-advisor-bot", post: 1 },
+  iab2: { slug: "insurance-advisor-bot", post: 2 },
+  inv1: { slug: "investor-mode", post: 1 },
+  inv2: { slug: "investor-mode", post: 2 },
+  par1: { slug: "parcialito", post: 1 },
+  par2: { slug: "parcialito", post: 2 },
 };
 
 const nextConfig: NextConfig = {
