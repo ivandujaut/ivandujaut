@@ -63,7 +63,9 @@ export async function generateMetadata({ params }: Props) {
     description: post.seoDescription ?? post.description,
     // Mismo criterio que en projects: un borrador es "no listado", no
     // "no publicado", hasta que lleva noindex.
-    robots: post.draft ? { index: false, follow: false } : undefined,
+    // Sólo si es borrador: un `robots: undefined` pisaría el del layout, que
+    // es el que habilita la imagen grande en Google.
+    ...(post.draft ? { robots: { index: false, follow: false } } : {}),
     alternates: buildContentAlternates({
       current: { locale: typedLocale, slug: post.slug },
       translations: translations.map((t) => ({ locale: t.locale, slug: t.slug })),
