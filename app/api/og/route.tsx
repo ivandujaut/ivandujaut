@@ -4,8 +4,6 @@ import { PostTemplate } from "./_components/post-template";
 import { ProjectTemplate } from "./_components/project-template";
 import { DefaultTemplate } from "./_components/default-template";
 import { verifyOgQuery } from "@/lib/og-sign";
-import { check, ogRatelimit } from "@/lib/ratelimit";
-import { hashIp, getIpFromRequest } from "@/lib/hash";
 
 export const runtime = "nodejs";
 
@@ -37,14 +35,12 @@ export async function GET(request: Request) {
       return new Response("Forbidden", { status: 403 });
     }
 
-    const ipHash = hashIp(getIpFromRequest(request));
-    const rl = await check(ogRatelimit, ipHash);
-    if (!rl.allowed) {
-      return new Response("Too Many Requests", {
-        status: 429,
-        headers: { "Retry-After": String(Math.max(1, Math.ceil((rl.reset - Date.now()) / 1000))) },
-      });
-    }
+    // Sin límite por IP. Lo había (20 por minuto), pero los que piden estas
+    // imágenes en ráfaga son los crawlers (Googlebot, LinkedIn, WhatsApp), que
+    // salen de pocas IP: un 429 a Googlebot es una página que queda sin
+    // miniatura en Google. El abuso ya lo frena la firma: sólo se generan las
+    // URLs que el propio sitio firmó, y la caché de abajo hace que repetirlas
+    // no vuelva a ejecutar esta función.
 
     const template = searchParams.get("template") ?? "default";
 
