@@ -3,6 +3,7 @@ import { loadFonts } from "./_components/fonts";
 import { PostTemplate } from "./_components/post-template";
 import { ProjectTemplate } from "./_components/project-template";
 import { DefaultTemplate } from "./_components/default-template";
+import { ProfileTemplate } from "./_components/profile-template";
 import { verifyOgQuery } from "@/lib/og-sign";
 
 export const runtime = "nodejs";
@@ -15,6 +16,7 @@ export const runtime = "nodejs";
  * Templates disponibles:
  *   - post:    para blog posts (title, description, date, readingTime, tags, coverUrl)
  *   - project: para projects (title, description, stack, status, coverUrl)
+ *   - profile: /about (covers, count)
  *   - default: genérico (title, description, label, coverUrl)
  *
  * Si no se pasa template o es desconocido, usa "default".
@@ -106,6 +108,16 @@ function renderTemplate(template: string, params: URLSearchParams) {
         />
       );
 
+    case "profile":
+      return (
+        <ProfileTemplate
+          covers={parseList(params.get("covers"))}
+          count={parseCount(params.get("count"))}
+          locale={parseLocale(params.get("locale"))}
+          theme={parseTheme(params.get("theme"))}
+        />
+      );
+
     case "default":
     default:
       return (
@@ -117,6 +129,12 @@ function renderTemplate(template: string, params: URLSearchParams) {
         />
       );
   }
+}
+
+/** Un entero positivo, o nada. */
+function parseCount(value: string | null): number | undefined {
+  const n = Number(value);
+  return Number.isInteger(n) && n > 0 ? n : undefined;
 }
 
 /**
