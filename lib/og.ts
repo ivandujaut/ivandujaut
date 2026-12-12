@@ -157,6 +157,32 @@ export function buildDefaultOgUrl(params: {
 }
 
 /**
+ * Construye URL OG para /about: las portadas de las piezas que lista la página
+ * y cuántas hay publicadas. El resto del texto sale de los mensajes del hero.
+ */
+export function buildProfileOgUrl(params: {
+  covers: string[];
+  count: number;
+  locale: "es" | "en";
+  theme?: "light" | "dark";
+}): string {
+  const baseUrl = getBaseUrl();
+  const searchParams = new URLSearchParams({
+    template: "profile",
+    locale: params.locale,
+    count: String(params.count),
+  });
+  if (params.theme) {
+    searchParams.set("theme", params.theme);
+  }
+  if (params.covers.length > 0) {
+    searchParams.set("covers", params.covers.join(","));
+  }
+
+  return `${baseUrl}/api/og?${appendSignature(searchParams).toString()}`;
+}
+
+/**
  * Formatea una fecha según locale para mostrar en OG y metadata.
  */
 export function formatOgDate(date: string | Date, locale: "es" | "en"): string {

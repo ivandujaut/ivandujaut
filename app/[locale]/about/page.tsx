@@ -12,7 +12,7 @@ import { getProjects, getPublishingCadence } from "@/lib/content";
 import { ProjectListItem } from "@/components/content/project-list-item";
 import { SectionTracker } from "@/components/analytics/section-tracker";
 import { CV_PAGE } from "@/lib/cv";
-import { buildDefaultOgUrl } from "@/lib/og";
+import { buildCoverUrl, buildProfileOgUrl } from "@/lib/og";
 import { buildStaticAlternates, localePath, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { profilePageSchema } from "@/lib/jsonld";
@@ -41,9 +41,15 @@ export async function generateMetadata({ params }: Props) {
   // `lib/profile.ts`, con el historial de por qué dice lo que dice.
   const description = PROFILE_DESCRIPTION[locale as "es" | "en"];
 
-  const ogImageUrl = buildDefaultOgUrl({
-    title,
-    description,
+  // La tarjeta muestra la obra, como la página, pero no las mismas cuatro
+  // piezas: las más recientes suelen ser de una misma serie (en diciembre de
+  // 2026 eran las cuatro de Despegar) y la grilla se leía como un solo tema.
+  const publicadas = getProjects(locale as "es" | "en");
+  const ogImageUrl = buildProfileOgUrl({
+    covers: piezasDeLaTarjeta(publicadas)
+      .map((p) => buildCoverUrl(p.cover?.src.src))
+      .filter((url): url is string => Boolean(url)),
+    count: publicadas.length,
     locale: locale as "es" | "en",
   });
 
@@ -97,6 +103,26 @@ export default async function AboutPage({ params }: Props) {
 const ACTUALIZADA = "2026-11-19";
 
 const ABOUT_LIMIT = 4;
+
+/**
+ * Las cuatro portadas de la tarjeta que se comparte: el caso más reciente de
+ * cada tema y, en el último lugar, lo último construido. Tres análisis y un
+ * producto, que es la frase del hero ("analizo el negocio y construyo el
+ * producto") dicha con la obra. Llegan ordenadas por fecha, la más nueva
+ * primero, y así quedan.
+ */
+function piezasDeLaTarjeta(publicadas: ReturnType<typeof getProjects>) {
+  const conPortada = publicadas.filter((p) => p.cover);
+  const construida = conPortada.find((p) => p.kind === "build");
+  const temas = new Set<string>();
+  const analizadas = conPortada.filter((p) => {
+    if (p.kind === "build" || temas.has(p.topic)) return false;
+    temas.add(p.topic);
+    return true;
+  });
+  const cupo = construida ? ABOUT_LIMIT - 1 : ABOUT_LIMIT;
+  return [...analizadas.slice(0, cupo), ...(construida ? [construida] : [])];
+}
 
 /** Cuántas de esas cuatro se ven en un teléfono. Las otras dos se esconden con CSS. */
 const MOBILE_LIMIT = 2;
