@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { RESEARCH_ENABLED } from "./lib/features";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -237,6 +238,26 @@ const nextConfig: NextConfig = {
         destination: `${prefijo === "/en" ? "/en" : ""}/projects/despegar-avisame-si-baja`,
         permanent: true,
       })),
+      // `/research` está apagada desde mayo (`RESEARCH_ENABLED` en
+      // `lib/features.ts`) y respondía 404. Google la encontró igual y la
+      // informó en Search Console como "No se ha encontrado (404)" (10/12/2026).
+      // Mientras la sección siga apagada, la URL lleva a los casos, que es lo más
+      // parecido que hay publicado.
+      //
+      // Va atada al mismo interruptor: el día que se prenda `RESEARCH_ENABLED`,
+      // la redirección desaparece sola y la ruta real vuelve a responder, sin
+      // tocar este archivo. Por eso es 307 y no 308: un permanente quedaría
+      // cacheado en el browser de quien ya la visitó y le taparía la sección
+      // real para siempre.
+      ...(RESEARCH_ENABLED
+        ? []
+        : ["", "/es", "/en"].map((prefijo) => ({
+            // `:slug*` acepta cero o más segmentos: cubre `/research` y
+            // también `/research/<slug>`.
+            source: `${prefijo}/research/:slug*`,
+            destination: `${prefijo === "/en" ? "/en" : ""}/projects`,
+            permanent: false,
+          }))),
       {
         source: "/li",
         destination: "/projects?utm_source=linkedin&utm_medium=profile",
