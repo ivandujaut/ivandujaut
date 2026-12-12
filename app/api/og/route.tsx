@@ -58,6 +58,15 @@ export async function GET(request: Request) {
       width: 1200,
       height: 630,
       fonts,
+      // Next manda por defecto `max-age=0, must-revalidate`, así que la CDN no
+      // guardaba nada y cada pedido volvía a dibujar la tarjeta (1,5 a 2,5 s).
+      // La URL ya identifica el contenido (título, bajada, portada y firma):
+      // si algo cambia, cambia la URL. Por eso la CDN la guarda un año, y el
+      // navegador un día por si cambia el diseño de la plantilla. Un deploy
+      // nuevo vacía la caché de la CDN igual.
+      headers: {
+        "Cache-Control": "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400",
+      },
     });
   } catch (error) {
     console.error("OG image generation failed:", error);
