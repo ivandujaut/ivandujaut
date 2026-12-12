@@ -199,6 +199,13 @@ export default async function ProjectPage({ params }: Props) {
       entities: project.entities,
       sources: project.sources,
       image: articleImage,
+      coverImage: project.cover
+        ? {
+            url: buildCoverUrl(project.cover.src.src)!,
+            width: project.cover.src.width,
+            height: project.cover.src.height,
+          }
+        : undefined,
       wordCount: project.metadata?.wordCount,
       readingTimeMinutes: project.metadata?.readingTime,
     }),
