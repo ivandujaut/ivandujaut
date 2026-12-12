@@ -176,6 +176,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Todos los links cortos llevan `utm_medium`, para que la columna "medio" del
+  // readout de PostHog separe las tres señales de LinkedIn: `social` para los
+  // posts (serie y por caso), `profile` para el link del perfil y `dm` para los
+  // mensajes directos. Hasta el 12/12/2026 los posts salían sin medio y se
+  // mezclaban con el resto en "—".
+  //
   // Van como 307 y no como 308: un permanente queda cacheado en el browser para
   // siempre, así que un destino equivocado sería incorregible para quien ya lo
   // visitó. Corren antes que el proxy de next-intl, que si no reescribiría
@@ -184,12 +190,12 @@ const nextConfig: NextConfig = {
     return [
       ...Object.entries(SERIE_LINKEDIN).map(([n, destino]) => ({
         source: `/r/${n}`,
-        destination: `${destino}?utm_source=linkedin&utm_campaign=serie&utm_content=post-${n.padStart(2, "0")}`,
+        destination: `${destino}?utm_source=linkedin&utm_medium=social&utm_campaign=serie&utm_content=post-${n.padStart(2, "0")}`,
         permanent: false,
       })),
       ...Object.entries(POSTS_DE_CASO).map(([clave, { slug, post }]) => ({
         source: `/r/${clave}`,
-        destination: `/projects/${slug}?utm_source=linkedin&utm_campaign=${slug}&utm_content=post-${String(post).padStart(2, "0")}`,
+        destination: `/projects/${slug}?utm_source=linkedin&utm_medium=social&utm_campaign=${slug}&utm_content=post-${String(post).padStart(2, "0")}`,
         permanent: false,
       })),
       // Mensajes directos. Van aparte de `POSTS_DE_CASO` porque miden otra
