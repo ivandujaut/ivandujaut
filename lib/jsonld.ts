@@ -209,6 +209,8 @@ type ArticleInput = {
   dateModified?: string;
   keywords?: string[];
   image: string;
+  /** La portada sola, sin la tarjeta alrededor. */
+  coverImage?: { url: string; width: number; height: number };
   inLanguage?: string;
   wordCount?: number;
   readingTimeMinutes?: number;
@@ -238,12 +240,14 @@ function articleSchema(input: ArticleInput) {
     dateModified: input.dateModified ?? input.datePublished,
     inLanguage: input.inLanguage ?? input.locale,
     keywords: input.keywords?.join(", "),
-    image: {
-      "@type": "ImageObject",
-      url: input.image,
-      width: 1200,
-      height: 630,
-    },
+    // Primero la tarjeta, que es la misma del `og:image`. Si hay portada va
+    // también, sola: Google pide varias imágenes de proporciones distintas para
+    // elegir la miniatura, y la portada es un archivo estático que responde
+    // rápido aunque la tarjeta no esté en caché.
+    image: [
+      { "@type": "ImageObject", url: input.image, width: 1200, height: 630 },
+      ...(input.coverImage ? [{ "@type": "ImageObject", ...input.coverImage }] : []),
+    ],
     // `about` es una lista: primero el tema, después cada entidad con nombre
     // propio. El tema hace que la pieza se ubique en un campo; las entidades son
     // las que la hacen aparecer cuando alguien pregunta por Medicare o por
@@ -311,6 +315,7 @@ type ProjectArticleInput = {
   entities?: string[];
   sources?: Array<{ name: string; url: string }>;
   image: string;
+  coverImage?: { url: string; width: number; height: number };
   wordCount?: number;
   readingTimeMinutes?: number;
 };

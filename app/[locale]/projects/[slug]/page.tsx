@@ -90,7 +90,9 @@ export async function generateMetadata({ params }: Props) {
     // propósito, para poder compartir una preview con alguien. Sin `noindex`
     // eso es "no listado", no "no publicado": basta que la URL aparezca en un
     // mail o un chat para que un buscador la tome.
-    robots: project.draft ? { index: false, follow: false } : undefined,
+    // Sólo si es borrador: un `robots: undefined` pisaría el del layout, que
+    // es el que habilita la imagen grande en Google.
+    ...(project.draft ? { robots: { index: false, follow: false } } : {}),
     alternates: buildContentAlternates({
       current: { locale: typedLocale, slug: project.slug },
       translations: translations.map((t) => ({ locale: t.locale, slug: t.slug })),
@@ -197,6 +199,13 @@ export default async function ProjectPage({ params }: Props) {
       entities: project.entities,
       sources: project.sources,
       image: articleImage,
+      coverImage: project.cover
+        ? {
+            url: buildCoverUrl(project.cover.src.src)!,
+            width: project.cover.src.width,
+            height: project.cover.src.height,
+          }
+        : undefined,
       wordCount: project.metadata?.wordCount,
       readingTimeMinutes: project.metadata?.readingTime,
     }),

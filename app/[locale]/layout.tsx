@@ -88,6 +88,14 @@ export async function generateMetadata({
     description: PROFILE_DESCRIPTION[locale as "es" | "en"],
     authors: [{ name: "Iván Dujaut", url: baseUrl }],
     creator: "Iván Dujaut",
+    // Permiso explícito para que Google muestre la imagen grande (la portada o
+    // la tarjeta del caso) junto al resultado y en Discover. Una página que
+    // declara su propio `robots` (los borradores, con noindex) lo reemplaza.
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    },
     openGraph: {
       title: "Iván Dujaut",
       description: PROFILE_DESCRIPTION[locale as "es" | "en"],
