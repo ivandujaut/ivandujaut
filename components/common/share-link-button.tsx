@@ -10,6 +10,36 @@ import { Copy } from "@/components/animate-ui/icons/copy";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
+/**
+ * Agrega las UTM a un link que sale del sitio por el menú de compartir, para que
+ * la visita que vuelve por ahí no caiga en "directo" en PostHog.
+ *
+ * Mismo formato que los links cortos de `next.config.ts`
+ * (`utm_source=linkedin&utm_medium=social&utm_campaign=<slug>`), con
+ * `utm_content=share-<surface>` para separar lo que comparte un lector de los
+ * posts propios (`post-NN`). La campaña es el último tramo de la ruta: el slug
+ * del caso o del post, o `about`.
+ *
+ * Solo se etiquetan los destinos conocidos (X, LinkedIn, email). El "copiar
+ * enlace" y el share sheet nativo quedan limpios: no se sabe adónde va el link y
+ * el lector lo ve entero, y un link con `utm_` colgando se lee como campaña.
+ */
+function conUtm(rawUrl: string, source: string, medium: string, surface?: string): string {
+  try {
+    const url = new URL(rawUrl);
+    const campaign = url.pathname.split("/").filter(Boolean).pop() ?? "home";
+    url.searchParams.set("utm_source", source);
+    url.searchParams.set("utm_medium", medium);
+    url.searchParams.set("utm_campaign", campaign);
+    url.searchParams.set("utm_content", surface ? `share-${surface}` : "share");
+    return url.toString();
+  } catch {
+    // URL relativa o vacía (render en servidor sin `url`): mejor compartir el
+    // link sin UTM que romper el botón.
+    return rawUrl;
+  }
+}
+
 interface ShareLinkButtonProps {
   url?: string;
   title?: string;
@@ -131,15 +161,18 @@ export function ShareLinkButton({
 
   const shareUrl = resolveUrl();
   const triggerLabel = copied ? t("copied") : t("label");
-  const encodedUrl = encodeURIComponent(shareUrl);
   const encodedTitle = encodeURIComponent(title ?? "");
   const encodedSubject = encodeURIComponent(title ?? t("emailSubject"));
 
-  const xHref = `https://twitter.com/intent/tweet?url=${encodedUrl}${
-    title ? `&text=${encodedTitle}` : ""
-  }`;
-  const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
-  const mailtoHref = `mailto:?subject=${encodedSubject}&body=${encodedUrl}`;
+  const xHref = `https://twitter.com/intent/tweet?url=${encodeURIComponent(
+    conUtm(shareUrl, "x", "social", surface),
+  )}${title ? `&text=${encodedTitle}` : ""}`;
+  const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+    conUtm(shareUrl, "linkedin", "social", surface),
+  )}`;
+  const mailtoHref = `mailto:?subject=${encodedSubject}&body=${encodeURIComponent(
+    conUtm(shareUrl, "email", "email", surface),
+  )}`;
 
   return (
     <div ref={containerRef} className={`relative inline-block ${className ?? ""}`.trim()}>
