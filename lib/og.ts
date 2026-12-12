@@ -9,6 +9,7 @@
  */
 
 import { appendSignature } from "@/lib/og-sign";
+import { getProjects } from "@/lib/content";
 
 export function getBaseUrl(): string {
   return process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -157,26 +158,59 @@ export function buildDefaultOgUrl(params: {
 }
 
 /**
- * Construye URL OG para /about: las portadas de las piezas que lista la página
- * y cuántas hay publicadas. El resto del texto sale de los mensajes del hero.
+ * Las portadas de la tarjeta de perfil (home y /about): el caso más reciente de
+ * cada tema y, en el último lugar, lo último construido. Tres análisis y un
+ * producto, que es la frase del hero ("analizo el negocio y construyo el
+ * producto") dicha con la obra. Salen ordenadas por fecha, la más nueva
+ * primero.
+ *
+ * No son las cuatro más recientes a propósito: suelen ser de una misma serie
+ * (en diciembre de 2026 eran las cuatro de Despegar) y la grilla se leía como
+ * un solo tema.
+ */
+const PROFILE_COVERS = 4;
+
+export function profileCardCovers(locale: "es" | "en"): string[] {
+  const conPortada = getProjects(locale).filter((p) => p.cover);
+  const construida = conPortada.find((p) => p.kind === "build");
+  const temas = new Set<string>();
+  const analizadas = conPortada.filter((p) => {
+    if (p.kind === "build" || temas.has(p.topic)) return false;
+    temas.add(p.topic);
+    return true;
+  });
+  const cupo = construida ? PROFILE_COVERS - 1 : PROFILE_COVERS;
+  return [...analizadas.slice(0, cupo), ...(construida ? [construida] : [])]
+    .map((p) => buildCoverUrl(p.cover?.src.src))
+    .filter((url): url is string => Boolean(url));
+}
+
+/**
+ * Construye URL OG de perfil, para la home y /about: las portadas de
+ * `profileCardCovers` y cuántas piezas hay publicadas. El resto del texto sale
+ * de los mensajes del hero. `page` sólo cambia el rótulo de arriba, y se manda
+ * únicamente para la home: así la URL de /about no cambió al sumarse.
  */
 export function buildProfileOgUrl(params: {
-  covers: string[];
-  count: number;
   locale: "es" | "en";
+  page?: "home" | "about";
   theme?: "light" | "dark";
 }): string {
   const baseUrl = getBaseUrl();
+  const covers = profileCardCovers(params.locale);
   const searchParams = new URLSearchParams({
     template: "profile",
     locale: params.locale,
-    count: String(params.count),
+    count: String(getProjects(params.locale).length),
   });
+  if (params.page === "home") {
+    searchParams.set("page", "home");
+  }
   if (params.theme) {
     searchParams.set("theme", params.theme);
   }
-  if (params.covers.length > 0) {
-    searchParams.set("covers", params.covers.join(","));
+  if (covers.length > 0) {
+    searchParams.set("covers", covers.join(","));
   }
 
   return `${baseUrl}/api/og?${appendSignature(searchParams).toString()}`;

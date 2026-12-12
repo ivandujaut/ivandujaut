@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
 import { Hero } from "@/components/home/hero";
 import { Currently } from "@/components/home/currently";
 import { PublishedWork } from "@/components/home/published-work";
-import { buildDefaultOgUrl } from "@/lib/og";
+import { buildProfileOgUrl } from "@/lib/og";
 import { buildStaticAlternates, localePath, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { personSchema } from "@/lib/jsonld";
@@ -47,11 +47,10 @@ export async function generateMetadata({ params }: Props) {
   // no el oficio: lo que distingue el perfil son los análisis publicados.
   const description = PROFILE_DESCRIPTION[typedLocale];
 
-  const ogImageUrl = buildDefaultOgUrl({
-    title: ogTitle,
-    description,
-    locale: typedLocale,
-  });
+  // La misma tarjeta de perfil que /about (el hero al lado de la obra), con
+  // el rótulo del hero de la home en lugar de "Acerca de". Antes era la
+  // plantilla default: el nombre a 96px y la bajada, sin imagen.
+  const ogImageUrl = buildProfileOgUrl({ locale: typedLocale, page: "home" });
 
   const pageUrl = `${SITE_URL}${localePath(typedLocale, "/")}`;
 

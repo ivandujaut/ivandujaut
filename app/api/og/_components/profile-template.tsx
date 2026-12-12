@@ -12,8 +12,8 @@ const HERO = {
   en: enMessages.home.hero,
 } as const;
 
-/** El rótulo de arriba es el de la navegación, por la misma razón. */
-const EYEBROW = {
+/** En /about, el rótulo de arriba es el de la navegación, por la misma razón. */
+const ABOUT_LABEL = {
   es: esMessages.common.navigation.about,
   en: enMessages.common.navigation.about,
 } as const;
@@ -25,25 +25,36 @@ function countLabel(count: number, locale: "es" | "en") {
     : `${count} published cases and projects`;
 }
 
+/**
+ * Verde del punto de "Disponible": el `emerald-500` del hero, que también es el
+ * de "en vivo" en las tarjetas de los casos.
+ */
+const AVAILABLE_DOT = "#10b981";
+
 interface ProfileTemplateProps {
   covers?: string[];
   count?: number;
+  /** Sólo cambia el rótulo de arriba. */
+  page?: "home" | "about";
   locale?: "es" | "en";
   theme?: OgTheme;
 }
 
 /**
- * Tarjeta de /about.
+ * Tarjeta de perfil, para la home y /about.
  *
- * Antes /about usaba la plantilla default, que es sólo texto: el título de la
- * página a 96px y la bajada abajo. Era la única tarjeta del sitio sin imagen,
- * y la página que más necesita una, porque es la que se comparte para
- * presentarse.
+ * Antes las dos usaban la plantilla default, que es sólo texto: el título a
+ * 96px y la bajada abajo. Eran las únicas tarjetas del sitio sin imagen, y las
+ * que más se comparten para presentarse.
  *
- * El lado visual no es una foto (no hay una en el sitio) sino la obra: las
- * portadas de las cuatro piezas que la misma página lista en "Trabajo
- * publicado". Es el orden de /about desde el PR #206, el trabajo primero y el
- * CV como respaldo, llevado a la tarjeta. El bloque violeta desplazado detrás
+ * El lado visual no es una foto (no hay una en el sitio) sino la obra: cuatro
+ * portadas elegidas en `profileCardCovers` (`lib/og.ts`). Es el orden de /about
+ * desde el PR #206, el trabajo primero y el CV como respaldo, llevado a la
+ * tarjeta.
+ *
+ * Lo único que distingue a las dos es el rótulo de arriba: en /about,
+ * "Acerca de"; en la home, lo que el hero muestra al lado del nombre
+ * ("Argentina", y "Disponible" con el punto verde). El bloque violeta desplazado detrás
  * es el mismo de las tarjetas de los casos, para que se lean como una familia.
  *
  * Con menos de cuatro portadas la grilla se arma con las que haya; sin
@@ -52,6 +63,7 @@ interface ProfileTemplateProps {
 export function ProfileTemplate({
   covers = [],
   count,
+  page = "about",
   locale = "es",
   theme = "light",
 }: ProfileTemplateProps) {
@@ -74,8 +86,11 @@ export function ProfileTemplate({
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <Logo theme={theme} />
-            <span
+            <div
               style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 16,
                 fontSize: 18,
                 color: tokens.fgMuted,
                 fontFamily: "ChivoMono",
@@ -83,8 +98,26 @@ export function ProfileTemplate({
                 letterSpacing: "0.04em",
               }}
             >
-              {EYEBROW[locale].toUpperCase()}
-            </span>
+              {page === "home" ? (
+                <div style={{ display: "flex", alignItems: "center" }}>
+                  <span style={{ marginRight: 20 }}>{hero.location.toUpperCase()}</span>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        width: 10,
+                        height: 10,
+                        borderRadius: 5,
+                        background: AVAILABLE_DOT,
+                      }}
+                    />
+                    <span>{hero.available.toUpperCase()}</span>
+                  </div>
+                </div>
+              ) : (
+                <span>{ABOUT_LABEL[locale].toUpperCase()}</span>
+              )}
+            </div>
           </div>
 
           <div style={{ display: "flex", flex: 1, minHeight: 24 }} />

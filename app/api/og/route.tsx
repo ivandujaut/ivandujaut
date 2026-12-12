@@ -16,7 +16,7 @@ export const runtime = "nodejs";
  * Templates disponibles:
  *   - post:    para blog posts (title, description, date, readingTime, tags, coverUrl)
  *   - project: para projects (title, description, stack, status, coverUrl)
- *   - profile: /about (covers, count)
+ *   - profile: home y /about (covers, count, page)
  *   - default: genérico (title, description, label, coverUrl)
  *
  * Si no se pasa template o es desconocido, usa "default".
@@ -113,6 +113,7 @@ function renderTemplate(template: string, params: URLSearchParams) {
         <ProfileTemplate
           covers={parseList(params.get("covers"))}
           count={parseCount(params.get("count"))}
+          page={params.get("page") === "home" ? "home" : "about"}
           locale={parseLocale(params.get("locale"))}
           theme={parseTheme(params.get("theme"))}
         />
