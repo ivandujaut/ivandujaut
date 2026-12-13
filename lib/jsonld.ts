@@ -104,7 +104,9 @@ export function personSchema(locale: Locale) {
  * cruza páginas sigue siendo la misma entidad que declara la home.
  *
  * `dateModified` existe porque es la señal de frescura que un motor usa para
- * decidir si vuelve a leer la página.
+ * decidir si vuelve a leer la página. Tiene que llegar como fecha y hora ISO
+ * 8601 con zona horaria (`2026-11-19T00:00:00-03:00`): Google rechaza el día
+ * solo en este campo.
  */
 export function profilePageSchema(locale: Locale, dateModified: string) {
   return {
