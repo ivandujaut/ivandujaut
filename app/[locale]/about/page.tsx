@@ -90,8 +90,13 @@ export default async function AboutPage({ params }: Props) {
  * cada despliegue le dice a los motores que la página cambió, y la señal deja
  * de significar nada. Hay que subirla cuando cambie el texto, no cuando
  * cambie el CSS.
+ *
+ * Va con hora y zona horaria, no sólo el día. `ProfilePage.dateModified` es un
+ * `DateTime`, y el 13/12/2026 Search Console marcó "2026-11-19" como "valor de
+ * fecha y hora no válido": con la fecha sola, Google no la acepta. Al subirla,
+ * mantener el formato `AAAA-MM-DDT00:00:00-03:00` (hora de Argentina).
  */
-const ACTUALIZADA = "2026-11-19";
+const ACTUALIZADA = "2026-11-19T00:00:00-03:00";
 
 const ABOUT_LIMIT = 4;
 
