@@ -17,6 +17,7 @@ import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, localePath } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
 import { PROFILE_DESCRIPTION } from "@/lib/profile";
+import { buildProfileOgUrl } from "@/lib/og";
 
 /**
  * Layout raíz del sitio: el que renderiza `<html>` y `<body>`.
@@ -77,6 +78,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
+  // La tarjeta de perfil, la misma de /about. Tiene que salir de un helper de
+  // `lib/og.ts`: desde el PR #385 /api/og responde 403 a toda URL sin firma, y
+  // la que estaba escrita acá a mano dejó de cargar.
+  const ogImage = buildProfileOgUrl({
+    locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
+  });
+
   // La metadata de marca vivía en el layout de arriba. Baja acá entera porque
   // este archivo pasó a ser la raíz; cada página la pisa con la suya.
   const base: Metadata = {
@@ -103,7 +111,7 @@ export async function generateMetadata({
       siteName: "Iván Dujaut",
       images: [
         {
-          url: `${baseUrl}/api/og?title=Iván+Dujaut&subtitle=Portfolio`,
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: "Iván Dujaut",
@@ -114,7 +122,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: "Iván Dujaut",
-      images: [`${baseUrl}/api/og?title=Iván+Dujaut&subtitle=Portfolio`],
+      images: [ogImage],
     },
   };
 
