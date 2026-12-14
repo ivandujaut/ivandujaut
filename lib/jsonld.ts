@@ -1,5 +1,6 @@
 import { SITE_URL, type Locale } from "@/lib/seo";
 import { PROFILE_DESCRIPTION } from "@/lib/profile";
+import { buildProfileOgUrl } from "@/lib/og";
 
 const PERSON_ID = `${SITE_URL}/#person`;
 
@@ -10,7 +11,10 @@ export function personSchema(locale: Locale) {
     "@id": PERSON_ID,
     name: "Iván Dujaut",
     url: SITE_URL,
-    image: `${SITE_URL}/api/og?title=Iv%C3%A1n+Dujaut&subtitle=Portfolio&locale=${locale}`,
+    // La misma tarjeta firmada que la home declara como og:image. Una URL de
+    // /api/og sin `sig` responde 403, y hasta el 14/12/2026 esta lo era: Google
+    // la levantaba del dato estructurado y la informaba como bloqueada (403).
+    image: buildProfileOgUrl({ locale, page: "home" }),
     // Hasta el 14/10/2026 era "Product Engineer", el cargo en Prizmstack. Ese
     // contrato termina en octubre de 2026 y el CV pasó a encabezar con "AI
     // Product Manager", así que el campo sigue al CV: es como Iván se presenta,
