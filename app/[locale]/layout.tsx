@@ -83,9 +83,7 @@ export async function generateMetadata({
   // 403 a una URL sin `sig`. Hasta el 14/12/2026 era una URL armada a mano y
   // sin firma, y Search Console la informó como "Bloqueada por acceso
   // prohibido (403)" en cuanto Google empezó a bajar las imágenes de /api/og.
-  const ogLocale = (hasLocale(routing.locales, locale) ? locale : routing.defaultLocale) as
-    | "es"
-    | "en";
+  const ogLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   const defaultOgImage = buildDefaultOgUrl({ title: "Iván Dujaut", locale: ogLocale });
 
   // La metadata de marca vivía en el layout de arriba. Baja acá entera porque
