@@ -13,6 +13,12 @@ updates:
       # ESLint 10 todavía no es compatible con eslint-config-next
       - dependency-name: "eslint"
         versions: ["10.x"]
+      # TypeScript 7 todavía no es compatible con eslint-config-next ni con
+      # typescript-eslint: los dos piden "typescript": ">=4.8.4 <6.1.0" (al
+      # 21/12/2026, también en sus últimas versiones), y `npm ci` corta con
+      # ERESOLVE. Sacar este ignore cuando eslint-config-next acepte la 7.
+      - dependency-name: "typescript"
+        versions: ["7.x"]
     open-pull-requests-limit: 5
     # Agrupa updates relacionados en un solo PR
     groups:
