@@ -87,7 +87,11 @@ export async function PublishedWork({ locale }: PublishedWorkProps) {
               alt={imagen.alt}
               width={imagen.width}
               height={imagen.height}
-              sizes="(max-width: 768px) 100vw, 672px"
+              // El ancho real: la columna es `max-w-2xl` (672px) con `px-6` a
+              // cada lado, así que hasta 720px de pantalla la imagen ocupa el
+              // ancho menos 48px. Con `100vw` el celular de Lighthouse (412px
+              // a 1,75x) pedía la variante de 750 para mostrar 364px.
+              sizes="(max-width: 720px) calc(100vw - 48px), 672px"
               // Es el LCP de la home en escritorio. `priority` está deprecado
               // en Next 16: para una imagen que ya está en el HTML inicial, la
               // recomendación es cargarla sin esperar al viewport y pedirla con
