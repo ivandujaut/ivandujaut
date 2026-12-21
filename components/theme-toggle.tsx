@@ -4,22 +4,24 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ComputerIcon, Sun03Icon } from "@hugeicons/core-free-icons";
-import { AnimateIcon } from "@/components/animate-ui/icons/icon";
-import { Sun } from "@/components/animate-ui/icons/sun";
-import { Moon } from "@/components/animate-ui/icons/moon";
+import { Sun03Icon } from "@hugeicons/core-free-icons";
+import { StaticMoon, StaticSun } from "@/components/animate-ui/icons/static";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { crearCargaDiferida } from "@/lib/carga-diferida";
+import { useMenuDiferido } from "@/hooks/use-menu-diferido";
+
+/**
+ * El menú (Radix) y los íconos animados (`motion`) entran después del `load`,
+ * igual que el selector de idioma: ver `hooks/use-menu-diferido.ts`. Mientras
+ * tanto el botón muestra el sol o la luna estáticos, el mismo dibujo en reposo.
+ */
+const menu = crearCargaDiferida(() => import("@/components/theme-toggle-menu"));
 
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const t = useTranslations("common.theme");
+  const { modulo, triggerProps, defaultOpen, focusTrigger } = useMenuDiferido(menu);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -36,53 +38,19 @@ export function ThemeToggle() {
     );
   }
 
+  if (modulo) {
+    return <modulo.ThemeToggleMenu defaultOpen={defaultOpen} focusTrigger={focusTrigger} />;
+  }
+
   const isDark = resolvedTheme === "dark";
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        {/* `AnimateIcon asChild` mueve el trigger de la animación al botón
-            entero: el icono mide 18px dentro de un target de 36px, así que
-            animar solo al pasar por el SVG dejaría media zona muerta. */}
-        <AnimateIcon animateOnHover asChild>
-          <Button variant="ghost" size="icon" aria-label={t("label")}>
-            {isDark ? <Moon size={18} strokeWidth={1.5} /> : <Sun size={18} strokeWidth={1.5} />}
-          </Button>
-        </AnimateIcon>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <AnimateIcon animateOnHover asChild>
-          <DropdownMenuItem onClick={() => setTheme("light")}>
-            <Sun size={16} strokeWidth={1.5} />
-            <span>{t("light")}</span>
-            {theme === "light" && (
-              <span aria-hidden className="ml-auto text-xs text-muted-foreground">
-                ✓
-              </span>
-            )}
-          </DropdownMenuItem>
-        </AnimateIcon>
-        <AnimateIcon animateOnHover asChild>
-          <DropdownMenuItem onClick={() => setTheme("dark")}>
-            <Moon size={16} strokeWidth={1.5} />
-            <span>{t("dark")}</span>
-            {theme === "dark" && (
-              <span aria-hidden className="ml-auto text-xs text-muted-foreground">
-                ✓
-              </span>
-            )}
-          </DropdownMenuItem>
-        </AnimateIcon>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
-          <HugeiconsIcon icon={ComputerIcon} size={16} strokeWidth={1.5} />
-          <span>{t("system")}</span>
-          {theme === "system" && (
-            <span aria-hidden className="ml-auto text-xs text-muted-foreground">
-              ✓
-            </span>
-          )}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Button variant="ghost" size="icon" aria-label={t("label")} {...triggerProps}>
+      {isDark ? (
+        <StaticMoon size={18} strokeWidth={1.5} />
+      ) : (
+        <StaticSun size={18} strokeWidth={1.5} />
+      )}
+    </Button>
   );
 }
