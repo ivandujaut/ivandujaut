@@ -61,7 +61,24 @@ const alegreya = Alegreya({
   variable: "--font-serif",
   subsets: ["latin"],
   display: "swap",
-  style: ["normal", "italic"],
+  style: "normal",
+});
+
+/*
+ * La cursiva va en otra llamada para que no se precargue. Con las dos en la
+ * misma, Next metía los dos archivos en `<link rel="preload">` con prioridad
+ * alta, y la cursiva (44 KB) bajaba en celular compitiendo con la portada, que
+ * es el LCP, aunque arriba del pliegue no hay nada en cursiva. Las dos llamadas
+ * declaran la misma familia ("Alegreya"), así que el navegador las une en una
+ * sola: `font-style: italic` encuentra su archivo y lo pide cuando lo necesita.
+ * Su `variable` no la lee nadie; está para que la llamada no quede sin uso.
+ */
+const alegreyaItalica = Alegreya({
+  variable: "--font-serif-italic",
+  subsets: ["latin"],
+  display: "swap",
+  style: "italic",
+  preload: false,
 });
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -182,7 +199,7 @@ export default async function LocaleLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${archivo.variable} ${chivoMono.variable} ${alegreya.variable} antialiased`}
+        className={`${archivo.variable} ${chivoMono.variable} ${alegreya.variable} ${alegreyaItalica.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"
