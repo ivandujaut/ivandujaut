@@ -2,9 +2,11 @@ import { Fragment, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { GithubIcon, LinkedinIcon, Mail01Icon } from "@hugeicons/core-free-icons";
-import { AnimateIcon } from "@/components/animate-ui/icons/icon";
-import { ArrowRight } from "@/components/animate-ui/icons/arrow-right";
-import { Download } from "@/components/animate-ui/icons/download";
+import {
+  DeferredAnimateIcon,
+  DeferredArrowRight,
+  DeferredDownload,
+} from "@/components/animate-ui/icons/deferred";
 import { ObfuscatedEmailTrigger } from "@/components/common/obfuscated-email-trigger";
 import { Link } from "@/i18n/navigation";
 import { CV_PAGE } from "@/lib/cv";
@@ -100,17 +102,22 @@ export function Hero() {
             `children.type` antes de su propio `isValidElement`, y revienta con
             "Cannot read properties of undefined (reading 'displayName')".
             La variante con wrapper (un span) capta el hover igual por burbujeo.
-            En componentes con "use client" `asChild` sí funciona. */}
-        <AnimateIcon animateOnHover className="inline-flex">
+            En componentes con "use client" `asChild` sí funciona.
+
+            La versión diferida (desde el 21/12/2026) pinta las flechas
+            estáticas y trae `motion` después del `load`: importado directo,
+            sus 90 KB bajaban antes que la portada, que es el LCP en celular.
+            La animación al pasar el mouse es la misma. */}
+        <DeferredAnimateIcon animateOnHover className="inline-flex">
           <Link
             href="/projects"
             className="inline-flex items-center gap-1.5 rounded-md border border-transparent bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
           >
             <span>{t("ctas.work")}</span>
-            <ArrowRight size={16} strokeWidth={1.5} aria-hidden />
+            <DeferredArrowRight size={16} strokeWidth={1.5} aria-hidden />
           </Link>
-        </AnimateIcon>
-        <AnimateIcon animateOnHover className="inline-flex">
+        </DeferredAnimateIcon>
+        <DeferredAnimateIcon animateOnHover className="inline-flex">
           <Link
             href={CV_PAGE}
             target="_blank"
@@ -121,10 +128,10 @@ export function Hero() {
             // con borde fino se percibía más bajo aunque mida lo mismo.
             className="inline-flex items-center gap-1.5 rounded-md border border-foreground/15 bg-foreground/7 px-4 py-2 text-sm transition-colors hover:bg-foreground/12"
           >
-            <Download size={16} strokeWidth={1.5} aria-hidden />
+            <DeferredDownload size={16} strokeWidth={1.5} aria-hidden />
             <span>{t("ctas.cv")}</span>
           </Link>
-        </AnimateIcon>
+        </DeferredAnimateIcon>
       </div>
 
       <div className="mt-6 flex items-center gap-3">
