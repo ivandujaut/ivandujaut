@@ -3,6 +3,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
 import { conPostHog, isAnalyticsEnabled, posthogListo } from "@/lib/analytics";
+import { cuandoTermineDeCargar } from "@/lib/carga-diferida";
 
 /**
  * Inicializa PostHog y emite los pageviews.
@@ -53,28 +54,6 @@ function PostHogPageview() {
   }, [pathname, searchParams]);
 
   return null;
-}
-
-/**
- * Corre `fn` cuando la página terminó de cargar y el hilo principal está libre.
- * El `timeout` pone un techo: en un celular ocupado `requestIdleCallback` puede
- * tardar mucho, y la medición no puede esperar indefinidamente. Safari no tiene
- * `requestIdleCallback`; ahí alcanza con salir del evento `load`.
- */
-function cuandoTermineDeCargar(fn: () => void): () => void {
-  let idle: number | undefined;
-  let timer: number | undefined;
-  const programar = () => {
-    if ("requestIdleCallback" in window) idle = window.requestIdleCallback(fn, { timeout: 3000 });
-    else timer = setTimeout(fn, 0) as unknown as number;
-  };
-  if (document.readyState === "complete") programar();
-  else window.addEventListener("load", programar, { once: true });
-  return () => {
-    window.removeEventListener("load", programar);
-    if (idle !== undefined) window.cancelIdleCallback(idle);
-    if (timer !== undefined) clearTimeout(timer);
-  };
 }
 
 /** Un solo `init` por carga, aunque el efecto corra dos veces (Strict Mode). */
