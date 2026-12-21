@@ -59,6 +59,8 @@ export function PitchTracker({ company, page = "main" }: PitchTrackerProps) {
     // init se descarta sin aviso. Pasó en producción el 17/11/2026: llegaban las
     // secciones y los hitos, que se disparan más tarde, y ninguna vista. El
     // timeout corre cuando ya se vaciaron todos los efectos del mismo commit.
+    // Desde el 21/12/2026 ya no hace falta (`track` espera al `init` en una
+    // cola, ver `lib/analytics.ts`), pero tampoco molesta.
     const timeoutVista = window.setTimeout(() => {
       if (unaVez("viewed")) track("pitch_viewed", base);
     }, 0);
