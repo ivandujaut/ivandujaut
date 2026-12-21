@@ -6,8 +6,36 @@
  * Todo es no-op si falta `NEXT_PUBLIC_POSTHOG_KEY` (desarrollo local, previews
  * sin configurar). Medir de menos es preferible a romper la página por una
  * variable ausente.
+ *
+ * `posthog-js` no se importa acá: entra con `import()` desde `PostHogProvider`
+ * cuando la página ya cargó (ver ahí por qué). Sólo se importa el tipo, que no
+ * suma bytes al bundle.
  */
-import posthog from "posthog-js";
+import type { PostHog } from "posthog-js";
+
+/**
+ * El cliente ya inicializado, cuando llegue.
+ *
+ * Hasta el 21/12/2026 `posthog-js` se importaba estático y los eventos emitidos
+ * antes del `init` se descartaban sin aviso (ver el comentario de
+ * `PitchTracker`). Con la carga diferida esa ventana pasó a ser de segundos, así
+ * que ahora todo lo que se emite antes queda esperando esta promesa y sale en el
+ * mismo orden en que se pidió.
+ */
+let resolverCliente: (cliente: PostHog) => void = () => {};
+const cliente = new Promise<PostHog>((resolve) => {
+  resolverCliente = resolve;
+});
+
+/** Lo llama `PostHogProvider` una sola vez, después del `init`. */
+export function posthogListo(instancia: PostHog): void {
+  resolverCliente(instancia);
+}
+
+/** Corre `fn` con el cliente ya inicializado; si todavía no está, espera. */
+export function conPostHog(fn: (cliente: PostHog) => void): void {
+  void cliente.then(fn);
+}
 
 /**
  * Eventos del portfolio. La lista es cerrada a propósito: un string libre en
@@ -218,5 +246,12 @@ export function track(
   options?: TrackOptions,
 ): void {
   if (!isAnalyticsEnabled()) return;
-  posthog.capture(event, properties, options);
+  // La URL y la hora se toman ahora y no cuando sale el evento: si espera en la
+  // cola de `conPostHog`, PostHog las leería segundos después, quizá con el
+  // lector ya en otra página.
+  const $current_url = window.location.href;
+  const timestamp = new Date();
+  conPostHog((posthog) =>
+    posthog.capture(event, { $current_url, ...properties }, { ...options, timestamp }),
+  );
 }
