@@ -1,64 +1,31 @@
 "use client";
 
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { TranslateIcon } from "@hugeicons/core-free-icons";
-import { useRouter, usePathname } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { crearCargaDiferida } from "@/lib/carga-diferida";
+import { useMenuDiferido } from "@/hooks/use-menu-diferido";
 
-const PREFERENCE_COOKIE = "language-preference";
-
-function setCookie(name: string, value: string, maxAgeSeconds: number) {
-  document.cookie = `${name}=${encodeURIComponent(value)}; max-age=${maxAgeSeconds}; path=/; samesite=lax`;
-}
+/**
+ * Radix (el `DropdownMenu`) pesa unos 118 KB sin comprimir y está en el navbar
+ * de todas las páginas. Importado directo bajaba antes que la portada de la
+ * home, que es el LCP en celular. El botón se pinta acá, sin Radix, y el menú
+ * entra después del `load` (ver `hooks/use-menu-diferido.ts`).
+ */
+const menu = crearCargaDiferida(() => import("@/components/i18n/language-switcher-menu"));
 
 export function LanguageSwitcher() {
-  const router = useRouter();
-  const pathname = usePathname();
-  const currentLocale = useLocale();
   const t = useTranslations("common.language");
+  const { modulo, triggerProps, defaultOpen, focusTrigger } = useMenuDiferido(menu);
 
-  function handleSelect(locale: "es" | "en") {
-    if (locale === currentLocale) return;
-
-    // Guardar preferencia para que el banner de sugerencia no aparezca más
-    setCookie(PREFERENCE_COOKIE, locale, 60 * 60 * 24 * 365);
-
-    // Navegar a la versión en el idioma elegido
-    router.replace(pathname, { locale });
+  if (modulo) {
+    return <modulo.LanguageSwitcherMenu defaultOpen={defaultOpen} focusTrigger={focusTrigger} />;
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={t("label")}>
-          <HugeiconsIcon icon={TranslateIcon} size={18} strokeWidth={1.5} />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => handleSelect("es")}>
-          <span>{t("spanish")}</span>
-          {currentLocale === "es" && (
-            <span aria-hidden className="ml-auto text-xs text-muted-foreground">
-              ✓
-            </span>
-          )}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => handleSelect("en")}>
-          <span>{t("english")}</span>
-          {currentLocale === "en" && (
-            <span aria-hidden className="ml-auto text-xs text-muted-foreground">
-              ✓
-            </span>
-          )}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Button variant="ghost" size="icon" aria-label={t("label")} {...triggerProps}>
+      <HugeiconsIcon icon={TranslateIcon} size={18} strokeWidth={1.5} />
+    </Button>
   );
 }
