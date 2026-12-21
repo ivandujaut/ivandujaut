@@ -62,9 +62,20 @@ let iniciado = false;
 async function iniciarPostHog(key: string) {
   if (iniciado) return;
   iniciado = true;
-  const { default: posthog } = await import("posthog-js");
+  // Bundle "slim" con sólo las extensiones que este sitio usa. El completo trae
+  // autocapture, encuestas, flags, experimentos, errores, logs y web vitals,
+  // todo apagado más abajo o sin uso en el proyecto (la config remota dice
+  // `hasFeatureFlags: false` y la grabación no tiene flag vinculado). Medido el
+  // 21/12/2026 en el build: 117 KB por la red el completo contra 70 KB así, y
+  // en Lighthouse su evaluación era una de las dos tareas largas que sumaban el
+  // TBT de 200 ms en móvil (la otra es la grabadora de sesiones). Si algún día
+  // se prende una función de la lista de arriba, hay que
+  // sumar su paquete de `extension-bundles` en `lib/posthog-cliente.ts` o no va
+  // a hacer nada.
+  const { default: posthog, extensiones } = await import("@/lib/posthog-cliente");
 
   posthog.init(key, {
+    extensionClasses: extensiones,
     // Proxy en el propio dominio (ver los rewrites de `next.config.ts`): sin
     // esto los bloqueadores se comen buena parte del tráfico técnico, que es
     // justamente el perfil que interesa medir.
