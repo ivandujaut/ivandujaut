@@ -80,7 +80,13 @@ export async function PublishedWork({ locale }: PublishedWorkProps) {
         data-ph-slug={lead.slug}
         data-ph-surface="home-lead"
       >
-        <article>
+        {/* En celular la portada va después del texto. Arriba del texto
+            ocupaba 364x204px a la vista del teléfono de Lighthouse, el doble
+            que el titular de la home, y era el LCP: llegaba en 1,8 a 2,3 s
+            porque compite por la red con las fuentes y el JS. Abajo queda casi
+            entera bajo el pliegue y el LCP pasa a ser texto, que pinta con el
+            FCP. En pantallas anchas la portada sigue primero. */}
+        <article className="flex flex-col">
           {imagen && (
             <Image
               src={imagen.src}
@@ -101,11 +107,11 @@ export async function PublishedWork({ locale }: PublishedWorkProps) {
               {...(imagen.blurDataURL
                 ? { placeholder: "blur" as const, blurDataURL: imagen.blurDataURL }
                 : {})}
-              className="mb-3 h-auto w-full rounded-lg border border-border"
+              className="order-last mt-3 h-auto w-full rounded-lg border border-border sm:order-first sm:mt-0 sm:mb-3"
             />
           )}
 
-          <span className="mb-2 inline-flex flex-wrap gap-1.5">
+          <span className="mb-2 inline-flex flex-wrap gap-1.5 self-start">
             <KindBadge kind={lead.kind} />
           </span>
           <ViewTransition name={`project-title-${lead.slug}`} share="morph">
