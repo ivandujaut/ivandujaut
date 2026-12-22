@@ -13,7 +13,8 @@ import { RevealObserver } from "@/components/motion/reveal-observer";
 import { REVEAL_BOOT } from "@/lib/reveal-boot";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
-import { setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { mensajesDeCliente } from "@/i18n/client-messages";
 import { SITE_URL, localePath } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
 import { PROFILE_DESCRIPTION } from "@/lib/profile";
@@ -189,6 +190,7 @@ export default async function LocaleLayout({
 
   // Habilitar renderizado estático con el locale activo
   setRequestLocale(idioma);
+  const mensajes = await getMessages();
 
   return (
     <html lang={idioma} suppressHydrationWarning>
@@ -207,7 +209,7 @@ export default async function LocaleLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NextIntlClientProvider>
+          <NextIntlClientProvider messages={mensajesDeCliente(mensajes)}>
             <SkipToContent />
             <LanguageSuggestionBanner />
             <Navbar />
