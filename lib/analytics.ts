@@ -9,9 +9,9 @@
  *
  * `posthog-js` no se importa acá: entra con `import()` desde `PostHogProvider`
  * cuando la página ya cargó (ver ahí por qué). Sólo se importa el tipo, que no
- * suma bytes al bundle.
+ * suma bytes al bundle. Sale del bundle "slim", que es el que se carga.
  */
-import type { PostHog } from "posthog-js";
+import type { PostHog } from "posthog-js/dist/module.slim";
 
 /**
  * El cliente ya inicializado, cuando llegue.
