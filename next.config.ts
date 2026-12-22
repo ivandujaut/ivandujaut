@@ -2,7 +2,17 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { RESEARCH_ENABLED } from "./lib/features";
 
-const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
+const withNextIntl = createNextIntlPlugin({
+  requestConfig: "./i18n/request.ts",
+  experimental: {
+    // Los mensajes se compilan en el build y el navegador recibe el formateador
+    // sin el parser de ICU (`intl-messageformat` y `@formatjs/*`), que era el
+    // código propio más pesado de la carga inicial después del framework. Los
+    // textos planos quedan como texto, así que los que leen el JSON directo
+    // (RSS, imágenes OG, el 404 global) siguen igual.
+    messages: { path: "./messages", format: "json", locales: "infer", precompile: true },
+  },
+});
 
 class VeliteWebpackPlugin {
   static started = false;
