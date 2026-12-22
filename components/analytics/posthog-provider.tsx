@@ -36,6 +36,14 @@ import { cuandoTermineDeCargar } from "@/lib/carga-diferida";
  *   94 en móvil con un LCP de 3,0 s (12/12/2026) y anotaba los dos archivos como
  *   JavaScript sin usar. Lo que se emite antes del `init` no se pierde: espera
  *   en la cola de `conPostHog` (`lib/analytics.ts`).
+ * - **El replay arranca con el primer gesto.** La grabadora (83 KB más el
+ *   snapshot completo del DOM) era la tarea larga más pesada después de la
+ *   carga: dos tercios del TBT de 200 ms que medía PageSpeed (21/12/2026). Se
+ *   espera al primer scroll, toque, clic o tecla. Lo que se pierde son las
+ *   visitas que se van sin tocar nada, cuyo replay era una pantalla quieta; el
+ *   `$pageview` de esas visitas sigue llegando. El arranque va en un momento
+ *   ocioso después del gesto, para no sumarle el snapshot a la respuesta del
+ *   clic.
  */
 function PostHogPageview() {
   const pathname = usePathname();
@@ -54,6 +62,34 @@ function PostHogPageview() {
   }, [pathname, searchParams]);
 
   return null;
+}
+
+/**
+ * Gestos que cuentan como "la persona está usando la página". El scroll va
+ * porque leer un caso es, sobre todo, scrollear; `touchstart` y `wheel` lo
+ * adelantan un poco en celular y en escritorio.
+ */
+const GESTOS = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
+
+/** Corre `fn` una sola vez, con el primer gesto. Devuelve la limpieza. */
+function alPrimerGesto(fn: () => void): () => void {
+  const quitar = () => {
+    for (const gesto of GESTOS) window.removeEventListener(gesto, alGesto, { capture: true });
+  };
+  function alGesto() {
+    quitar();
+    fn();
+  }
+  for (const gesto of GESTOS) {
+    window.addEventListener(gesto, alGesto, { capture: true, passive: true });
+  }
+  return quitar;
+}
+
+/** `requestIdleCallback` con techo de 1 s; en Safari, la tarea siguiente. */
+function cuandoEsteOcioso(fn: () => void) {
+  if ("requestIdleCallback" in window) window.requestIdleCallback(fn, { timeout: 1000 });
+  else setTimeout(fn, 0);
 }
 
 /** Un solo `init` por carga, aunque el efecto corra dos veces (Strict Mode). */
@@ -86,7 +122,8 @@ async function iniciarPostHog(key: string) {
     person_profiles: "identified_only",
     autocapture: false,
     capture_pageview: false,
-    disable_session_recording: false,
+    // Apagado al iniciar: lo prende `alPrimerGesto` (ver arriba por qué).
+    disable_session_recording: true,
     session_recording: {
       // Enmascarado total del contenido. `maskTextSelector: "*"` alcanza a
       // todo el texto de la página, no solo a los inputs: la grabación queda
@@ -151,7 +188,16 @@ export function PostHogProvider() {
     // no lleguen a cargar la librería ni a emitir el `$pageview`.
     if (!key || !isAnalyticsEnabled()) return;
 
-    return cuandoTermineDeCargar(() => void iniciarPostHog(key));
+    const cancelarCarga = cuandoTermineDeCargar(() => void iniciarPostHog(key));
+    // Se escucha desde ya, no después del `init`: si el gesto llega antes de
+    // que PostHog termine de cargar, `conPostHog` lo guarda hasta entonces.
+    const cancelarGesto = alPrimerGesto(() =>
+      conPostHog((posthog) => cuandoEsteOcioso(() => posthog.startSessionRecording())),
+    );
+    return () => {
+      cancelarCarga();
+      cancelarGesto();
+    };
   }, []);
 
   // `useSearchParams` obliga a un límite de Suspense o toda la página se vuelve
