@@ -21,6 +21,13 @@ interface PostListItemProps {
   cover?: PostCover;
   /** Va a PostHog como `surface` del evento `card_click`. */
   surface: "blog-index";
+  /**
+   * La primera tarjeta de /blog. Su portada es el LCP en celular: se pide sin
+   * esperar al viewport y con prioridad alta. Con `lazy` el navegador la
+   * descubría recién después del layout (PageSpeed móvil: 99, LCP 2,1 s, el
+   * 22/12/2026). Mismo arreglo que "Empezá por acá" en /projects.
+   */
+  destacada?: boolean;
 }
 
 /**
@@ -45,6 +52,7 @@ export function PostListItem({
   readingTime,
   cover,
   surface,
+  destacada = false,
 }: PostListItemProps) {
   const publishedAt = new Date(date).toLocaleDateString(locale, {
     month: "short",
@@ -71,7 +79,9 @@ export function PostListItem({
               width={cover.width}
               height={cover.height}
               aria-hidden
-              loading="lazy"
+              {...(destacada
+                ? { loading: "eager" as const, fetchPriority: "high" as const }
+                : { loading: "lazy" as const })}
               sizes="(min-width: 640px) 320px, 100vw"
               className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               {...(cover.blurDataURL

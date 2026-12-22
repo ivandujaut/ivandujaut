@@ -95,6 +95,7 @@ export default async function BlogPage({ params }: Props) {
                 {postsByYear[year].map((post) => (
                   <PostListItem
                     key={post.slug}
+                    destacada={post.slug === postsByYear[years[0]]?.[0]?.slug}
                     slug={post.slug}
                     title={post.title}
                     description={post.description}
