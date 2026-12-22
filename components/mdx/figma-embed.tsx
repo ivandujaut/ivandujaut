@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon, BrushIcon } from "@hugeicons/core-free-icons";
 
@@ -32,6 +32,12 @@ interface FigmaEmbedProps {
  * frames instead of embedding the live iframe (load weight + Figma chrome).
  * Reach for `<FrameGrid>` first; use this when interactivity is the point
  * (prototype demos, click-through flows).
+ *
+ * El iframe se crea recién cuando el marco está por entrar en pantalla.
+ * `loading="lazy"` no alcanzaba: Chrome carga igual los iframes que están a
+ * menos de ~1250px del viewport, y el visor de Figma son casi 6 MB de JS. En
+ * /projects/investor-mode eso dejaba PageSpeed móvil en 61, con 2,95 s de
+ * bloqueo del hilo principal (21/12/2026).
  */
 export function FigmaEmbed({
   url,
@@ -42,6 +48,26 @@ export function FigmaEmbed({
   fullBleed = false,
 }: FigmaEmbedProps) {
   const [loaded, setLoaded] = useState(false);
+  const [cerca, setCerca] = useState(false);
+  const marco = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const nodo = marco.current;
+    if (!nodo) return;
+    // Media pantalla de anticipación: el visor tarda 1 a 2 s en arrancar y
+    // el esqueleto de "Loading Figma…" cubre lo que falte.
+    const observer = new IntersectionObserver(
+      (entradas) => {
+        if (entradas.some((e) => e.isIntersecting)) {
+          setCerca(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "50% 0px" },
+    );
+    observer.observe(nodo);
+    return () => observer.disconnect();
+  }, []);
 
   const embedSrc = `https://www.figma.com/embed?embed_host=ivandujaut&url=${encodeURIComponent(url)}`;
 
@@ -87,7 +113,7 @@ export function FigmaEmbed({
             <HugeiconsIcon icon={ArrowUpRight01Icon} size={12} strokeWidth={1.5} aria-hidden />
           </a>
         </div>
-        <div className="relative" style={height ? { height } : { aspectRatio: aspect }}>
+        <div ref={marco} className="relative" style={height ? { height } : { aspectRatio: aspect }}>
           {!loaded && (
             <div
               aria-hidden
@@ -102,15 +128,16 @@ export function FigmaEmbed({
               <span className="font-mono text-xs uppercase tracking-wider">Loading Figma…</span>
             </div>
           )}
-          <iframe
-            src={embedSrc}
-            title={title}
-            loading="lazy"
-            allow="fullscreen"
-            allowFullScreen
-            onLoad={() => setLoaded(true)}
-            className="absolute inset-0 block h-full w-full border-0"
-          />
+          {cerca && (
+            <iframe
+              src={embedSrc}
+              title={title}
+              allow="fullscreen"
+              allowFullScreen
+              onLoad={() => setLoaded(true)}
+              className="absolute inset-0 block h-full w-full border-0"
+            />
+          )}
         </div>
       </div>
       {caption && (
