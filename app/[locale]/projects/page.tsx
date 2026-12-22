@@ -154,7 +154,7 @@ export default async function ProjectsPage({ params }: Props) {
                 empezar a leer el sitio, no la más nueva de un mercado, así que
                 sigue estando cuando el visitante cambia de mercado. */}
             <div className="rise-in">
-              <ProjectCard project={entry} locale={typedLocale} minutos={minutos} />
+              <ProjectCard project={entry} locale={typedLocale} minutos={minutos} destacada />
             </div>
           </section>
         )}
@@ -178,10 +178,12 @@ function ProjectCard({
   project,
   locale,
   minutos,
+  destacada = false,
 }: {
   project: ReturnType<typeof getProjects>[number];
   locale: "es" | "en";
   minutos: (count?: number) => string | undefined;
+  destacada?: boolean;
 }) {
   return (
     <ProjectListItem
@@ -196,6 +198,7 @@ function ProjectCard({
       kind={project.kind}
       variant="list"
       surface="index"
+      destacada={destacada}
       cover={
         project.cover
           ? {

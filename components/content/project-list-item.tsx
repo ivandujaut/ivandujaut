@@ -55,6 +55,14 @@ interface ProjectListItemProps {
    * por tema.
    */
   relation?: "topic" | "date";
+  /**
+   * La tarjeta va a lo ancho de la columna y arriba del pliegue, como "Empezá
+   * por acá" en /projects. Su portada es el LCP de la página: se pide sin
+   * esperar al viewport, con prioridad alta y en la variante del ancho real.
+   * Con `lazy` el navegador la descubría recién después del layout y el LCP
+   * móvil quedaba en 2,7 s (PageSpeed, 21/12/2026).
+   */
+  destacada?: boolean;
 }
 
 /** Cuántas tecnologías entran antes de pasar a contador. */
@@ -75,6 +83,7 @@ export function ProjectListItem({
   cover,
   surface,
   relation,
+  destacada = false,
 }: ProjectListItemProps) {
   // Para casos de mejora y diseños, "Concepto" es redundante con el tipo de
   // pieza (la propuesta siempre es conceptual); el ciclo de vida solo aporta
@@ -133,8 +142,15 @@ export function ProjectListItem({
                 width={cover.width}
                 height={cover.height}
                 aria-hidden
-                loading="lazy"
-                sizes="(min-width: 640px) 320px, 100vw"
+                {...(destacada
+                  ? {
+                      loading: "eager" as const,
+                      fetchPriority: "high" as const,
+                      // Mismo ancho que la portada de la home: la columna es
+                      // `max-w-2xl` (672px) con `px-6` a cada lado.
+                      sizes: "(max-width: 720px) calc(100vw - 48px), 672px",
+                    }
+                  : { loading: "lazy" as const, sizes: "(min-width: 640px) 320px, 100vw" })}
                 className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 {...(cover.blurDataURL
                   ? { placeholder: "blur" as const, blurDataURL: cover.blurDataURL }
