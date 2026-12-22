@@ -85,8 +85,18 @@ export function LanguageSuggestionBanner() {
     setSuggestedLocale(null);
   }
 
+  // Fijo abajo y no en el flujo, arriba de la barra de navegación. El idioma del
+  // navegador recién se conoce en el cliente (las páginas son estáticas y no
+  // leen `Accept-Language`), así que el cartel aparece después de pintar. Arriba
+  // empujaba la página entera hacia abajo: era todo el CLS que medía PageSpeed
+  // (0,064 el 21/12/2026), que navega con el navegador en inglés, igual que las
+  // personas a las que este cartel les habla. Encima del contenido no mueve nada.
   return (
-    <div role="region" aria-label={t.text} className="border-b border-border bg-muted/40">
+    <div
+      role="region"
+      aria-label={t.text}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_-8px_rgb(0_0_0/0.12)]"
+    >
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-2 text-sm">
         <p className="text-muted-foreground">
           {t.text}{" "}

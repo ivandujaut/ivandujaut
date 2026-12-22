@@ -7,7 +7,7 @@ export type OgTheme = "light" | "dark";
  * Tokens de diseño para las OG images, separados por theme.
  *
  * Hardcodeamos los valores porque @vercel/og no soporta CSS variables: son la
- * conversión a hex de los tokens oklch de `globals.css`, no una paleta aparte.
+ * conversión a hex de los tokens oklch de `tokens.css`, no una paleta aparte.
  * Si cambia la del sitio, se vuelven a convertir estos.
  *
  * `fgSubtle` es el único que no sale de un token: el sitio no tiene un tercer
