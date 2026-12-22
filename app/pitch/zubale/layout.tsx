@@ -1,4 +1,4 @@
-import "../../globals.css";
+import "../pitch-globals.css";
 import "./zubale.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";

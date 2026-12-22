@@ -1,0 +1,8 @@
+/*
+ * Entrada de CSS de las páginas de pitch. Escanea todo el repo, como hacía
+ * `globals.css` antes de separar las dos entradas: las utilidades de los
+ * pitches no entran al CSS del sitio (ver `globals.css`), así que salen de acá.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../tokens.css";

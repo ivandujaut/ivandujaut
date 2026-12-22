@@ -1,4 +1,4 @@
-import "../../globals.css";
+import "../pitch-globals.css";
 import "./lacaja.css";
 import { Chivo_Mono, Libre_Caslon_Text, Libre_Franklin } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";

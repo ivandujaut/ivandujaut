@@ -1,4 +1,4 @@
-import "../../globals.css";
+import "../pitch-globals.css";
 import "./brinta.css";
 import { Geist_Mono, Figtree, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
