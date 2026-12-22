@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 /*
  * Los títulos internos van en <span> y no en <p>: el estilo de los casos
- * (`.case-study .prose-content :where(p, li)` en globals.css) fuerza la sans en
+ * (`.case-study .prose-content :where(p, li)` en tokens.css) fuerza la sans en
  * los párrafos y le gana a `font-serif`.
  *
  * Los globos (Beat, SketchNote) son <div> y no <p>: cuando el texto ocupa varias

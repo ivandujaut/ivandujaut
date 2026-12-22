@@ -1,4 +1,4 @@
-import "../../globals.css";
+import "../pitch-globals.css";
 import "./despegar.css";
 import { Chivo_Mono, Rubik } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";

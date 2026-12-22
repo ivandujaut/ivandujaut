@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
  * rama necesita el suyo. Next admite varios layouts raíz mientras no haya un
  * `app/layout.tsx` arriba de todo.
  *
- * Trae lo mínimo: los tokens de `globals.css` y las dos familias que la tabla
+ * Trae lo mínimo: los tokens de `tokens.css` y las dos familias que la tabla
  * usa. Sin tema claro/oscuro, sin analítica y sin serif: es una pantalla
  * privada de lectura, y todo lo que se agregue acá lo paga una página que mira
  * una sola persona.
